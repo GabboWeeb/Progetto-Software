@@ -61,7 +61,7 @@
                      </graphic></Label>
                </children>
             </HBox>
-            <Button prefHeight="35.0" prefWidth="102.0" styleClass="button-home-active" text="Home" />
+            <Button prefHeight="35.0" prefWidth="102.0" styleClass="button-now" text="Home" />
             <Button styleClass="button-sidebar" text="Prenotazioni" />
             <Button styleClass="button-sidebar" text="Aule" />
             <Button styleClass="button-sidebar" text="Docenti" />
