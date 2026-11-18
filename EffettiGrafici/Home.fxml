@@ -32,99 +32,89 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
-<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <left>
-      <VBox prefHeight="1080.0" prefWidth="265.0" stylesheets="@style.css" BorderPane.alignment="CENTER">
+      <VBox prefWidth="250.0" styleClass="sidebar" BorderPane.alignment="CENTER">
          <children>
-            <Label prefHeight="65.0" prefWidth="268.0" stylesheets="@style.css" text="Segreteria">
-               <font>
-                  <Font size="20.0" />
-               </font></Label>
-            <Button mnemonicParsing="false" prefHeight="64.0" prefWidth="267.0" stylesheets="@style.css" text="Home " VBox.vgrow="ALWAYS">
-               <font>
-                  <Font size="35.0" />
-               </font></Button>
-            <Button mnemonicParsing="false" prefHeight="64.0" prefWidth="267.0" stylesheets="@style.css" text="Prenotazione ">
-               <font>
-                  <Font size="35.0" />
-               </font>
-            </Button>
-            <Button mnemonicParsing="false" prefHeight="64.0" prefWidth="267.0" stylesheets="@style.css" text="Aule">
-               <font>
-                  <Font size="35.0" />
-               </font>
-            </Button>
-            <Button mnemonicParsing="false" prefHeight="64.0" prefWidth="267.0" stylesheets="@style.css" text="Docenti ">
-               <font>
-                  <Font size="35.0" />
-               </font>
-            </Button>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="101.0" prefWidth="238.0" styleClass="label-segreteria" text="Segreteria" />
+               </children>
+            </HBox>
+            <Button prefHeight="35.0" prefWidth="102.0" styleClass="button-home-active" text="Home" />
+            <Button styleClass="button-sidebar" text="Prenotazioni" />
+            <Button styleClass="button-sidebar" text="Aule" />
+            <Button styleClass="button-sidebar" text="Docenti" />
+            <Button styleClass="button-sidebar" text="Report" />
          </children>
       </VBox>
    </left>
    <center>
-      <VBox prefHeight="400.0" prefWidth="474.0" BorderPane.alignment="CENTER">
+      <VBox spacing="20.0" style="-fx-padding: 20;">
          <children>
-            <VBox prefHeight="203.0" prefWidth="500.0">
+            <!-- Header con Ricerca e Data -->
+            <HBox alignment="CENTER" spacing="20.0">
                <children>
-                  <Label alignment="CENTER" prefHeight="131.0" prefWidth="1655.0" text="18 Novembre 2026">
+                  <TextField prefHeight="40.0" prefWidth="544.0" promptText="Cerca aula, docente o corso" styleClass="search-bar" />
+                  <Label prefHeight="15.0" prefWidth="186.0" style="-fx-text-fill: white;" text="Mer 18 novembre 2026">
                      <font>
-                        <Font size="30.0" />
-                     </font>
-                  </Label>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                        <Font size="24.0" />
+                     </font></Label>
+               </children>
+            </HBox>
+
+            <!-- Sezione Statistiche -->
+            <HBox alignment="CENTER" spacing="15.0">
+               <children>
+                  <VBox prefWidth="150.0" styleClass="stats-card">
                      <children>
-                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" stylesheets="@style.css">
-                           <children>
-                              <VBox prefHeight="200.0" prefWidth="100.0">
-                                 <children>
-                                    <Label alignment="CENTER" prefHeight="68.0" prefWidth="324.0" text="Prenotazioni Oggi" />
-                                 </children>
-                              </VBox>
-                              <VBox prefHeight="200.0" prefWidth="100.0">
-                                 <children>
-                                    <Label prefHeight="74.0" prefWidth="110.0" text="Aule Libere Ora " />
-                                 </children>
-                              </VBox>
-                              <VBox prefHeight="200.0" prefWidth="100.0">
-                                 <children>
-                                    <Label prefHeight="76.0" prefWidth="138.0" text="Docenti Attivi" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </HBox>
-                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" stylesheets="@style.css" VBox.vgrow="ALWAYS">
-                           <children>
-                              <Button mnemonicParsing="false" prefHeight="1.0E17" stylesheets="@style.css" text="+ Aggiungi Prenotazione " textAlignment="CENTER" HBox.hgrow="ALWAYS">
-                                 <font>
-                                    <Font size="14.0" />
-                                 </font>
-                              </Button>
-                              <Button alignment="CENTER" mnemonicParsing="false" prefHeight="39.0" prefWidth="142.0" stylesheets="@style.css" text="+ Aggiungi Aula " textAlignment="CENTER" HBox.hgrow="ALWAYS" />
-                              <Button mnemonicParsing="false" prefHeight="39.0" prefWidth="175.0" stylesheets="@style.css" text="+ Aggiungi Docente " textAlignment="CENTER" HBox.hgrow="ALWAYS" />
-                           </children>
-                        </HBox>
+                        <Label styleClass="stats-title" text="Prenotazioni oggi" />
+                        <Label styleClass="stats-value" text="18" />
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="150.0" styleClass="stats-card">
+                     <children>
+                        <Label styleClass="stats-title" text="Aule libere ora" />
+                        <Label styleClass="stats-value" text="5 / 12" />
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="150.0" styleClass="stats-card">
+                     <children>
+                        <Label styleClass="stats-title" text="Docenti attivi" />
+                        <Label styleClass="stats-value" text="34" />
                      </children>
                   </VBox>
                </children>
-            </VBox>
-            <TableView prefHeight="546.0" prefWidth="1655.0" stylesheets="@style.css">
-              <columns>
-                <TableColumn prefWidth="75.0" text="Orario" />
-                <TableColumn prefWidth="75.0" text="Aula" />
-                  <TableColumn prefWidth="75.0" text="Docente " />
-                  <TableColumn prefWidth="75.0" text="Corso" />
-              </columns>
+            </HBox>
+
+            <!-- Pulsanti Azione -->
+            <HBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <Button styleClass="button-action" text="+ Aggiungi prenotazione" />
+                  <Button styleClass="button-action" text="+ Aggiungi aula" />
+                  <Button styleClass="button-action" text="+ Aggiungi docente" />
+               </children>
+            </HBox>
+
+            <!-- Tabella -->
+            <TableView prefHeight="400.0" prefWidth="800.0" styleClass="table-view">
+               <columns>
+                  <TableColumn prefWidth="100.0" text="Orario" />
+                  <TableColumn prefWidth="100.0" text="Aula" />
+                  <TableColumn prefWidth="150.0" text="Docente" />
+                  <TableColumn prefWidth="200.0" text="Corso" />
+                  <TableColumn prefWidth="150.0" text="Stato" />
+               </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
@@ -132,8 +122,4 @@
          </children>
       </VBox>
    </center>
-   <stylesheets>
-      <URL value="@Style.css" />
-      <URL value="@style.css" />
-   </stylesheets>
 </BorderPane>
