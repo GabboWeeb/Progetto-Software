@@ -121,21 +121,23 @@ public class MainFX extends Application {
         return b;
     }
     
+    ///////////////////////////////////////////
     private Group iconaCappello() {
-    SVGPath p = new SVGPath();
-    p.setContent("M22 9l-10 -4l-10 4l10 4l10 -4v6 "
-               + "M6 10.6v5.4a6 3 0 0 0 12 0v-5.4");
-    p.setFill(null);
-    p.setStroke(Color.web("#f2f1ec"));
-    p.setStrokeWidth(2);
-    p.setStrokeLineCap(StrokeLineCap.ROUND);
-    p.setStrokeLineJoin(StrokeLineJoin.ROUND);
+        SVGPath p = new SVGPath();
+        p.setContent("M22 9l-10 -4l-10 4l10 4l10 -4v6 "
+                        + "M6 10.6v5.4a6 3 0 0 0 12 0v-5.4");
+        p.setFill(null);
+        p.setStroke(Color.web("#f2f1ec"));
+        p.setStrokeWidth(2);
+        p.setStrokeLineCap(StrokeLineCap.ROUND);
+        p.setStrokeLineJoin(StrokeLineJoin.ROUND);
 
-    Group g = new Group(p);
-    g.setScaleX(1.0);
-    g.setScaleY(1.0);
-    return g;
+        Group g = new Group(p);
+        g.setScaleX(1.0);
+        g.setScaleY(1.0);
+        return g;
     }
+    //////////////////////////////////////////
     
     private VBox riquadro(String etichetta, String valore, boolean pericolo) {
         Label l = new Label(etichetta);
