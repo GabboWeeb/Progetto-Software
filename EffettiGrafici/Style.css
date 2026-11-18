@@ -1,7 +1,7 @@
 /* --- Variabili di Colore (Concettuali) --- */
 /* Sidebar: #1a1a2e | Pulsante Attivo: #1e40af | Sfondo Schede: #f3f4f6 | Testo: #ffffff */
 
-.root {
+.BodrerPane{
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
 }
 
