@@ -1,37 +1,56 @@
 /* --- Colori Base e Sfondo --- */
 .root {
-    -fx-background-color: #363232; /* Sfondo scuro quasi nero */
+    -bg-main:        #1c1c1b;
+    -bg-sidebar:     #161615;
+    -bg-field:       #222221;
+
+    -border-color:   #3d3d3a;
+
+    -text-primary:   #f2f1ec;
+    -text-secondary: #b4b2a9;
+    -text-muted:     #888780;
+
+    -accent-text:    #5aa9ff;
+
+    -fx-background-color: -bg-main; /* Sfondo scuro quasi nero */
     -fx-font-family: "Segoe UI", sans-serif;
 }
 
 /* --- Barra Laterale --- */
 .sidebar {
-    -fx-alignment:TOP_CENTER;
-    -fx-background-color: #000000; /* Blu molto scuro */
-    -fx-padding: 10;
-    -fx-border-color: #000000;
+    -fx-background-color: -bg-sidebar;
+    -fx-padding: 16 10 16 10;
+    -fx-spacing: 20;
+    -fx-border-color: transparent -border-color transparent transparent;
     -fx-border-width: 0 1 0 0;
+    -fx-pref-width: 170;
 }
 
-.action-button:pressed {
-    -fx-scale-x: 0.98;
-    -fx-scale-y: 0.98;
-}
-
-.label-segreteria {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 24px;
+.sidebar-title {
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-padding: 20 10;
+    -fx-padding: 4 8 14 8;
+    -fx-text-fill: #f2f1ec;
+}
+
+
+
+/* aggiungi anche la classe "active" al pulsante della sezione corrente */
+.sidebar-button.active {
+    -fx-background-color: -accent-bg;
+    -fx-text-fill: -accent-text;
+    -fx-font-weight: bold;
 }
 
 /* --- Pulsanti Sidebar --- */
 .button-sidebar {
     -fx-alignment: CENTER;
     -fx-background-color: transparent;
-    -fx-text-fill: #cbd5e0;
     -fx-padding: 15 20;
+    -fx-text-fill: #cbd5e0;
     -fx-cursor: hand;
+    -fx-font-size: 18px;
+
 }
 
 .button-sidebar:hover
@@ -44,19 +63,42 @@
 
 
 
-.button-home-active {
+.button-now {
     -fx-background-color: #1e40af; /* Blu acceso per il tasto attivo */
     -fx-text-fill: white;
     -fx-background-radius: 5;
+    -fx-padding: 15 20;
+    -fx-font-size: 18px;
+
+    
 }
 
+
 /* --- Barra di Ricerca --- */
-.search-bar {
-    -fx-background-color: #363232;
-    -fx-text-fill: white;
-    -fx-border-color: #2b2b2b;
-    -fx-border-radius: 20;
-    -fx-padding: 10;
+.search-field {
+    -fx-background-color: -bg-field;
+    -fx-border-color: -border-color;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-muted;
+    -fx-font-size: 14px;
+    -fx-padding: 8 12 8 12;
+}
+
+.search-field:focused {
+    -fx-border-color: -accent-text;
+}
+
+/* ---------- Zona centrale ---------- */
+.content {
+    -fx-padding: 16;
+    -fx-spacing: 14;
+    -fx-background-color: -bg-main;
+}
+
+.date-label {
+    -fx-text-fill: -text-secondary;
 }
 
 /* --- Card Statistiche --- */
@@ -95,12 +137,38 @@
     -fx-background-color: #404040;
 }
 
+.button-action_add {
+    -fx-alignment: CENTER;
+    -fx-background-color: #048827;
+    -fx-text-fill: rgb(255, 255, 255);
+    -fx-padding: 15 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.button-action_remove {
+    -fx-alignment: CENTER;
+    -fx-background-color: #6b0505;
+    -fx-text-fill: rgb(255, 255, 255);
+    -fx-padding: 15 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
 /* --- Tabella --- */
 .table-view {
     -fx-background-color: #1c1c1b;
     -fx-border-color: #333333;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
 }
 
 .table-view .column-header {
@@ -112,3 +180,4 @@
     -fx-text-fill: #e5e7eb;
     -fx-padding: 10;
 }
+
