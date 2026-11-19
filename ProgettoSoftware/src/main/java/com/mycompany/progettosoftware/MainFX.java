@@ -22,6 +22,7 @@ import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
 import javafx.stage.Stage;
 
+
 /**
  * File unico di prova: costruisce tutta la schermata nel codice
  * e carica /style.css (da src/main/resources).
