@@ -62,9 +62,9 @@
                </children>
             </HBox>
             <Button styleClass="button-sidebar" text="Home" />
-            <Button styleClass="button-sidebar" text="Prenotazioni" />
+            <Button styleClass="button-now" text="Prenotazioni" />
             <Button styleClass="button-sidebar" text="Aule" />
-            <Button prefHeight="35.0" prefWidth="102.0" styleClass="button-now" text="Docenti" />
+            <Button prefHeight="35.0" prefWidth="102.0" styleClass="button-sidebar" text="Docenti" />
 
          </children>
       </VBox>
@@ -94,7 +94,6 @@
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
                   <Button styleClass="button-action_add" text="Aggiungi Prenotazione " />
-                  <Button styleClass="button-action_remove" text="Rimuovi  Prenotazione  " />
 
                </children>
             </HBox>
