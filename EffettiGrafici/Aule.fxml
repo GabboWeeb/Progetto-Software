@@ -63,8 +63,8 @@
             </HBox>
             <Button styleClass="button-sidebar" text="Home" />
             <Button styleClass="button-sidebar" text="Prenotazioni" />
-            <Button styleClass="button-sidebar" text="Aule" />
-            <Button prefHeight="35.0" prefWidth="102.0" styleClass="button-now" text="Docenti" />
+            <Button styleClass="button-now" text="Aule" />
+            <Button prefHeight="35.0" prefWidth="102.0" styleClass="button-sidebar" text="Docenti" />
 
          </children>
       </VBox>
