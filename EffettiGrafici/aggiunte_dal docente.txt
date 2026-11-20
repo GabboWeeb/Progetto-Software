@@ -1,0 +1,1 @@
+Il professore ha detto di prendere punto da easyroom considerando quindi avevo pensato di creare una finestra di dialogo con le aule per mostrare le lezioni settimanali (non è una richiesta funzionale n obbligatoria. )

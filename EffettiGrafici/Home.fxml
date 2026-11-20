@@ -101,12 +101,6 @@
                         <Label styleClass="stats-value" text="5 / 12" />
                      </children>
                   </VBox>
-                  <VBox prefWidth="150.0" styleClass="stats-card">
-                     <children>
-                        <Label styleClass="stats-title" text="Docenti attivi" />
-                        <Label styleClass="stats-value" text="34" />
-                     </children>
-                  </VBox>
                </children>
             </HBox>
 
