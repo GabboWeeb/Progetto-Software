@@ -49,12 +49,6 @@
             <CheckBox mnemonicParsing="false" styleClass="round-checkbox" text="Ripeti ogni settimana senza data di fine " textFill="WHITE" />
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="50.0">
                <children>
-                  <VBox maxWidth="167.0" prefHeight="100.0" prefWidth="159.0">
-                     <children>
-                        <Label prefHeight="25.0" prefWidth="102.0" styleClass="label_dialogue_upper" text="Docenti" />
-                        <TextField prefHeight="29.0" prefWidth="163.0" styleClass="search-field_small" />
-                     </children>
-                  </VBox>
                   <VBox prefHeight="100.0" prefWidth="161.0">
                      <children>
                         <Label styleClass="label_dialogue_upper" text="Aula" />
