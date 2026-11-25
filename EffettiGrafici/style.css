@@ -26,6 +26,33 @@
     -fx-pref-width: 170;
 }
 
+.dialogue {
+    -fx-background-color: -bg-main;
+    -fx-padding: 16 10 16 10;
+    -fx-spacing: 5;
+    -fx-border-color: transparent -border-color transparent transparent;
+}
+
+.round-checkbox .box {
+    -fx-background-color: rgb(6, 0, 0);
+    -fx-border-color: #888888;
+    -fx-border-width: 1.5px;
+    
+    -fx-background-radius: 50px;
+    -fx-border-radius: 50px;
+    
+    -fx-padding: 4px; 
+}
+
+
+
+
+
+
+.round-checkbox:selected .mark {
+    -fx-background-color: rgb(46, 163, 198);
+}
+
 .sidebar-title {
     -fx-font-size: 15px;
     -fx-font-weight: bold;
@@ -75,10 +102,25 @@
 .label_dialogue
 {
     -fx-alignment: CENTER_LEFT;
-    -fx-background-color: #383938 ;
+    -fx-background-color: #1c1c1b ;
     -fx-text-fill: rgb(255, 255, 255);
     -fx-cursor: hand;
-    -fx-font-size: 10px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 5;
+
+
+}
+
+.label_dialogue_upper
+{
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-color: #1c1c1b ;
+    -fx-text-fill: rgb(255, 255, 255);
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 5;
 
 
 }
@@ -94,7 +136,7 @@
     -fx-alignment: CENTER;
     -fx-background-color: #c20505;
     -fx-text-fill: rgb(255, 255, 255);
-    -fx-padding: 15 20;
+    -fx-padding: 5 5 ;
     -fx-cursor: hand;
     -fx-font-size: 12px;
 
@@ -127,6 +169,16 @@
 
 .search-field:focused {
     -fx-border-color: -accent-text;
+}
+
+.search-field_small {
+    -fx-background-color: -bg-field;
+    -fx-border-color: -border-color;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-muted;
+    -fx-font-size: 14px;
 }
 
 /* ---------- Zona centrale ---------- */
