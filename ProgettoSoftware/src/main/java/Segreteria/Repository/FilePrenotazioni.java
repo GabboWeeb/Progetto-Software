@@ -1,29 +1,84 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+/**
+* @file FilePrenotazioni.java
+* @brief 
+*
+* @details 
+*
+* @date Dicembre 05, 2026
+* @version 1.0
+*/
 package Segreteria.Repository;
 
+import Segreteria.Model.Aula;
+import Segreteria.Model.Docente;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
 
-/**
- *
- * @author gabri
- */
 public class FilePrenotazioni {
     private String percorsoFile;
-    //Function<String,Optional<Docente>> risolviDocente:;
-    //Function<String,Optional<Aula>> risolviAula;
+    private Function<String,Optional<Docente>> risolviDocente;
+    private Function<String,Optional<Aula>> risolviAula;
     
+    /**
+    * @brief 
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
     public FilePrenotazioni(String percorsoFile, Function<String,Optional<Docente>> risolviDocente, Function<String,Optional<Aula>> risolviAula){
         this.percorsoFile = percorsoFile;
     }
     
+    /**
+    * @brief 
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
     public caricaTutti() List<Prenotazione>{
         
     }
     
+    /**
+    * @brief 
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
     public void salvaTutti(List<Prenotazione> prenotazioni){
         
     }
