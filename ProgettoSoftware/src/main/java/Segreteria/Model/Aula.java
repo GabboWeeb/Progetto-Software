@@ -45,6 +45,7 @@ public class Aula {
         return capienza;
     }
     
+    
     public void setNome(String nome){
         this.nome = nome;
     }
@@ -60,6 +61,7 @@ public class Aula {
     public void setCapienza(int capienza){
         this.capienza = capienza;
     }
+    
     
     @Override
     public boolean equals(Object obj){

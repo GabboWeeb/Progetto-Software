@@ -11,4 +11,45 @@ package Segreteria.Model;
  */
 public class Docente {
     
+    private String nome;
+    private String cognome;
+    private final String email;
+
+    public Docente(String email, String nome, String cognome){
+        this.nome = nome;
+        this.cognome = cognome;
+        this.email = email;
+    }
+    
+    public String getNome(){
+        return nome;
+    }
+    
+    public String getCognome(){
+        return cognome;
+    }
+    
+    public String getEmail(){
+        return email;
+    }
+    
+    
+    public void setNome(String nome){
+        this.nome = nome;
+    }
+    
+    public void setCognome(String cognome){
+        this.cognome = cognome;
+    }
+    
+    
+    @Override
+    public boolean equals(Object obj){
+        return true;
+    }
+    
+    public int compareTo(Docente other){
+        return 1;
+    }
+    
 }
