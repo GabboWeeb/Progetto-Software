@@ -3,12 +3,12 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package Segreteria.Service;
+package Segreteria.Repository;
 
 /**
  *
  * @author gabri
  */
-public class GestioneDocente {
+public interface Repository {
     
 }
