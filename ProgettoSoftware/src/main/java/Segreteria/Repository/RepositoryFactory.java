@@ -11,4 +11,15 @@ package Segreteria.Repository;
  */
 public class RepositoryFactory {
     
+    public Repository<Docente> creaRepositoryDocenti(String percorso){
+        
+    }
+    
+    public Repository<Aula> creaRepositoryAule(String percorso){
+        
+    }
+    
+    public Repository<Prenotazione> creaRepositoryPrenotazioni(String percorso, Function<String,Optional<Docente>> risolviDocente, Function<String,Optional<Aula>> risolviAula){
+        
+    }
 }
