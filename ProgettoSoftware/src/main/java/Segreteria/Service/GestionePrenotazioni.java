@@ -110,5 +110,193 @@ public class GestionePrenotazione implements Gestore<String, Aula>{
     */
     public List<Docente> filtraDocentiDisponibili(List<Docente> docenti, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
     
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public List<Aula> filtraAuleDisponibili(List<Aula> Aule, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
     
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public List<Prenotazione> getPrenotazioniInCorso(String testo) {}
+
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public List<Prenotazione> cercaInCorso(String testo) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    private List<Prenotazione> cercaPerDocente(String testo) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    private List<Prenotazione> cercaPerAula(String testo) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public int contaPerDocente(String emailDocente) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public int contaPerAula(String codice) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public int rimuoviPerDocente(String emailDocente) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public int rimuoviPerAula(String codice) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public List<Prenotazione> pulisciPrenotazioniScadute() {}
 }
