@@ -5,10 +5,15 @@
  */
 package Segreteria.Repository;
 
+import java.util.List;
+
 /**
  *
  * @author gabri
  */
-public interface Repository {
+public interface Repository<T> {
+    
+    public List<T> caricatutti();
+    public void salvaTutti(List<T> elementi);
     
 }
