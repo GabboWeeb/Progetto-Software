@@ -51,5 +51,64 @@ public class GestionePrenotazione implements Gestore<String, Aula>{
     * 
     * @return
     */
-    public Prenotazione
+    public Prenotazione validaEStandardizza(String denominazione, String tipoAttività, Docente docente, Aula aula, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
+
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public boolean docenteDisponibile(String emailDocente, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
+
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public boolean aulaDisponibile(String codice, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
+    
+    /**
+    * @brief Calculates the factorial of a number.
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    public List<Docente> filtraDocentiDisponibili(List<Docente> docenti, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
+    
+    
 }
