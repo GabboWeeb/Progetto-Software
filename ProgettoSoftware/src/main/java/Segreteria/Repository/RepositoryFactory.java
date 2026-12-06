@@ -15,8 +15,6 @@ package Segreteria.Repository;
 import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
-import java.util.Optional;
-import java.util.function.Function;
 
 
 public class RepositoryFactory {
@@ -25,7 +23,7 @@ public class RepositoryFactory {
     * @brief Crea un repository per la gestione dei docenti.
     *
     * @details Istanzia un'implementazione concreta dell'interfaccia
-     *         Repository dedicata alla persistenza dei docenti.
+    *          Repository dedicata alla persistenza dei docenti.
     * 
     * @pre Il percorso specificato deve essere valido.
     * @post Viene creato un repository associato ai docenti.
@@ -70,13 +68,9 @@ public class RepositoryFactory {
     * 
     * @param[in] percorso Percorso del file utilizzato per
     *           la persistenza dei docenti.
-    * @param[in] risolviDocente Funzione che, dato un identificativo,
-    *           restituisce il docente corrispondente.
-    * @param[in] risolviAula Funzione che, dato un identificativo,
-    *           restituisce l'aula corrispondente.
     * @return Il repository per la gestione delle prenotazioni.
     */
-    public Repository<Prenotazione> creaRepositoryPrenotazioni(String percorso, Function<String, Optional<Docente>> risolviDocente, Function<String, Optional<Aula>> risolviAula){
+    public Repository<Prenotazione> creaRepositoryPrenotazioni(String percorso){
         return null;
     }
     

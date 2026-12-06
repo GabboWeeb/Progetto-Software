@@ -6,7 +6,7 @@
  * su un file di testo locale (es. formato CSV), convertendo ogni istanza in
  * una riga testuale e viceversa.
  *
- * @invariant percorsoFile != null && !percorsoFile.trim().isEmpty()
+ * @invariant percorsoFile != null && !percorsoFile.isEmpty()
  *
  * @date Dicembre 05, 2026
  * @version 1.0
@@ -27,8 +27,7 @@ public class FileDocenti implements Repository<Docente> {
      * @details Inizializza il repository associandolo al percorso del file
      * utilizzato per la persistenza dei dati dei docenti.
      *
-     * @pre percorsoFile != null && !percorsoFile.trim().isEmpty()
-     * @post this.percorsoFile.equals(percorsoFile)
+     * @pre percorsoFile != null && !percorsoFile.isEmpty()
      *
      * @param[in] percorsoFile Percorso del file su cui leggere e salvare i docenti.
      */
@@ -47,7 +46,7 @@ public class FileDocenti implements Repository<Docente> {
      *
      * @throws RuntimeException (o IOException, se dichiarata in Repository)
      *         in caso di errore di lettura del file.
-     * @return Lista dei docenti caricati dal file (mai null).
+     * @return Lista dei docenti caricati dal file.
      */
     public List<Docente> caricaTutti() {
         return null;
@@ -88,7 +87,7 @@ public class FileDocenti implements Repository<Docente> {
     /**
      * @brief Ricostruisce un'istanza di Docente a partire da una riga letta dal file.
      *
-     * @pre riga != null && !riga.trim().isEmpty()
+     * @pre riga != null && !riga.isEmpty()
      * @post Lo stato del repository rimane invariato.
      *
      * @param[in] riga Riga testuale letta dal file di persistenza.

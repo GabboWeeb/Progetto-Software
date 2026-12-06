@@ -7,7 +7,7 @@
  * due funzioni di risoluzione per ricostruire i riferimenti agli oggetti Docente e Aula
  * a partire dai rispettivi identificativi (email e codice).
  *
- * @invariant percorsoFile != null && !percorsoFile.trim().isEmpty()
+ * @invariant percorsoFile != null && !percorsoFile.isEmpty()
  * @invariant risolviDocente != null
  * @invariant risolviAula != null
  *
@@ -21,14 +21,10 @@ import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
 
 public class FilePrenotazioni implements Repository<Prenotazione> {
 
-    private final String percorsoFile;
-    private final Function<String, Optional<Docente>> risolviDocente;
-    private final Function<String, Optional<Aula>> risolviAula;
+    private final String percorsoFile;  
 
     /**
      * @brief Costruttore della classe FilePrenotazioni.
@@ -37,21 +33,16 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      * persistenza e alle funzioni di lookup necessarie per risolvere i docenti
      * e le aule referenziati nelle prenotazioni salvate.
      *
-     * @pre percorsoFile != null && !percorsoFile.trim().isEmpty()
+     * @pre percorsoFile != null && !percorsoFile.isEmpty()
      * @pre risolviDocente != null
      * @pre risolviAula != null
      * @post Tutti gli attributi del repository sono inizializzati con i parametri forniti.
      *
      * @param[in] percorsoFile   Percorso del file su cui leggere e salvare le prenotazioni.
-     * @param[in] risolviDocente Funzione che, data l'email di un docente, restituisce
-     *                           un Optional contenente il relativo oggetto Docente.
-     * @param[in] risolviAula    Funzione che, dato il codice di un'aula, restituisce
-     *                           un Optional contenente il relativo oggetto Aula.
+    
      */
-    public FilePrenotazioni(String percorsoFile, Function<String, Optional<Docente>> risolviDocente, Function<String, Optional<Aula>> risolviAula) {
-        this.percorsoFile = percorsoFile;
-        this.risolviDocente = risolviDocente;
-        this.risolviAula = risolviAula;
+    public FilePrenotazioni(String percorsoFile) {
+        this.percorsoFile = percorsoFile;      
     }
 
     /**
@@ -65,7 +56,7 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      *
      * @throws RuntimeException (o IOException, se dichiarata in Repository)
      *         in caso di errore di lettura del file.
-     * @return Lista delle prenotazioni caricate dal file (mai null).
+     * @return Lista delle prenotazioni caricate dal file.
      */
     public List<Prenotazione> caricaTutti() {
         return null;
@@ -110,7 +101,7 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      * @details Estrae i campi dalla riga testuale e utilizza risolviDocente e
      * risolviAula per recuperare le entità collegate.
      *
-     * @pre riga != null && !riga.trim().isEmpty()
+     * @pre riga != null && !riga.isEmpty()
      * @post Lo stato del repository rimane invariato.
      *
      * @param[in] riga Riga testuale letta dal file di persistenza.

@@ -29,7 +29,7 @@ public interface Repository<T> {
      *
      * @throws RuntimeException (o IOException, se dichiarata) in caso di errore
      *         durante la lettura dei dati.
-     * @return Lista degli elementi caricati (mai null).
+     * @return Lista degli elementi caricati.
      */
     List<T> caricaTutti();
 
