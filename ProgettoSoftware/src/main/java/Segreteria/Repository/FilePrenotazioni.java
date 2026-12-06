@@ -1,98 +1,4 @@
 /**
-* @file FilePrenotazioni.java
-* @brief 
-*
-* @details 
-*
-* @date Dicembre 05, 2026
-* @version 1.0
-*/
-package Segreteria.Repository;
-
-import Segreteria.Model.Aula;
-import Segreteria.Model.Docente;
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
-
-public class FilePrenotazioni {
-    private String percorsoFile;
-    private Function<String,Optional<Docente>> risolviDocente;
-    private Function<String,Optional<Aula>> risolviAula;
-    
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public FilePrenotazioni(String percorsoFile, Function<String,Optional<Docente>> risolviDocente, Function<String,Optional<Aula>> risolviAula){
-        this.percorsoFile = percorsoFile;
-    }
-    
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public caricaTutti() List<Prenotazione>{
-        
-    }
-    
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public void salvaTutti(List<Prenotazione> prenotazioni){
-        
-    }
-    
-    private String serializza(Prenotazione p){
-        
-    }
-     
-    private Prenotazione deserializza(String riga){
-        
-    }
-}
-
-/**
  * @file FilePrenotazioni.java
  * @brief Implementazione su file del repository per la persistenza delle prenotazioni.
  *
@@ -161,7 +67,6 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      *         in caso di errore di lettura del file.
      * @return Lista delle prenotazioni caricate dal file (mai null).
      */
-    @Override
     public List<Prenotazione> caricaTutti() {
         return null;
     }
@@ -182,7 +87,7 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      *         in caso di errore di scrittura del file.
      */
     @Override
-    public void salvaTutti(List<Prenotazione> prenotazioni) {
+    public void salvaTutti(Object elementi) {
 
     }
 
