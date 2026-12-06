@@ -68,7 +68,7 @@ public class FileDocenti implements Repository<Docente> {
      *         in caso di errore di scrittura del file.
      */
     @Override
-    public void salvaTutti(Object elementi) {
+    public void salvaTutti(List<Docente> docenti) {
 
     }
 
