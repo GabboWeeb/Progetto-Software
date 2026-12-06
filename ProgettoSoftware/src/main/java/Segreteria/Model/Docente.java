@@ -6,9 +6,9 @@
  * identificato univocamente da un indirizzo e-mail immutabile e caratterizzato
  * da nome e cognome.
  *
- * @invariant email != null && !email.trim().isEmpty()
- * @invariant nome != null && !nome.trim().isEmpty()
- * @invariant cognome != null && !cognome.trim().isEmpty()
+ * @invariant email != null && !email.isEmpty()
+ * @invariant nome != null && !nome.isEmpty()
+ * @invariant cognome != null && !cognome.isEmpty()
  *
  * @date Dicembre 05, 2026
  * @version 1.0
@@ -28,9 +28,9 @@ public class Docente implements Comparable<Docente> {
      * @details Inizializza una nuova istanza di Docente con i valori già
      * validati e standardizzati dal livello di servizio (GestioneDocente).
      *
-     * @pre email != null && !email.trim().isEmpty() (formato valido "caratteri@caratteri.caratteri")
-     * @pre nome != null && !nome.trim().isEmpty()
-     * @pre cognome != null && !cognome.trim().isEmpty()
+     * @pre email != null && !email.isEmpty() (formato valido "caratteri@caratteri.caratteri")
+     * @pre nome != null && !nome.isEmpty()
+     * @pre cognome != null && !cognome.isEmpty()
      * @post Tutti gli attributi del docente sono inizializzati con i parametri forniti.
      *
      * @param[in] email   Indirizzo e-mail univoco e immutabile del docente.
@@ -46,7 +46,7 @@ public class Docente implements Comparable<Docente> {
     /**
      * @brief Restituisce il nome del docente.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return Il nome del docente.
      */
     public String getNome() {
@@ -56,7 +56,7 @@ public class Docente implements Comparable<Docente> {
     /**
      * @brief Restituisce il cognome del docente.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return Il cognome del docente.
      */
     public String getCognome() {
@@ -66,7 +66,7 @@ public class Docente implements Comparable<Docente> {
     /**
      * @brief Restituisce l'indirizzo e-mail del docente.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return L'e-mail univoca del docente.
      */
     public String getEmail() {
@@ -76,8 +76,8 @@ public class Docente implements Comparable<Docente> {
     /**
      * @brief Imposta un nuovo nome per il docente.
      *
-     * @pre nome != null && !nome.trim().isEmpty()
-     * @post this.nome.equals(nome)
+     * @pre nome != null && !nome.isEmpty()
+     * 
      *
      * @param[in] nome Nuovo nome del docente.
      */
@@ -88,8 +88,7 @@ public class Docente implements Comparable<Docente> {
     /**
      * @brief Imposta un nuovo cognome per il docente.
      *
-     * @pre cognome != null && !cognome.trim().isEmpty()
-     * @post this.cognome.equals(cognome)
+     * @pre cognome != null && !cognome.isEmpty()
      *
      * @param[in] cognome Nuovo cognome del docente.
      */
@@ -103,7 +102,7 @@ public class Docente implements Comparable<Docente> {
      * @details Due istanze di Docente sono considerate uguali se e solo se
      * possiedono la stessa email (codice unvoco).
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      *
      * @param[in] obj Oggetto da confrontare con il docente corrente.
      * @return true se obj è un'istanza di Docente con lo stesso codice univoco, false altrimenti.
@@ -120,10 +119,8 @@ public class Docente implements Comparable<Docente> {
      * identificativo.
      *
      * @pre other != null
-     * @post Lo stato di entrambi gli oggetti rimane invariato.
      *
      * @param[in] other L'altro Docente con cui effettuare il confronto.
-     * @throws NullPointerException se other è null.
      * @return Un valore negativo, zero o positivo se questo docente precede,
      *         è uguale o segue other nell'ordinamento naturale.
      */
