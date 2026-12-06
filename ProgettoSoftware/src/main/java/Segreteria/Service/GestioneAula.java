@@ -1,135 +1,4 @@
 /**
-* @brief
-*
-* @details 
-*
-* @date Dicembre 05, 2026
-* @version 1.0
-*/
-package Segreteria.Service;
-
-public class GestioneAula implements Gestore<String, Aula>{
-    
-    private Map<String, Aula> ;
-    private Repository<Aula> repository;
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public GestioneAula(Repository<Aula> repository) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public Aula validaEStandardizza(String nome, String edificio, String piano, int capienza) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public boolean esisteCodice(String codice) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    private List<Aula> cercaPerCodice(String codice) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    private List<Aula> cercaPerNome(String nome) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    private List<Aula> cercaPerCapienza(int capienza) {}
-}
-
-
-/**
  * @file GestioneAula.java
  * @brief Servizio per la gestione delle aule universitarie.
  *
@@ -152,7 +21,7 @@ import Segreteria.Repository.Repository;
 import java.util.List;
 import java.util.Map;
 
-public class GestioneAula implements GestoreModificabile<Aula, String> {
+public class GestioneAula implements GestoreModificabile<String, Aula> {
 
     private final Map<String, Aula> aule;
     private final Repository<Aula> repository;
@@ -180,9 +49,9 @@ public class GestioneAula implements GestoreModificabile<Aula, String> {
      * la capienza sia strettamente positiva; normalizza le stringhe (es. trim/maiuscole)
      * e genera il codice identificativo dell'aula prima di istanziarla.
      *
-     * @pre nome != null && !nome.trim().isEmpty()
-     * @pre edificio != null && !edificio.trim().isEmpty()
-     * @pre piano != null && !piano.trim().isEmpty()
+     * @pre nome != null && !nome.isEmpty()
+     * @pre edificio != null && !edificio.isEmpty()
+     * @pre piano != null && !piano.isEmpty()
      * @pre capienza > 0
      * @post Lo stato dell'archivio in memoria rimane invariato.
      *
@@ -200,8 +69,7 @@ public class GestioneAula implements GestoreModificabile<Aula, String> {
     /**
      * @brief Verifica se esiste già un'aula registrata con il codice specificato.
      *
-     * @pre codice != null && !codice.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre codice != null && !codice.isEmpty()
      *
      * @param[in] codice Codice identificativo dell'aula da controllare.
      * @return true se il codice è già presente in archivio, false altrimenti.
@@ -213,8 +81,7 @@ public class GestioneAula implements GestoreModificabile<Aula, String> {
     /**
      * @brief Cerca le aule il cui codice corrisponde o contiene la stringa fornita.
      *
-     * @pre codice != null && !codice.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre codice != null && !codice.isEmpty()
      *
      * @param[in] codice Codice (o prefisso/sottostringa) da cercare.
      * @return Lista delle aule corrispondenti (mai null; vuota se non ci sono risultati).
@@ -226,8 +93,8 @@ public class GestioneAula implements GestoreModificabile<Aula, String> {
     /**
      * @brief Cerca le aule il cui nome corrisponde o contiene la stringa fornita.
      *
-     * @pre nome != null && !nome.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre nome != null && !nome.isEmpty()
+     * 
      *
      * @param[in] nome Nome (o parte del nome) da cercare.
      * @return Lista delle aule corrispondenti (mai null; vuota se non ci sono risultati).
@@ -240,12 +107,47 @@ public class GestioneAula implements GestoreModificabile<Aula, String> {
      * @brief Cerca le aule che dispongono di almeno la capienza minima indicata.
      *
      * @pre minCapienza > 0
-     * @post Lo stato del gestore rimane invariato.
+     * 
      *
      * @param[in] minCapienza Capienza minima richiesta.
      * @return Lista delle aule con capienza >= minCapienza (mai null; vuota se non ci sono risultati).
      */
     private List<Aula> cercaPerCapienza(int minCapienza) {
         return null;
+    }
+
+    @Override
+    public boolean modifica(Aula elemento) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public List<Aula> getTutti() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public List<Aula> cerca(String testo) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public boolean aggiungi(Aula elemento) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public boolean rimuovi(String id) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void salva() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void carica() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 }

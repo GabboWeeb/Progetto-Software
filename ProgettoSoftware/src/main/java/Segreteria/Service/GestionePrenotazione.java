@@ -1,309 +1,4 @@
 /**
-* @file 
-* @brief
-*
-* @details 
-*
-* @date Dicembre 05, 2026
-* @version 1.0
-*/
-package Segreteria.Service;
-
-public class GestionePrenotazione implements Gestore<String, Aula>{
-    
-    private Map<Integer, Prenotazione> prenotazioni;
-    private Repository<Prenotazione> repository;
-    private Clock clock;
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public GestionePrenotazione(Repository<Prenotazione> repository, Clock clock) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public Prenotazione validaEStandardizza(String denominazione, String tipoAttività, Docente docente, Aula aula, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
-
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public boolean docenteDisponibile(String emailDocente, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
-
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public boolean aulaDisponibile(String codice, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<Docente> filtraDocentiDisponibili(List<Docente> docenti, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<Aula> filtraAuleDisponibili(List<Aula> Aule, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<Prenotazione> getPrenotazioniInCorso(String testo) {}
-
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<Prenotazione> cercaInCorso(String testo) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    private List<Prenotazione> cercaPerDocente(String testo) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    private List<Prenotazione> cercaPerAula(String testo) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public int contaPerDocente(String emailDocente) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public int contaPerAula(String codice) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public int rimuoviPerDocente(String emailDocente) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public int rimuoviPerAula(String codice) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<Prenotazione> pulisciPrenotazioniScadute() {}
-}
-
-
-
-/**
  * @file GestionePrenotazione.java
  * @brief Servizio per la gestione delle prenotazioni delle aule.
  *
@@ -333,7 +28,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 
-public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
+public class GestionePrenotazione implements Gestore<Integer, Prenotazione> {
 
     private final Map<Integer, Prenotazione> prenotazioni;
     private final Repository<Prenotazione> repository;
@@ -366,8 +61,8 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      * aula, data e orari siano validi (con inizio precedente a fine) e normalizza
      * le stringhe prima di costruire l'oggetto Prenotazione.
      *
-     * @pre denominazione != null && !denominazione.trim().isEmpty()
-     * @pre tipoAttivita != null && !tipoAttivita.trim().isEmpty()
+     * @pre denominazione != null && !denominazione.isEmpty()
+     * @pre tipoAttivita != null && !tipoAttivita.isEmpty()
      * @pre docente != null
      * @pre aula != null
      * @pre data != null
@@ -395,10 +90,9 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      * @details Controlla che non esistano prenotazioni già registrate per il docente
      * identificato da emailDocente che si sovrappongano alla fascia specificata.
      *
-     * @pre emailDocente != null && !emailDocente.trim().isEmpty()
+     * @pre emailDocente != null && !emailDocente.isEmpty()
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
-     * @post Lo stato del gestore rimane invariato.
      *
      * @param[in] emailDocente Email identificativa del docente.
      * @param[in] data         Data della fascia da verificare.
@@ -417,10 +111,9 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      * @details Controlla che non esistano prenotazioni già registrate per l'aula
      * identificata da codice che si sovrappongano alla fascia specificata.
      *
-     * @pre codice != null && !codice.trim().isEmpty()
+     * @pre codice != null && !codice.isEmpty()
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
-     * @post Lo stato del gestore rimane invariato.
      *
      * @param[in] codice     Codice identificativo dell'aula.
      * @param[in] data       Data della fascia da verificare.
@@ -477,9 +170,8 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      * @details Valuta quali prenotazioni risultano attive rispetto all'istante
      * corrente fornito dal clock configurato.
      *
-     * @post Lo stato del gestore rimane invariato.
      *
-     * @return Lista delle prenotazioni attualmente in corso (mai null).
+     * @return Lista delle prenotazioni attualmente in corso.
      */
     public List<Prenotazione> getPrenotazioniInCorso() {
         return null;
@@ -492,10 +184,9 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      * la corrispondenza del testo con docente, aula, denominazione o tipo di attività.
      *
      * @pre testo != null
-     * @post Lo stato del gestore rimane invariato.
      *
      * @param[in] testo Criterio di ricerca testuale.
-     * @return Lista delle prenotazioni in corso corrispondenti al filtro (mai null).
+     * @return Lista delle prenotazioni in corso corrispondenti al filtro.
      */
     public List<Prenotazione> cercaInCorso(String testo) {
         return null;
@@ -504,11 +195,10 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
     /**
      * @brief Cerca le prenotazioni associate a docenti corrispondenti al testo fornito.
      *
-     * @pre testo != null && !testo.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre testo != null && !testo.isEmpty()
      *
      * @param[in] testo Cognome, nome o email (anche parziale) del docente da cercare.
-     * @return Lista delle prenotazioni corrispondenti (mai null).
+     * @return Lista delle prenotazioni corrispondenti.
      */
     private List<Prenotazione> cercaPerDocente(String testo) {
         return null;
@@ -517,11 +207,10 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
     /**
      * @brief Cerca le prenotazioni associate ad aule corrispondenti al testo fornito.
      *
-     * @pre testo != null && !testo.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre testo != null && !testo.isEmpty()
      *
      * @param[in] testo Codice o nome (anche parziale) dell'aula da cercare.
-     * @return Lista delle prenotazioni corrispondenti (mai null).
+     * @return Lista delle prenotazioni corrispondenti.
      */
     private List<Prenotazione> cercaPerAula(String testo) {
         return null;
@@ -530,8 +219,7 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
     /**
      * @brief Conta il numero di prenotazioni associate a un determinato docente.
      *
-     * @pre emailDocente != null && !emailDocente.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre emailDocente != null && !emailDocente.isEmpty()
      *
      * @param[in] emailDocente Email identificativa del docente.
      * @return Numero di prenotazioni attualmente registrate per il docente (>= 0).
@@ -543,8 +231,7 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
     /**
      * @brief Conta il numero di prenotazioni associate a una determinata aula.
      *
-     * @pre codice != null && !codice.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre codice != null && !codice.isEmpty()
      *
      * @param[in] codice Codice identificativo dell'aula.
      * @return Numero di prenotazioni attualmente registrate per l'aula (>= 0).
@@ -559,7 +246,7 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      * @details Utilizzato per mantenere l'integrità referenziale in caso di
      * eliminazione di un docente dall'archivio.
      *
-     * @pre emailDocente != null && !emailDocente.trim().isEmpty()
+     * @pre emailDocente != null && !emailDocente.isEmpty()
      * @post Nessuna prenotazione nell'archivio fa più riferimento a emailDocente.
      *
      * @param[in] emailDocente Email identificativa del docente.
@@ -575,7 +262,7 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      * @details Utilizzato per mantenere l'integrità referenziale in caso di
      * eliminazione di un'aula dall'archivio.
      *
-     * @pre codice != null && !codice.trim().isEmpty()
+     * @pre codice != null && !codice.isEmpty()
      * @post Nessuna prenotazione nell'archivio fa più riferimento a codice.
      *
      * @param[in] codice Codice identificativo dell'aula.
@@ -597,5 +284,35 @@ public class GestionePrenotazione implements Gestore<Prenotazione, Integer> {
      */
     public List<Prenotazione> pulisciPrenotazioniScadute() {
         return null;
+    }
+
+    @Override
+    public List<Prenotazione> getTutti() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public List<Prenotazione> cerca(String testo) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public boolean aggiungi(Prenotazione elemento) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public boolean rimuovi(Integer id) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void salva() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void carica() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 }

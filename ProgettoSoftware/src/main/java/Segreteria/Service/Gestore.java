@@ -1,133 +1,3 @@
-/*
-* @file Gestore.java
-* @brief
-*
-* @details 
-*
-* @date Dicembre 05, 2026
-* @version 1.0
-*/
-package Segreteria.Service;
-
-public interface Gestore<K, T> {
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<T> getTutti();
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<T> cerca();
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public boolean aggiungi(T elemento);
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public boolean rimuovi(K id);
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public void salva();
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    *
-    * @throws
-    * 
-    * @return
-    */
-    public void carica();
-}
-
-
-
 /**
  * @file Gestore.java
  * @brief Interfaccia generica per i servizi di gestione delle entità di dominio.
@@ -154,11 +24,10 @@ public interface Gestore<K, T> {
      *
      * @details Recupera tutte le istanze attualmente presenti nell'archivio in memoria.
      *
-     * @post Lo stato dell'archivio rimane invariato.
      *
      * @return Lista contenente tutte le entità presenti (mai null; vuota se l'archivio è vuoto).
      */
-    public List<T> getTutti();
+    List<T> getTutti();
 
     /**
      * @brief Cerca le entità corrispondenti al criterio testuale fornito.
@@ -167,12 +36,11 @@ public interface Gestore<K, T> {
      * (tipicamente case-insensitive e parziale) sui campi principali dell'entità.
      *
      * @pre testo != null
-     * @post Lo stato dell'archivio rimane invariato.
      *
      * @param[in] testo Criterio di ricerca testuale.
      * @return Lista delle entità corrispondenti al filtro (mai null; vuota se non vi sono corrispondenze).
      */
-    public List<T> cerca(String testo);
+    List<T> cerca(String testo);
 
     /**
      * @brief Aggiunge una nuova entità all'archivio.
@@ -181,12 +49,12 @@ public interface Gestore<K, T> {
      * presente un'entità con lo stesso identificativo.
      *
      * @pre elemento != null
-     * @post Se l'operazione ha successo, elemento è presente nell'archivio e la dimensione aumenta di 1.
+     * @post Se l'operazione ha successo, elemento è presente nell'archivio.
      *
      * @param[in] elemento Entità da inserire nell'archivio.
      * @return true se l'entità è stata aggiunta con successo, false se era già presente o non inseribile.
      */
-    public boolean aggiungi(T elemento);
+    boolean aggiungi(T elemento);
 
     /**
      * @brief Rimuove dall'archivio l'entità identificata dalla chiave fornita.
@@ -197,7 +65,7 @@ public interface Gestore<K, T> {
      * @param[in] id Chiave identificativa dell'entità da rimuovere.
      * @return true se l'entità è stata trovata e rimossa, false se non era presente.
      */
-    public boolean rimuovi(K id);
+    boolean rimuovi(K id);
 
     /**
      * @brief Persiste lo stato corrente dell'archivio sul repository associato.
@@ -207,7 +75,7 @@ public interface Gestore<K, T> {
      *
      * @post I dati sul repository risultano allineati con lo stato corrente in memoria.
      */
-    public void salva();
+    void salva();
 
     /**
      * @brief Carica le entità dal repository associato nell'archivio in memoria.
@@ -217,5 +85,5 @@ public interface Gestore<K, T> {
      *
      * @post L'archivio in memoria contiene i dati caricati dal repository.
      */
-    public void carica();
+    void carica();
 }

@@ -1,117 +1,3 @@
-/*
-* @file GestioneDocenti.java
-* @brief
-*
-* @details 
-*
-* @date Dicembre 05, 2026
-* @version 1.0
-*/
-package Segreteria.Service;
-
-public class GestioneDocente implements Gestore<String, Docente> {
-    
-    private Map<String, Docente> docenti;
-    private Repository<Docente> repository;
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public GestioneDocente(Repository<Docente> repository) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public Docente validaEStandardizza(String nome, String cognome, String email) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public boolean esisteEmail(String email) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    private List<Docente> cercaPerCognome(String cognome) {}
-    
-    /**
-    * @brief Calculates the factorial of a number.
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    private List<Docente> cercaPerEmail(String email) {}
-}
-
-
-
 /**
  * @file GestioneDocente.java
  * @brief Servizio per la gestione dei docenti.
@@ -135,7 +21,7 @@ import Segreteria.Repository.Repository;
 import java.util.List;
 import java.util.Map;
 
-public class GestioneDocente implements GestoreModificabile<Docente, String> {
+public class GestioneDocente implements GestoreModificabile<String,Docente> {
 
     private final Map<String, Docente> docenti;
     private final Repository<Docente> repository;
@@ -163,9 +49,9 @@ public class GestioneDocente implements GestoreModificabile<Docente, String> {
      * l'email rispetti un formato valido; normalizza le stringhe (es. trim,
      * capitalizzazione di nome/cognome, email in minuscolo) prima di creare l'oggetto.
      *
-     * @pre nome != null && !nome.trim().isEmpty()
-     * @pre cognome != null && !cognome.trim().isEmpty()
-     * @pre email != null && !email.trim().isEmpty()
+     * @pre nome != null && !nome.isEmpty()
+     * @pre cognome != null && !cognome.isEmpty()
+     * @pre email != null && !email.isEmpty()
      * @post Lo stato dell'archivio in memoria rimane invariato.
      *
      * @param[in] nome    Nome del docente.
@@ -181,8 +67,7 @@ public class GestioneDocente implements GestoreModificabile<Docente, String> {
     /**
      * @brief Verifica se esiste già un docente registrato con l'email specificata.
      *
-     * @pre email != null && !email.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre email != null && !email.isEmpty()
      *
      * @param[in] email Indirizzo email da controllare.
      * @return true se l'email è già presente in archivio, false altrimenti.
@@ -194,8 +79,7 @@ public class GestioneDocente implements GestoreModificabile<Docente, String> {
     /**
      * @brief Cerca i docenti il cui cognome corrisponde o contiene la stringa fornita.
      *
-     * @pre cognome != null && !cognome.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre cognome != null && !cognome.isEmpty()
      *
      * @param[in] cognome Cognome (o parte del cognome) da cercare.
      * @return Lista dei docenti corrispondenti (mai null; vuota se non ci sono risultati).
@@ -207,13 +91,47 @@ public class GestioneDocente implements GestoreModificabile<Docente, String> {
     /**
      * @brief Cerca i docenti la cui email corrisponde o contiene la stringa fornita.
      *
-     * @pre email != null && !email.trim().isEmpty()
-     * @post Lo stato del gestore rimane invariato.
+     * @pre email != null && !email.isEmpty()
      *
      * @param[in] email Indirizzo email (o sottostringa) da cercare.
      * @return Lista dei docenti corrispondenti (mai null; vuota se non ci sono risultati).
      */
     private List<Docente> cercaPerEmail(String email) {
         return null;
+    }
+
+    @Override
+    public boolean modifica(Docente elemento) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public List<Docente> getTutti() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public List<Docente> cerca(String testo) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public boolean aggiungi(Docente elemento) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public boolean rimuovi(String id) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void salva() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void carica() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 }
