@@ -6,9 +6,8 @@
  * una specifica attività didattica o accademica, in una determinata data e
  * fascia oraria, eventualmente con ricorrenza settimanale.
  *
- * @invariant id > 0
- * @invariant tipoAttivita != null && !tipoAttivita.trim().isEmpty()
- * @invariant denominazione != null && !denominazione.trim().isEmpty()
+ * @invariant tipoAttivita != null && !tipoAttivita.isEmpty()
+ * @invariant denominazione != null && !denominazione.isEmpty()
  * @invariant docente != null
  * @invariant aula != null
  * @invariant data != null
@@ -24,7 +23,13 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Prenotazione implements Comparable<Prenotazione> {
-
+    
+    private static int cont;
+    
+    static {
+        cont=0;
+    }
+    
     private final int id;
     private String tipoAttivita;
     private String denominazione;
@@ -42,16 +47,14 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * validati e standardizzati dal livello di servizio (GestionePrenotazione)
      * o caricati da persistenza.
      *
-     * @pre id > 0
-     * @pre tipoAttivita != null && !tipoAttivita.trim().isEmpty()
-     * @pre denominazione != null && !denominazione.trim().isEmpty()
+     * @pre tipoAttivita != null && !tipoAttivita.isEmpty()
+     * @pre denominazione != null && !denominazione.isEmpty()
      * @pre docente != null
      * @pre aula != null
      * @pre data != null
      * @pre oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
      * @post Tutti gli attributi della prenotazione sono inizializzati con i parametri forniti.
      *
-     * @param[in] id            Identificativo numerico univoco della prenotazione.
      * @param[in] tipoAttivita  Tipologia dell'attività (es. lezione, esame, seminario).
      * @param[in] denominazione Nome o descrizione dell'attività prenotata.
      * @param[in] docente       Docente titolare della prenotazione.
@@ -61,8 +64,8 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * @param[in] oraFine       Orario di fine della fascia prenotata.
      * @param[in] ricorrente    true se la prenotazione si ripete settimanalmente, false altrimenti.
      */
-    public Prenotazione(int id, String tipoAttivita, String denominazione, Docente docente, Aula aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente) {
-        this.id = id;
+    public Prenotazione(String tipoAttivita, String denominazione, Docente docente, Aula aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente) {
+        this.id = cont++;
         this.tipoAttivita = tipoAttivita;
         this.denominazione = denominazione;
         this.docente = docente;
@@ -76,7 +79,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce l'identificativo univoco della prenotazione.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return L'ID numerico della prenotazione.
      */
     public int getId() {
@@ -86,7 +89,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce la tipologia di attività della prenotazione.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return Il tipo di attività.
      */
     public String getTipoAttivita() {
@@ -96,7 +99,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce la denominazione dell'attività prenotata.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return La denominazione dell'attività.
      */
     public String getDenominazione() {
@@ -106,7 +109,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce il docente associato alla prenotazione.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return L'istanza di Docente titolare della prenotazione.
      */
     public Docente getDocente() {
@@ -116,7 +119,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce l'aula associata alla prenotazione.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return L'istanza di Aula riservata dalla prenotazione.
      */
     public Aula getAula() {
@@ -126,7 +129,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce la data della prenotazione.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return La data della prenotazione.
      */
     public LocalDate getData() {
@@ -136,7 +139,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce l'orario di inizio della prenotazione.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return L'ora di inizio.
      */
     public LocalTime getOraInizio() {
@@ -146,7 +149,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Restituisce l'orario di fine della prenotazione.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return L'ora di fine.
      */
     public LocalTime getOraFine() {
@@ -156,7 +159,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
     /**
      * @brief Indica se la prenotazione è ricorrente.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      * @return true se la prenotazione è ricorrente, false se è singola.
      */
     public boolean isRicorrente() {
@@ -171,7 +174,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * non scade automaticamente.
      *
      * @pre adesso != null
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      *
      * @param[in] adesso Istante temporale di riferimento per la verifica.
      * @return true se la prenotazione è scaduta, false altrimenti.
@@ -188,7 +191,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * ricade nell'intervallo [oraInizio, oraFine).
      *
      * @pre adesso != null
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      *
      * @param[in] adesso Istante temporale di riferimento per la verifica.
      * @return true se la prenotazione è attiva nell'istante specificato, false altrimenti.
@@ -206,7 +209,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
      *
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      *
      * @param[in] data       Data della fascia da confrontare.
      * @param[in] inizio     Orario di inizio della fascia da confrontare.
@@ -224,7 +227,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * @details Due istanze di Prenotazione sono considerate uguali se e solo se
      * possiedono lo stesso identificativo univoco (id).
      *
-     * @post Lo stato dell'oggetto rimane invariato.
+     * 
      *
      * @param[in] obj Oggetto da confrontare con la prenotazione corrente.
      * @return true se obj è un'istanza di Prenotazione con lo stesso id, false altrimenti.
@@ -244,7 +247,6 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * @post Lo stato di entrambi gli oggetti rimane invariato.
      *
      * @param[in] other L'altra prenotazione con cui effettuare il confronto.
-     * @throws NullPointerException se other è null.
      * @return Un valore negativo, zero o positivo se questa prenotazione precede,
      *         è uguale o segue other nell'ordinamento naturale.
      */
