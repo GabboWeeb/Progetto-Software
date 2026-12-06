@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['gestioneaula_0',['GestioneAula',['../class_segreteria_1_1_service_1_1_gestione_aula.html#aceb7f3649c789ab8a8d06443ed59562a',1,'Segreteria::Service::GestioneAula']]],
+  ['gestionedocente_1',['GestioneDocente',['../class_segreteria_1_1_service_1_1_gestione_docente.html#a30c7302a496364ef40ed861948a3b6d1',1,'Segreteria::Service::GestioneDocente']]],
+  ['gestioneprenotazione_2',['GestionePrenotazione',['../class_segreteria_1_1_service_1_1_gestione_prenotazione.html#a36d2ed01ada6c45f560699f8affe30d4',1,'Segreteria::Service::GestionePrenotazione']]],
+  ['getaula_3',['getAula',['../class_segreteria_1_1_model_1_1_prenotazione.html#a42642949148a29dc265ace07359b20c2',1,'Segreteria::Model::Prenotazione']]],
+  ['getcapienza_4',['getCapienza',['../class_segreteria_1_1_model_1_1_aula.html#a926abd2098a3fa0c57e275c059f4cadd',1,'Segreteria::Model::Aula']]],
+  ['getcodice_5',['getCodice',['../class_segreteria_1_1_model_1_1_aula.html#ad47c4b9c5d016ec8d3de252220b74509',1,'Segreteria::Model::Aula']]],
+  ['getcognome_6',['getCognome',['../class_segreteria_1_1_model_1_1_docente.html#a290968c0b62aff651592652d6a155791',1,'Segreteria::Model::Docente']]],
+  ['getdata_7',['getData',['../class_segreteria_1_1_model_1_1_prenotazione.html#af0d796e51590433f3e90aa6b4d5f2867',1,'Segreteria::Model::Prenotazione']]],
+  ['getdenominazione_8',['getDenominazione',['../class_segreteria_1_1_model_1_1_prenotazione.html#a7851f93d6d9e8c7721d97672c6781a93',1,'Segreteria::Model::Prenotazione']]],
+  ['getdocente_9',['getDocente',['../class_segreteria_1_1_model_1_1_prenotazione.html#ae35264f87fe678a0aba2ad5569c050f9',1,'Segreteria::Model::Prenotazione']]],
+  ['getedificio_10',['getEdificio',['../class_segreteria_1_1_model_1_1_aula.html#ad05ea09b1c380c931d1a932dbad9032d',1,'Segreteria::Model::Aula']]],
+  ['getemail_11',['getEmail',['../class_segreteria_1_1_model_1_1_docente.html#a19cbc36189ccfa6902805f8cd033c9d4',1,'Segreteria::Model::Docente']]],
+  ['getid_12',['getId',['../class_segreteria_1_1_model_1_1_prenotazione.html#ac1327d937b91a190b0b972702872df50',1,'Segreteria::Model::Prenotazione']]],
+  ['getnome_13',['getNome',['../class_segreteria_1_1_model_1_1_aula.html#a25bdf8f9a5d707f03c10bba04b400527',1,'Segreteria.Model.Aula.getNome()'],['../class_segreteria_1_1_model_1_1_docente.html#a11bde457d87b0067d0ca21ec808da20c',1,'Segreteria.Model.Docente.getNome()']]],
+  ['getorafine_14',['getOraFine',['../class_segreteria_1_1_model_1_1_prenotazione.html#a4f8ccb102c75c0304fc9e6fefff2f023',1,'Segreteria::Model::Prenotazione']]],
+  ['getorainizio_15',['getOraInizio',['../class_segreteria_1_1_model_1_1_prenotazione.html#a34846867a68961d3d340c4d33b85fa24',1,'Segreteria::Model::Prenotazione']]],
+  ['getpiano_16',['getPiano',['../class_segreteria_1_1_model_1_1_aula.html#ab3e1d769381d3bdbe5e17b529d73e418',1,'Segreteria::Model::Aula']]],
+  ['getprenotazioniincorso_17',['getPrenotazioniInCorso',['../class_segreteria_1_1_service_1_1_gestione_prenotazione.html#aa5613d623e7dc3fd3f7b1c9ad77015a1',1,'Segreteria::Service::GestionePrenotazione']]],
+  ['gettipoattivita_18',['getTipoAttivita',['../class_segreteria_1_1_model_1_1_prenotazione.html#a4f4b2bdb41d7b93d44a5f82d8ba650ec',1,'Segreteria::Model::Prenotazione']]],
+  ['gettutti_19',['getTutti',['../class_segreteria_1_1_service_1_1_gestione_aula.html#a79560e151182e80970073a84dbb39d80',1,'Segreteria.Service.GestioneAula.getTutti()'],['../class_segreteria_1_1_service_1_1_gestione_docente.html#a32d9040b046db1adae46e69ae196c2ac',1,'Segreteria.Service.GestioneDocente.getTutti()'],['../class_segreteria_1_1_service_1_1_gestione_prenotazione.html#aa21ddfd557171af33a508f630f2febd1',1,'Segreteria.Service.GestionePrenotazione.getTutti()'],['../interface_segreteria_1_1_service_1_1_gestore.html#ad665f2bf2c23b825e50495aac9b2f238',1,'Segreteria.Service.Gestore.getTutti()']]]
+];
