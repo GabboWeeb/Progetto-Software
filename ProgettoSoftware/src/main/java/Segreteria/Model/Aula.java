@@ -6,10 +6,10 @@
  * identificata univocamente da un codice immutabile e caratterizzata da
  * nome, edificio, piano e capienza.
  *
- * @invariant codice != null && !codice.isBlank()
- * @invariant nome != null && !nome.isBlank()
- * @invariant edificio != null && !edificio.isBlank()
- * @invariant piano != null && !piano.isBlank()
+ * @invariant codice != null && !codice.isEmpty()
+ * @invariant nome != null && !nome.isEmpty()
+ * @invariant edificio != null && !edificio.isEmpty()
+ * @invariant piano != null && !piano.isEmpty()
  * @invariant capienza > 0
  *
  * @date Dicembre 05, 2026
@@ -32,10 +32,10 @@ public class Aula implements Comparable<Aula> {
      * @details Inizializza una nuova istanza di Aula con i valori già
      * validati e standardizzati dal livello di servizio (GestioneAula).
      *
-     * @pre codice != null && !codice.isBlank()
-     * @pre nome != null && !nome.isBlank()
-     * @pre edificio != null && !edificio.isBlank()
-     * @pre piano != null && !piano.isBlank()
+     * @pre codice != null && !codice.isEmpty()
+     * @pre nome != null && !nome.isEmpty()
+     * @pre edificio != null && !edificio.isEmpty()
+     * @pre piano != null && !piano.isEmpty()
      * @pre capienza > 0
      * @post Tutti gli attributi dell'aula sono inizializzati con i parametri forniti.
      *
@@ -56,7 +56,6 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Restituisce il codice identificativo dell'aula.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
      * @return Il codice univoco dell'aula.
      */
     public String getCodice() {
@@ -66,7 +65,6 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Restituisce il nome dell'aula.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
      * @return Il nome dell'aula.
      */
     public String getNome() {
@@ -76,7 +74,6 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Restituisce l'edificio in cui si trova l'aula.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
      * @return Il nome o codice dell'edificio.
      */
     public String getEdificio() {
@@ -86,7 +83,6 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Restituisce il piano in cui si trova l'aula.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
      * @return Il piano dell'aula.
      */
     public String getPiano() {
@@ -96,7 +92,6 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Restituisce la capienza massima dell'aula.
      *
-     * @post Lo stato dell'oggetto rimane invariato.
      * @return Il numero di posti disponibili.
      */
     public int getCapienza() {
@@ -106,8 +101,7 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Imposta un nuovo nome per l'aula.
      *
-     * @pre nome != null && !nome.isBlank()
-     * @post this.nome.equals(nome)
+     * @pre nome != null && !nome.isEmpty()
      *
      * @param[in] nome Nuovo nome dell'aula.
      */
@@ -118,8 +112,7 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Imposta un nuovo edificio per l'aula.
      *
-     * @pre edificio != null && !edificio.isBlank()
-     * @post this.edificio.equals(edificio)
+     * @pre edificio != null && !edificio.isEmpty()
      *
      * @param[in] edificio Nuovo edificio dell'aula.
      */
@@ -130,8 +123,7 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Imposta un nuovo piano per l'aula.
      *
-     * @pre piano != null && !piano.isBlank()
-     * @post this.piano.equals(piano)
+     * @pre piano != null && !piano.isEmpty()
      *
      * @param[in] piano Nuovo piano dell'aula.
      */
@@ -143,7 +135,6 @@ public class Aula implements Comparable<Aula> {
      * @brief Imposta una nuova capienza per l'aula.
      *
      * @pre capienza > 0
-     * @post this.capienza == capienza
      *
      * @param[in] capienza Nuova capienza massima dell'aula.
      */
@@ -158,7 +149,6 @@ public class Aula implements Comparable<Aula> {
      * possiedono lo stesso codice identificativo (case-insensitive o esatto
      * in base alla standardizzazione).
      *
-     * @post Lo stato dell'oggetto rimane invariato.
      *
      * @param[in] obj Oggetto da confrontare con l'aula corrente.
      * @return true se obj è un'istanza di Aula con lo stesso codice, false altrimenti.
@@ -171,14 +161,12 @@ public class Aula implements Comparable<Aula> {
     /**
      * @brief Confronta questa aula con un'altra per definirne l'ordinamento naturale.
      *
-     * @details L'ordinamento avviene confrontando lessicograficamente il codice
+     * @details L'ordinamento avviene confrontando in maniera lessicografica il codice
      * identificativo (o il nome, in base alla specifica di visualizzazione).
      *
      * @pre other != null
-     * @post Lo stato di entrambi gli oggetti rimane invariato.
      *
      * @param[in] other L'altra aula con cui effettuare il confronto.
-     * @throws NullPointerException se other è null.
      * @return Un valore negativo, zero o positivo se questa aula precede,
      *         è uguale o segue other nell'ordinamento naturale.
      */
