@@ -87,7 +87,7 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      *         in caso di errore di scrittura del file.
      */
     @Override
-    public void salvaTutti(Object elementi) {
+    public void salvaTutti(List<Prenotazione> prenotazioni) {
 
     }
 
