@@ -19,7 +19,6 @@ package Segreteria.UI.Controller;
 import Segreteria.Model.Docente;
 import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
-import Segreteria.UI.View.ViewDocente;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
