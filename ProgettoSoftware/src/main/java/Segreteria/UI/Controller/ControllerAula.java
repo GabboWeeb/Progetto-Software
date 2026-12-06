@@ -1,34 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package Segreteria.UI.Controller;
-
-import java.net.URL;
-import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
-
-/**
- * FXML Controller class
- *
- * @author gabri
- */
-public class AuleController implements Initializable {
-
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
-}
-
-
-
-
 /**
  * @file ControllerAula.java
  * @brief Controller MVC per la gestione delle aule.
@@ -47,15 +16,17 @@ public class AuleController implements Initializable {
 
 package Segreteria.UI.Controller;
 
+import javafx.fxml.FXML;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.Initializable;
 import Segreteria.Model.Aula;
 import Segreteria.Service.GestioneAula;
 import Segreteria.Service.GestionePrenotazione;
-import Segreteria.UI.View.ViewAula;
 import java.util.List;
 
-public class ControllerAula {
+public class ControllerAula implements Initializable {
 
-    private ViewAula view;
     private final GestioneAula gestoreAule;
     private final GestionePrenotazione gestorePrenotazioni;
 
@@ -173,4 +144,10 @@ public class ControllerAula {
     private List<String[]> creaRighe(List<Aula> aule) {
         return null;
     }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
 }
+

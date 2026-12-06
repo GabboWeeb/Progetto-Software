@@ -1,34 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package Segreteria.UI.Controller;
-
-import java.net.URL;
-import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
-
-/**
- * FXML Controller class
- *
- * @author gabri
- */
-public class PrenotazioniController implements Initializable {
-
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
-}
-
-
-
-
 /**
  * @file ControllerPrenotazione.java
  * @brief Controller MVC per la gestione delle prenotazioni delle aule.
@@ -51,11 +20,12 @@ import Segreteria.Model.Prenotazione;
 import Segreteria.Service.GestioneAula;
 import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
-import Segreteria.UI.View.ViewPrenotazione;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.Initializable;
 
-public class ControllerPrenotazione {
+public class ControllerPrenotazione implements Initializable {
 
-    private ViewPrenotazione prenotazioneView;
     private final GestionePrenotazione gestorePrenotazioni;
     private final GestioneDocente gestoreDocenti;
     private final GestioneAula gestoreAule;
@@ -187,5 +157,10 @@ public class ControllerPrenotazione {
      * @post La vista prenotazioni è chiusa e il controllo torna a ControllerHome.
      */
     public void tornaAllaHome() {
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 }

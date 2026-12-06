@@ -1,33 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package Segreteria.UI.Controller;
-
-import java.net.URL;
-import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
-
-/**
- * FXML Controller class
- *
- * @author gabri
- */
-public class HomeController implements Initializable {
-
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
-}
-
-
-
 /**
  * @file ControllerHome.java
  * @brief Controller MVC per la schermata principale (Home) dell'applicazione.
@@ -50,11 +20,12 @@ package Segreteria.UI.Controller;
 import Segreteria.Service.GestioneAula;
 import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
-import Segreteria.UI.View.ViewHome;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.Initializable;
 
-public class ControllerHome {
+public class ControllerHome implements Initializable {
 
-    private ViewHome homeView;
     private final GestioneDocente gestoreDocenti;
     private final GestioneAula gestoreAule;
     private final GestionePrenotazione gestorePrenotazioni;
@@ -171,5 +142,10 @@ public class ControllerHome {
      * @post Il form di creazione prenotazione è visualizzato all'utente.
      */
     public void apriNuovaPrenotazione() {
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 }
