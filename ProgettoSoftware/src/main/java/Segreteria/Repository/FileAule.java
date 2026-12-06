@@ -69,7 +69,7 @@ public class FileAule implements Repository<Aula> {
      *         in caso di errore di scrittura del file.
      */
     @Override
-    public void salvaTutti(Object elementi) { //come parametro si prende Object elementi perchè deve implementare un metodo astratto, poi fai il cast all'interno del metodo per avere List<Aule>
+    public void salvaTutti(List <Aula> aule) { //come parametro si prende Object elementi perchè deve implementare un metodo astratto, poi fai il cast all'interno del metodo per avere List<Aule>
 
     }
 
