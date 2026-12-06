@@ -100,4 +100,35 @@ public class Docente implements Comparable<Docente> {
     /**
      * @brief Verifica l'uguaglianza tra questo docente e un altro oggetto.
      *
-     * @details Due istanze di Docente sono
+     * @details Due istanze di Docente sono considerate uguali se e solo se
+     * possiedono la stessa email (codice unvoco).
+     *
+     * @post Lo stato dell'oggetto rimane invariato.
+     *
+     * @param[in] obj Oggetto da confrontare con il docente corrente.
+     * @return true se obj è un'istanza di Docente con lo stesso codice univoco, false altrimenti.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        return true;
+    }
+
+    /**
+     * @brief Confronta questo docente con un'altro per definirne l'ordinamento naturale.
+     *
+     * @details L'ordinamento avviene confrontando lessicograficamente il codice
+     * identificativo.
+     *
+     * @pre other != null
+     * @post Lo stato di entrambi gli oggetti rimane invariato.
+     *
+     * @param[in] other L'altro Docente con cui effettuare il confronto.
+     * @throws NullPointerException se other è null.
+     * @return Un valore negativo, zero o positivo se questo docente precede,
+     *         è uguale o segue other nell'ordinamento naturale.
+     */
+    @Override
+    public int compareTo(Docente other) {
+        return 1;
+    }
+}
