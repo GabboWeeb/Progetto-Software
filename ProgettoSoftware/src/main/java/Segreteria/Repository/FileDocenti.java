@@ -1,95 +1,4 @@
 /**
-* @file FileDocenti.java
-* @brief 
-*
-* @details 
-*
-* @date Dicembre 05, 2026
-* @version 1.0
-*/
-package Segreteria.Repository;
-
-import Segreteria.Model.Docente;
-import java.util.List;
-
-public class FileDocenti {
-    
-    private String percorsoFile;
-    
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public FileDocenti(String percorsoFile){
-        this.percorsoFile = percorsoFile;
-    }
-    
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public List<Docente> caricaTutti(){
-        
-    }
-    
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
-    public void salvaTutti(List<Docente> docenti){
-        
-    }
-    
-    private String serializza(Docente d){
-        
-    }
-    
-    private Docente deserializza(String riga){
-        
-    }
-}
-
-
-/**
  * @file FileDocenti.java
  * @brief Implementazione su file del repository per la persistenza dei docenti.
  *
@@ -140,7 +49,6 @@ public class FileDocenti implements Repository<Docente> {
      *         in caso di errore di lettura del file.
      * @return Lista dei docenti caricati dal file (mai null).
      */
-    @Override
     public List<Docente> caricaTutti() {
         return null;
     }
@@ -160,7 +68,7 @@ public class FileDocenti implements Repository<Docente> {
      *         in caso di errore di scrittura del file.
      */
     @Override
-    public void salvaTutti(List<Docente> docenti) {
+    public void salvaTutti(Object elementi) {
 
     }
 
