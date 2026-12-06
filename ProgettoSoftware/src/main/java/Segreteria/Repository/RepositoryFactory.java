@@ -22,63 +22,59 @@ import java.util.function.Function;
 public class RepositoryFactory {
     
     /**
-    * @brief Calculates the factorial of a number.
+    * @brief Crea un repository per la gestione dei docenti.
     *
-    * @details 
+    * @details Istanzia un'implementazione concreta dell'interfaccia
+     *         Repository dedicata alla persistenza dei docenti.
     * 
-    * @pre 
-    * @invariant
-    * @post
+    * @pre Il percorso specificato deve essere valido.
+    * @post Viene creato un repository associato ai docenti.
     * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
+    * @param[in] percorso Percorso del file utilizzato per
+    *           la persistenza dei docenti.
     * 
-    * @throws
-    * 
-    * @return
+    * @return Il repository per la gestione dei docenti.
     */
     public Repository<Docente> creaRepositoryDocenti(String percorso){ 
         return null; 
     }
     
     /**
-    * @brief Calculates the factorial of a number.
+    * @brief Crea un repository per la gestione delle aule.
     *
-    * @details 
+    * @details Istanzia un'implementazione concreta dell'interfaccia
+     *         Repository dedicata alla persistenza delle aule.
     * 
-    * @pre 
-    * @invariant
-    * @post
+    * @pre Il percorso specificato deve essere valido.
+    * @post Viene creato un repository associato alle aule.
     * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
+    * @param[in] percorso Percorso del file utilizzato per
+    *           la persistenza delle aule.
     * 
-    * @throws
-    * 
-    * @return
+    * @return Il repository per la gestione delle aule.
     */
     public Repository<Aula> creaRepositoryAule(String percorso){
         return null;
     }
     
     /**
-    * @brief Calculates the factorial of a number.
+    * @brief Crea un repository per la gestione delle prenotazioni.
     *
-    * @details 
+    * @details Istanzia un'implementazione concreta dell'interfaccia
+    *           Repository dedicata alla persistenza delle preotazioni,
+    *           utilizzando funzioni per individuare docenti e aule associati.
     * 
-    * @pre 
-    * @invariant
-    * @post
+    * @pre Il percorso specificato deve essere valido.
+    * @pre Le funzioni risolviDocente e risolviAula devono essere diverse da null.
+    * @post Viene creato un repository associato alle prenotazioni.
     * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
+    * @param[in] percorso Percorso del file utilizzato per
+    *           la persistenza dei docenti.
+    * @param[in] risolviDocente Funzione che, dato un identificativo,
+    *           restituisce il docente corrispondente.
+    * @param[in] risolviAula Funzione che, dato un identificativo,
+    *           restituisce l'aula corrispondente.
+    * @return Il repository per la gestione delle prenotazioni.
     */
     public Repository<Prenotazione> creaRepositoryPrenotazioni(String percorso, Function<String, Optional<Docente>> risolviDocente, Function<String, Optional<Aula>> risolviAula){
         return null;
