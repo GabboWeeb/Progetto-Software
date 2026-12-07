@@ -40,7 +40,6 @@ import javafx.scene.input.KeyEvent;
 public class ControllerAula implements Initializable {
 
     private GestioneAula gestoreAule;
-    private GestionePrenotazione gestorePrenotazioni;
     
     @FXML
     private Button btnHome;
@@ -85,10 +84,9 @@ public class ControllerAula implements Initializable {
      * @param[in] ga Servizio per la gestione delle aule.
      * @param[in] gp Servizio per la gestione delle prenotazioni.
      */
-    //public ControllerAula(GestioneAula ga, GestionePrenotazione gp) {
-    //    this.gestoreAule = ga;
-    //    this.gestorePrenotazioni = gp;
-    //}
+    public ControllerAula(GestioneAula ga) {
+        this.gestoreAule = new GestioneAula();
+    }
 
     /**
      * @brief Carica tutte le aule presenti in archivio e aggiorna la tabella della vista.
@@ -97,6 +95,7 @@ public class ControllerAula implements Initializable {
      * @post La tabella in ViewAula riflette l'elenco completo delle aule correnti.
      */
     public void caricaVista() {
+        
     }
 
     /**

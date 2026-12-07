@@ -21,6 +21,8 @@ import Segreteria.Repository.Repository;
 import Segreteria.Repository.RepositoryFactory;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 
 public class GestioneAula implements GestoreModificabile<String, Aula> {
 
@@ -40,7 +42,12 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
      */
     public GestioneAula() {
         repository = RepositoryFactory.creaRepositoryAule();
-        this.aule = null; // da inizializzare (es. new HashMap<>())
+        this.aule = new TreeMap<>();
+        
+        
+        for(Aula a : repository.caricaTutti()) {
+            aule.put(a.getCodice(), a);
+        }
     }
 
     /**
@@ -64,7 +71,7 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
      * @return Una nuova istanza di Aula con i campi validati e standardizzati.
      */
     public Aula validaEStandardizza(String nome, String edificio, String piano, int capienza) {
-        return null;
+        
     }
 
     /**
@@ -76,7 +83,7 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
      * @return true se il codice è già presente in archivio, false altrimenti.
      */
     public boolean esisteCodice(String codice) {
-        return false;
+        return aule.containsKey(codice);
     }
 
     /**
@@ -119,12 +126,21 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
 
     @Override
     public boolean modifica(Aula elemento) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        
+        if(elemento == null) return false;
+        
+        if(!aule.containsKey(elemento.getCodice())) return false;
+        
+        Aula a = validaEStandardizza(elemento.getNome(),elemento.getEdificio(),elemento.getPiano(),elemento.getCapienza());
+        a.setCodice(elemento.getCodice());
+        aule.replace(elemento.getCodice(), a);
+        
+        return true;
     }
 
     @Override
     public List<Aula> getTutti() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        List<Aula>
     }
 
     @Override

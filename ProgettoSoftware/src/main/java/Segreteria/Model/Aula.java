@@ -20,7 +20,7 @@ package Segreteria.Model;
 
 public class Aula implements Comparable<Aula> {
 
-    private final String codice;
+    private String codice;
     private String nome;
     private String edificio;
     private String piano;
@@ -97,7 +97,18 @@ public class Aula implements Comparable<Aula> {
     public int getCapienza() {
         return capienza;
     }
-
+    
+    /**
+     * @brief Imposta un nuovo codice per l'aula.
+     *
+     * @pre nome != null && !nome.isEmpty()
+     *
+     * @param[in] codice Nuovo codice dell'aula.
+     */
+    public void setCodice(String codice) {
+        this.codice = codice;
+    }
+    
     /**
      * @brief Imposta un nuovo nome per l'aula.
      *
