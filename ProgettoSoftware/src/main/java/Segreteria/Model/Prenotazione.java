@@ -20,6 +20,7 @@
 package Segreteria.Model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class Prenotazione implements Comparable<Prenotazione> {
@@ -179,8 +180,12 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * @param[in] adesso Istante temporale di riferimento per la verifica.
      * @return true se la prenotazione è scaduta, false altrimenti.
      */
-    public boolean isScaduta(LocalTime adesso) {
-        return true;
+    public boolean isScaduta(LocalDateTime adesso) {
+        if(isRicorrente()) return false;
+        
+        LocalDateTime scadenza = LocalDateTime.of(this.data, this.oraFine);
+
+        return adesso.isAfter(scadenza);
     }
 
     /**
@@ -196,8 +201,19 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * @param[in] adesso Istante temporale di riferimento per la verifica.
      * @return true se la prenotazione è attiva nell'istante specificato, false altrimenti.
      */
-    public boolean isInCorso(LocalTime adesso) {
-        return true;
+    public boolean isInCorso(LocalDateTime adesso) {
+        LocalDate dataAttuale = adesso.toLocalDate();
+        LocalTime oraAttuale = adesso.toLocalTime(); 
+        
+        if(isRicorrente()) {
+            if (dataAttuale.isBefore(this.data)) return false;
+            if (this.data.getDayOfWeek() != dataAttuale.getDayOfWeek())
+                return false;
+        } else {
+            if(!this.data.equals(dataAttuale))  
+                return false;
+        }
+        return oraAttuale.isAfter(this.oraInizio) && oraAttuale.isBefore(this.oraFine);
     }
 
     /**
@@ -218,7 +234,22 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * @return true se esiste una sovrapposizione temporale, false altrimenti.
      */
     public boolean siSovrappone(LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
-        return true;
+        boolean coincidenzaDate;
+
+        if (isRicorrente() && ricorrente) {
+            coincidenzaDate = this.data.getDayOfWeek() == data.getDayOfWeek();
+
+        } else if (isRicorrente()) {
+            coincidenzaDate = !data.isBefore(this.data) && this.data.getDayOfWeek() == data.getDayOfWeek();
+
+        } else if (ricorrente) {
+            coincidenzaDate = !this.data.isBefore(data) && this.data.getDayOfWeek() == data.getDayOfWeek();
+
+        } else {
+            coincidenzaDate = this.data.equals(data);
+        }
+
+        return coincidenzaDate && this.oraInizio.isBefore(fine) && inizio.isBefore(this.oraFine);  
     }
 
     /**
