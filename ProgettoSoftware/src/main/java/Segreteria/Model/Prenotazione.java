@@ -287,6 +287,18 @@ public class Prenotazione implements Comparable<Prenotazione> {
      */
     @Override
     public int compareTo(Prenotazione other) {
+    
+        if (this.id == other.id) return 0;
+
+        int cmp = this.data.compareTo(other.data);
+        if (cmp != 0) return cmp;
+
+        cmp = this.oraInizio.compareTo(other.oraInizio);
+        if (cmp != 0) return cmp;
+
+        cmp = this.oraFine.compareTo(other.oraFine);
+        if (cmp != 0) return cmp;
+
         return Integer.compare(this.id, other.id);
     }
 }
