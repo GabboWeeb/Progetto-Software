@@ -212,7 +212,7 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
 
     @Override
     public void salva() {
-        repository.salvaTutti(getTutti());
+        repository.salvaTutti(new ArrayList<>(aule.values()));
     }
 
     @Override

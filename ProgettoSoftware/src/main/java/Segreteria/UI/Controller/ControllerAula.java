@@ -22,7 +22,6 @@ import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 import Segreteria.Model.Aula;
 import Segreteria.Service.GestioneAula;
-import Segreteria.Service.GestionePrenotazione;
 import java.io.IOException;
 import java.util.List;
 import javafx.event.ActionEvent;

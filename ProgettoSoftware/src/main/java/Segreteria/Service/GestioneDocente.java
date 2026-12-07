@@ -19,6 +19,7 @@ package Segreteria.Service;
 import Segreteria.Model.Docente;
 import Segreteria.Repository.Repository;
 import Segreteria.Repository.RepositoryFactory;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -39,7 +40,7 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
      *
      * @param[in] repository Repository utilizzato per la persistenza dei docenti.
      */
-    public GestioneDocente(Repository<Docente> repository) {
+    public GestioneDocente() {
         repository = RepositoryFactory.creaRepositoryDocenti();
         this.docenti = new TreeMap<>();
         carica();
@@ -79,8 +80,7 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
         String emailNorm = email.trim().toLowerCase();
         
         // Adatta la chiamata al costruttore effettivo della tua classe Aula
-        Docente docente = new Docente(nomeNorm, cognomeNorm, emailNorm);
-        return docente;
+        return new Docente(emailNorm, nomeNorm, cognomeNorm);
     }
 
     /**
@@ -140,7 +140,7 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
 
     @Override
     public List<Docente> getTutti() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return new ArrayList<>(docenti.values());
     }
 
     @Override
@@ -157,6 +157,7 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
             throw new IllegalArgumentException("Esiste già un docente con email: " + chiave);
         }
         docenti.put(chiave, valido);
+        return true;
     }
 
     @Override
@@ -171,11 +172,19 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
 
     @Override
     public void salva() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        repository.salvaTutti(new ArrayList<>(docenti.values()));
     }
 
     @Override
     public void carica() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        docenti.clear();
+        List<Docente> caricate = repository.caricaTutti();
+        if(caricate != null) {
+            for(Docente a : repository.caricaTutti()) {
+                if(a != null && a.getEmail() != null) {
+                    docenti.put(a.getEmail(), a);
+                }
+            }
+        }
     }
 }
