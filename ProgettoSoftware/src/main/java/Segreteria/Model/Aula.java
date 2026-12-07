@@ -155,7 +155,11 @@ public class Aula implements Comparable<Aula> {
      */
     @Override
     public boolean equals(Object obj) {
-        return true;
+        if (obj == null) return false;
+        if(this == obj) return true;
+        if(!(obj instanceof Aula)) return false;
+        Aula a = (Aula) obj;
+        return this.codice.equals(a.codice);
     }
 
     /**
@@ -172,6 +176,6 @@ public class Aula implements Comparable<Aula> {
      */
     @Override
     public int compareTo(Aula other) {
-        return 1;
+        return this.codice.compareTo(other.codice);
     }
 }
