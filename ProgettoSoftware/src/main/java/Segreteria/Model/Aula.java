@@ -6,10 +6,10 @@
  * identificata univocamente da un codice immutabile e caratterizzata da
  * nome, edificio, piano e capienza.
  *
- * @invariant codice != null && !codice.isBlank()
- * @invariant nome != null && !nome.isBlank()
- * @invariant edificio != null && !edificio.isBlank()
- * @invariant piano != null && !piano.isBlank()
+ * @invariant codice != null && !codice.trim().isEmpty()
+ * @invariant nome != null && !nome.trim().isEmpty()
+ * @invariant edificio != null && !edificio.trim().isEmpty()
+ * @invariant piano != null && !piano.trim().isEmpty()
  * @invariant capienza > 0
  *
  * @date Dicembre 07, 2026
