@@ -28,10 +28,6 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     
     private static int cont;
     
-    static {
-        cont=0;
-    }
-    
     private final int id;
     private String tipoAttivita;
     private String denominazione;
