@@ -80,15 +80,12 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
             throw new IllegalArgumentException("La capienza deve essere maggiore di zero.");
         }
 
-        String nomeNorm = nome.trim();
+        String nomeNorm = nome.trim().toUpperCase();
         String edificioNorm = edificio.trim().toUpperCase();
         String pianoNorm = piano.trim().toUpperCase();
-        String codice = (edificioNorm + "-" + pianoNorm + "-" + nomeNorm)
-                .toUpperCase()
-                .replaceAll("\\s+", "");
-
+        
         // Adatta la chiamata al costruttore effettivo della tua classe Aula
-        Aula aula = new Aula(codice, nomeNorm, edificioNorm, pianoNorm, capienza);
+        Aula aula = new Aula(nomeNorm, edificioNorm, pianoNorm, capienza);
         return aula;
     }
 
@@ -153,7 +150,6 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         if(!aule.containsKey(elemento.getCodice())) return false;
         
         Aula a = validaEStandardizza(elemento.getNome(),elemento.getEdificio(),elemento.getPiano(),elemento.getCapienza());
-        a.setCodice(elemento.getCodice());
         aule.replace(elemento.getCodice(), a);
         salva();
         return true;
