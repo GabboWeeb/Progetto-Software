@@ -20,7 +20,16 @@ package Segreteria.Repository;
 import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class FilePrenotazioni implements Repository<Prenotazione> {
 
@@ -59,7 +68,17 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      * @return Lista delle prenotazioni caricate dal file.
      */
     public List<Prenotazione> caricaTutti() {
-        return null;
+        List<Prenotazione> prenotazioni = null;
+        
+        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
+            prenotazioni = (List<Prenotazione>) ois.readObject();
+        } catch (IOException ex) {
+            Logger.getLogger(FilePrenotazioni.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(FilePrenotazioni.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        return prenotazioni;
     }
 
     /**
@@ -79,36 +98,10 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      */
     @Override
     public void salvaTutti(List<Prenotazione> prenotazioni) {
-
-    }
-
-    /**
-     * @brief Converte un'istanza di Prenotazione in una riga di testo per il salvataggio.
-     *
-     * @pre p != null
-     * @post Lo stato dell'oggetto rimane invariato.
-     *
-     * @param[in] p Prenotazione da serializzare.
-     * @return Stringa formattata contenente gli attributi della prenotazione.
-     */
-    private String serializza(Prenotazione p) {
-        return null;
-    }
-
-    /**
-     * @brief Ricostruisce un'istanza di Prenotazione a partire da una riga letta dal file.
-     *
-     * @details Estrae i campi dalla riga testuale e utilizza risolviDocente e
-     * risolviAula per recuperare le entità collegate.
-     *
-     * @pre riga != null && !riga.isEmpty()
-     * @post Lo stato del repository rimane invariato.
-     *
-     * @param[in] riga Riga testuale letta dal file di persistenza.
-     * @return L'oggetto Prenotazione corrispondente alla riga fornita (o null se
-     *         docente/aula referenziati non risultano più esistenti).
-     */
-    private Prenotazione deserializza(String riga) {
-        return null;
+        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(percorsoFile)))){
+            oos.writeObject(prenotazioni);
+        } catch (IOException ex) {
+            Logger.getLogger(FilePrenotazioni.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 }

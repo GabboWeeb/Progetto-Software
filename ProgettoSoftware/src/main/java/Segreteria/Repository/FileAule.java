@@ -15,7 +15,17 @@
 package Segreteria.Repository;
 
 import Segreteria.Model.Aula;
+import Segreteria.Model.Docente;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class FileAule implements Repository<Aula> {
 
@@ -50,7 +60,17 @@ public class FileAule implements Repository<Aula> {
      */
     
     public List<Aula> caricaTutti() {
-        return null;
+        List<Aula> aule = null;
+        
+        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
+            aule = (List<Aula>) ois.readObject();
+        } catch (IOException ex) {
+            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        return aule;
     }
 
     /**
@@ -69,33 +89,11 @@ public class FileAule implements Repository<Aula> {
      */
     @Override
     public void salvaTutti(List <Aula> aule) { //come parametro si prende Object elementi perchè deve implementare un metodo astratto, poi fai il cast all'interno del metodo per avere List<Aule>
-
-    }
-
-    /**
-     * @brief Converte un'istanza di Aula in una riga di testo per il salvataggio.
-     *
-     * @pre a != null
-     * @post Lo stato dell'oggetto rimane invariato.
-     *
-     * @param[in] a Aula da serializzare.
-     * @return Stringa formattata contenente gli attributi dell'aula.
-     */
-    private String serializza(Aula a) {
-        return null;
-    }
-
-    /**
-     * @brief Ricostruisce un'istanza di Aula a partire da una riga letta dal file.
-     *
-     * @pre riga != null && !riga.isEmpty()
-     * @post Lo stato del repository rimane invariato.
-     *
-     * @param[in] riga Riga testuale letta dal file di persistenza.
-     * @return L'oggetto Aula corrispondente alla riga fornita.
-     */
-    private Aula deserializza(String riga) {
-        return null;
+        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(percorsoFile)))){
+            oos.writeObject(aule);
+        } catch (IOException ex) {
+            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
 }

@@ -15,7 +15,16 @@
 package Segreteria.Repository;
 
 import Segreteria.Model.Docente;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class FileDocenti implements Repository<Docente> {
 
@@ -49,7 +58,17 @@ public class FileDocenti implements Repository<Docente> {
      * @return Lista dei docenti caricati dal file.
      */
     public List<Docente> caricaTutti() {
-        return null;
+        List<Docente> docenti = null;
+        
+        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
+            docenti = (List<Docente>) ois.readObject();
+        } catch (IOException ex) {
+            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        return docenti;
     }
 
     /**
@@ -68,32 +87,11 @@ public class FileDocenti implements Repository<Docente> {
      */
     @Override
     public void salvaTutti(List<Docente> docenti) {
-
+        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(percorsoFile)))){
+            oos.writeObject(docenti);
+        } catch (IOException ex) {
+            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
+        } 
     }
 
-    /**
-     * @brief Converte un'istanza di Docente in una riga di testo per il salvataggio.
-     *
-     * @pre d != null
-     * @post Lo stato dell'oggetto rimane invariato.
-     *
-     * @param[in] d Docente da serializzare.
-     * @return Stringa formattata contenente gli attributi del docente.
-     */
-    private String serializza(Docente d) {
-        return null;
-    }
-
-    /**
-     * @brief Ricostruisce un'istanza di Docente a partire da una riga letta dal file.
-     *
-     * @pre riga != null && !riga.isEmpty()
-     * @post Lo stato del repository rimane invariato.
-     *
-     * @param[in] riga Riga testuale letta dal file di persistenza.
-     * @return L'oggetto Docente corrispondente alla riga fornita.
-     */
-    private Docente deserializza(String riga) {
-        return null;
-    }
 }
