@@ -33,7 +33,7 @@ public class FileAule implements Repository<Aula> {
     private final String percorsoFile;
 
     /**
-     * @brief Costruttore della classe FileAule.
+     * @brief Costruttore della classe FileAule
      *
      * @details Inizializza il repository associandolo al percorso del file
      * utilizzato per la persistenza dei dati delle aule.
