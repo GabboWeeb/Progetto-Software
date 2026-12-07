@@ -20,11 +20,13 @@ package Segreteria.Repository;
 import Segreteria.Model.Prenotazione;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -44,12 +46,10 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      * @pre risolviDocente != null
      * @pre risolviAula != null
      * @post Tutti gli attributi del repository sono inizializzati con i parametri forniti.
-     *
-     * @param[in] percorsoFile   Percorso del file su cui leggere e salvare le prenotazioni.
-    
+     *    
      */
     public FilePrenotazioni() {
-        this.percorsoFile = "Prenotazioni.obj";      
+        this.percorsoFile = "Prenotazioni.csv";      
     }
 
     /**
@@ -66,14 +66,19 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      * @return Lista delle prenotazioni caricate dal file.
      */
     public List<Prenotazione> caricaTutti() {
+        File file = new File(percorsoFile);
+        if(!file.exists() || file.length() == 0) {
+            return new ArrayList<>();
+        }
+        
         List<Prenotazione> prenotazioni = null;
         
         try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
             prenotazioni = (List<Prenotazione>) ois.readObject();
         } catch (IOException ex) {
-            Logger.getLogger(FilePrenotazioni.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
         } catch (ClassNotFoundException ex) {
-            Logger.getLogger(FilePrenotazioni.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
         }
         
         return prenotazioni;

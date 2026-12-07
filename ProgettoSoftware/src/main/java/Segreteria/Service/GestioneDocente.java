@@ -74,9 +74,11 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
         if (email == null || email.trim().isEmpty()) {
             throw new IllegalArgumentException("Il piano non può essere vuoto.");
         }
-
-        String nomeNorm = nome.trim();
-        String cognomeNorm = cognome.trim().toUpperCase();
+        
+        String pulnome = nome.trim();
+        String nomeNorm = pulnome.substring(0, 1).toUpperCase() + pulnome.substring(1).toLowerCase();
+        String pulito = cognome.trim();
+        String cognomeNorm = pulito.substring(0, 1).toUpperCase() + pulito.substring(1).toLowerCase();
         String emailNorm = email.trim().toLowerCase();
         
         // Adatta la chiamata al costruttore effettivo della tua classe Aula

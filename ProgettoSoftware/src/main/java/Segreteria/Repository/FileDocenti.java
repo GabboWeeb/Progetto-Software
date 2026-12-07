@@ -40,10 +40,9 @@ public class FileDocenti implements Repository<Docente> {
      *
      * @pre percorsoFile != null && !percorsoFile.isEmpty()
      *
-     * @param[in] percorsoFile Percorso del file su cui leggere e salvare i docenti.
      */
     public FileDocenti() {
-        this.percorsoFile = "Docenti.obj";
+        this.percorsoFile = "Docenti.csv";
     }
 
     /**
