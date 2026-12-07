@@ -234,7 +234,11 @@ public class Prenotazione implements Comparable<Prenotazione> {
      */
     @Override
     public boolean equals(Object obj) {
-        return true;
+        if (obj == null) return false;
+        if(this == obj) return true;
+        if(!(obj instanceof Prenotazione)) return false;
+        Prenotazione p = (Prenotazione) obj;
+        return this.id == p.id;
     }
 
     /**
@@ -252,6 +256,6 @@ public class Prenotazione implements Comparable<Prenotazione> {
      */
     @Override
     public int compareTo(Prenotazione other) {
-        return 1;
+        return Integer.compare(this.id, other.id);
     }
 }
