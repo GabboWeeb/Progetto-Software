@@ -16,13 +16,21 @@
 
 package Segreteria.UI.Controller;
 
+import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
 import Segreteria.Service.GestioneAula;
 import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
+import Segreteria.Service.Gestore;
+import Segreteria.Service.GestoreModificabile;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ResourceBundle;
+import javafx.animation.Timeline;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -39,9 +47,23 @@ import javafx.scene.input.KeyEvent;
 
 public class ControllerPrenotazione implements Initializable {
 
-    private GestionePrenotazione gestorePrenotazioni;
-    private GestioneDocente gestoreDocenti;
-    private GestioneAula gestoreAule;
+    private GestoreModificabile<String, Prenotazione> gestorePrenotazioni;
+
+    private Prenotazione rigaModificabile = null;
+    private String bozzaid = "";
+    private String bozzaTipoattività = "";
+    private String bozzaDenominazione = "";
+    private String bozzaDocente = "";
+    private String bozzaAula = "";
+    private LocalDate bozzaData = null;
+    private LocalTime bozzaOraInizio = null;
+    private LocalTime bozzaOraFine = null;
+    private boolean bozzaRicorrente = false;
+
+    private ObservableList<Prenotazione> listPrenotazioni;
+    private FilteredList<Prenotazione> listaFiltrata;
+    private Timeline clockTimeline;
+
     
     @FXML
     private Button btnHome;
@@ -58,27 +80,27 @@ public class ControllerPrenotazione implements Initializable {
     @FXML
     private Button btnAddPrenotazione;
     @FXML
-    private TableView<?> tableViewPrenotazioni;
+    private TableView<Prenotazione> tableViewPrenotazioni;
     @FXML
-    private TableColumn<?, ?> colId;
+    private TableColumn<Prenotazione, String> colId;
     @FXML
-    private TableColumn<?, ?> colTipoAttivita;
+    private TableColumn<Prenotazione, String> colTipoAttivita;
     @FXML
-    private TableColumn<?, ?> colDenominazione;
+    private TableColumn<Prenotazione, String> colDenominazione;
     @FXML
-    private TableColumn<?, ?> colDocente;
+    private TableColumn<Prenotazione, String> colDocente;
     @FXML
-    private TableColumn<?, ?> colAula;
+    private TableColumn<Prenotazione, String> colAula;
     @FXML
-    private TableColumn<?, ?> colData;
+    private TableColumn<Prenotazione, LocalDate> colData;
     @FXML
-    private TableColumn<?, ?> colOraInizio;
+    private TableColumn<Prenotazione, LocalTime> colOraInizio;
     @FXML
-    private TableColumn<?, ?> colOraFine;
+    private TableColumn<Prenotazione, LocalTime> colOraFine;
     @FXML
-    private TableColumn<?, ?> colRicorrente;
+    private TableColumn<Prenotazione, Boolean> colRicorrente;
     @FXML
-    private TableColumn<?, ?> colActions;
+    private TableColumn<Prenotazione, String> colActions;
 
     /**
      * @brief Costruttore della classe ControllerPrenotazione.
@@ -95,11 +117,10 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] gd Servizio per la gestione dei docenti.
      * @param[in] ga Servizio per la gestione delle aule.
      */
-    //public ControllerPrenotazione(GestionePrenotazione gp, GestioneDocente gd, GestioneAula ga) {
-    //    this.gestorePrenotazioni = gp;
-    //    this.gestoreDocenti = gd;
-    //    this.gestoreAule = ga;
-    //}
+    
+    public ControllerPrenotazione() {
+        this.gestorePrenotazioni = new GestionePrenotazione();
+    }
 
     /**
      * @brief Avvia la vista di gestione delle prenotazioni.
