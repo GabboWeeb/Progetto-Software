@@ -11,4 +11,21 @@
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
     </properties>
+    
+    <build>
+        <resources>
+            <!-- Mantiene attiva la cartella resources standard -->
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- Aggiunge gli FXML e CSS presenti in src/main/java -->
+            <resource>
+                <directory>src/main/java</directory>
+                <includes>
+                    <include>**/*.fxml</include>
+                    <include>**/*.css</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
 </project>

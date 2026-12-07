@@ -20,15 +20,65 @@ import Segreteria.Model.Prenotazione;
 import Segreteria.Service.GestioneAula;
 import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 
 public class ControllerPrenotazione implements Initializable {
 
     private final GestionePrenotazione gestorePrenotazioni;
     private final GestioneDocente gestoreDocenti;
     private final GestioneAula gestoreAule;
+    
+    @FXML
+    private Button btnHome;
+    @FXML
+    private Button btnPrenotazioni;
+    @FXML
+    private Button btnAule;
+    @FXML
+    private Button btnDocenti;
+    @FXML
+    private TextField searchField;
+    @FXML
+    private Label lblDateTime;
+    @FXML
+    private Button btnAddPrenotazione;
+    @FXML
+    private TableView<?> tableViewPrenotazioni;
+    @FXML
+    private TableColumn<?, ?> colId;
+    @FXML
+    private TableColumn<?, ?> colTipoAttivita;
+    @FXML
+    private TableColumn<?, ?> colDenominazione;
+    @FXML
+    private TableColumn<?, ?> colDocente;
+    @FXML
+    private TableColumn<?, ?> colAula;
+    @FXML
+    private TableColumn<?, ?> colData;
+    @FXML
+    private TableColumn<?, ?> colOraInizio;
+    @FXML
+    private TableColumn<?, ?> colOraFine;
+    @FXML
+    private TableColumn<?, ?> colRicorrente;
+    @FXML
+    private TableColumn<?, ?> colActions;
 
     /**
      * @brief Costruttore della classe ControllerPrenotazione.
@@ -45,11 +95,11 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] gd Servizio per la gestione dei docenti.
      * @param[in] ga Servizio per la gestione delle aule.
      */
-    public ControllerPrenotazione(GestionePrenotazione gp, GestioneDocente gd, GestioneAula ga) {
-        this.gestorePrenotazioni = gp;
-        this.gestoreDocenti = gd;
-        this.gestoreAule = ga;
-    }
+    //public ControllerPrenotazione(GestionePrenotazione gp, GestioneDocente gd, GestioneAula ga) {
+    //    this.gestorePrenotazioni = gp;
+    //    this.gestoreDocenti = gd;
+    //    this.gestoreAule = ga;
+    //}
 
     /**
      * @brief Avvia la vista di gestione delle prenotazioni.
@@ -73,18 +123,6 @@ public class ControllerPrenotazione implements Initializable {
     }
 
     /**
-     * @brief Filtra le prenotazioni in base al testo fornito e aggiorna la vista.
-     *
-     * @pre prenotazioneView != null
-     * @pre testo != null
-     * @post La tabella in ViewPrenotazione mostra solo le prenotazioni corrispondenti al filtro.
-     *
-     * @param[in] testo Criterio di ricerca testuale (docente, aula, data, denominazione o tipo attività).
-     */
-    public void cercaPrenotazioni(String testo) {
-    }
-
-    /**
      * @brief Apre il form per l'inserimento di una nuova prenotazione.
      *
      * @details Popola il form con l'elenco aggiornato dei docenti e delle aule disponibili.
@@ -92,7 +130,8 @@ public class ControllerPrenotazione implements Initializable {
      * @pre prenotazioneView != null
      * @post Il form di creazione prenotazione è visualizzato all'utente.
      */
-    public void apriFormNuovaPrenotazione() {
+    @FXML
+    public void aggiungiPrenotazione() {
     }
 
     /**
@@ -150,17 +189,98 @@ public class ControllerPrenotazione implements Initializable {
      */
     public void eseguiPuliziaScadute() {
     }
-
+    
+    
+    /**
+    * @brief 
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        //throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+    
     /**
      * @brief Chiude la sezione corrente e ritorna alla schermata Home.
      *
      * @post La vista prenotazioni è chiusa e il controllo torna a ControllerHome.
      */
-    public void tornaAllaHome() {
+    @FXML
+    private void apriGestioneHome(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Home.fxml"));
+            
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+            
+            System.out.println("Navigazione verso: Gestione Home");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
-
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    
+    /**
+     * @brief Apre la vista dedicata alla gestione completa delle aule.
+     *
+     * @post La sezione Gestione Aule è inizializzata e visualizzata tramite ControllerAula.
+     */
+    @FXML
+    private void apriGestioneAule(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Aule.fxml"));
+            
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+            
+            System.out.println("Navigazione verso: Gestione Aule");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+    
+    /**
+     * @brief Apre la vista dedicata alla gestione completa dei docenti.
+     *
+     * @post La sezione Gestione Docenti è inizializzata e visualizzata tramite ControllerDocenti.
+     */
+    @FXML
+    private void apriGestioneDocenti(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Docenti.fxml"));
+            
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+            
+            System.out.println("Navigazione verso: Gestione Docenti");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * @brief Filtra le prenotazioni in base al testo fornito e aggiorna la vista.
+     *
+     * @pre prenotazioneView != null
+     * @pre testo != null
+     * @post La tabella in ViewPrenotazione mostra solo le prenotazioni corrispondenti al filtro.
+     *
+     * @param[in] testo Criterio di ricerca testuale (docente, aula, data, denominazione o tipo attività).
+     */
+    @FXML
+    private void cercaPrenotazioni(KeyEvent event) {
+    }
+   
 }

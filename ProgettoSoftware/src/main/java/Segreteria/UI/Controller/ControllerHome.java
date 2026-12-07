@@ -17,19 +17,62 @@
 
 package Segreteria.UI.Controller;
 
+import Segreteria.Model.Aula;
+import Segreteria.Model.Prenotazione;
 import Segreteria.Service.GestioneAula;
 import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 
 public class ControllerHome implements Initializable {
 
-    private final GestioneDocente gestoreDocenti;
-    private final GestioneAula gestoreAule;
-    private final GestionePrenotazione gestorePrenotazioni;
+    private GestioneDocente gestoreDocenti;
+    private GestioneAula gestoreAule;
+    private GestionePrenotazione gestorePrenotazioni;
+    
+    private ObservableList<Prenotazione> listaPrenotazioniInCorso = FXCollections.observableArrayList(gestorePrenotazioni.getTutti());
+    
+    @FXML private Button btnHome;
+    @FXML private Button btnPrenotazioni;
+    @FXML private Button btnAule;
+    @FXML private Button btnDocenti;
+    @FXML private TextField searchField;
+    @FXML private Label lblDateTime;
+    @FXML private Label lblNumeroPrenotazioniOggi;
+    @FXML private Label lblAuleLibereOggiOra;
+    @FXML private Button btnAddPrenotazione;
+    @FXML private Button btnAddAula;
+    @FXML private Button btnAddDocente;
+    @FXML private TableView<?> tableViewPrenotazioniInCorso;
+    @FXML private TableColumn<?, ?> colId;
+    @FXML private TableColumn<?, ?> colTipoAttivita;
+    @FXML private TableColumn<?, ?> colDenominazione;
+    @FXML private TableColumn<?, ?> colDocente;
+    @FXML private TableColumn<?, ?> colAula;
+    @FXML private TableColumn<?, ?> colData;
+    @FXML private TableColumn<?, ?> colOraInizio;
+    @FXML private TableColumn<?, ?> colOraFine;
+    @FXML private TableColumn<?, ?> colRicorrente;    
+    @FXML private TableColumn<?, ?> colActions;
 
+    
     /**
      * @brief Costruttore della classe ControllerHome.
      *
@@ -46,11 +89,11 @@ public class ControllerHome implements Initializable {
      * @param[in] ga Servizio per la gestione delle aule.
      * @param[in] gp Servizio per la gestione delle prenotazioni.
      */
-    public ControllerHome(GestioneDocente gd, GestioneAula ga, GestionePrenotazione gp) {
-        this.gestoreDocenti = gd;
-        this.gestoreAule = ga;
-        this.gestorePrenotazioni = gp;
-    }
+    //public ControllerHome(GestioneDocente gd, GestioneAula ga, GestionePrenotazione gp) {
+    //    this.gestoreDocenti = gd;
+    //    this.gestoreAule = ga;
+    //    this.gestorePrenotazioni = gp;
+    //}
 
     /**
      * @brief Avvia l'interfaccia principale dell'applicazione.
@@ -93,15 +136,27 @@ public class ControllerHome implements Initializable {
      *
      * @param[in] testo Criterio di ricerca testuale (docente, aula, denominazione o tipo attività).
      */
-    public void cercaInCorso(String testo) {
+    @FXML
+    public void cercaInCorso(KeyEvent event) {
     }
-
+    
     /**
      * @brief Apre la vista dedicata alla gestione completa dei docenti.
      *
      * @post La sezione Gestione Docenti è inizializzata e visualizzata tramite ControllerDocente.
      */
-    public void apriGestioneDocenti() {
+    @FXML
+    public void apriGestioneDocenti(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Docenti.fxml"));
+            
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+            
+            System.out.println("Navigazione verso: Gestione Docenti");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -109,7 +164,18 @@ public class ControllerHome implements Initializable {
      *
      * @post La sezione Gestione Aule è inizializzata e visualizzata tramite ControllerAula.
      */
-    public void apriGestioneAule() {
+    @FXML
+    public void apriGestioneAule(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Aule.fxml"));
+            
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+            
+            System.out.println("Navigazione verso: Gestione Aule");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -117,7 +183,18 @@ public class ControllerHome implements Initializable {
      *
      * @post La sezione Gestione Prenotazioni è inizializzata e visualizzata tramite ControllerPrenotazione.
      */
-    public void apriGestionePrenotazioni() {
+    @FXML
+    public void apriGestionePrenotazioni(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Prenotazioni.fxml"));
+            
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+            
+            System.out.println("Navigazione verso: Gestione Prenotazioni");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -125,6 +202,7 @@ public class ControllerHome implements Initializable {
      *
      * @post Il form di creazione docente è visualizzato all'utente.
      */
+    @FXML
     public void apriNuovoDocente() {
     }
 
@@ -133,6 +211,7 @@ public class ControllerHome implements Initializable {
      *
      * @post Il form di creazione aula è visualizzato all'utente.
      */
+    @FXML
     public void apriNuovaAula() {
     }
 
@@ -141,11 +220,30 @@ public class ControllerHome implements Initializable {
      *
      * @post Il form di creazione prenotazione è visualizzato all'utente.
      */
+    @FXML
     public void apriNuovaPrenotazione() {
     }
-
+    
+    /**
+    * @brief 
+    *
+    * @details 
+    * 
+    * @pre 
+    * @invariant
+    * @post
+    * 
+    * @param[in]
+    * @param[out]
+    * @param[inout]
+    * 
+    * @throws
+    * 
+    * @return
+    */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        
     }
+    
 }
