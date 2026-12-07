@@ -18,8 +18,10 @@ package Segreteria.Service;
 
 import Segreteria.Model.Docente;
 import Segreteria.Repository.Repository;
+import Segreteria.Repository.RepositoryFactory;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class GestioneDocente implements GestoreModificabile<String,Docente> {
 
@@ -38,8 +40,9 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
      * @param[in] repository Repository utilizzato per la persistenza dei docenti.
      */
     public GestioneDocente(Repository<Docente> repository) {
-        this.repository = repository;
-        this.docenti = null; // da inizializzare (es. new HashMap<>())
+        repository = RepositoryFactory.creaRepositoryDocenti();
+        this.docenti = new TreeMap<>();
+        carica();
     }
 
     /**
@@ -61,7 +64,23 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
      * @return Una nuova istanza di Docente con i campi validati e standardizzati.
      */
     public Docente validaEStandardizza(String nome, String cognome, String email) {
-        return null;
+         if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto.");
+        }
+        if (cognome == null || cognome.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio non può essere vuoto.");
+        }
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il piano non può essere vuoto.");
+        }
+
+        String nomeNorm = nome.trim();
+        String cognomeNorm = cognome.trim().toUpperCase();
+        String emailNorm = email.trim().toLowerCase();
+        
+        // Adatta la chiamata al costruttore effettivo della tua classe Aula
+        Docente docente = new Docente(nomeNorm, cognomeNorm, emailNorm);
+        return docente;
     }
 
     /**
@@ -73,7 +92,13 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
      * @return true se l'email è già presente in archivio, false altrimenti.
      */
     public boolean esisteEmail(String email) {
-        return false;
+        if (email == null || email.trim().isEmpty()) {
+            return false;
+        }
+        
+        String emailNorm = email.trim().toLowerCase();
+        
+        return docenti.containsKey(emailNorm);
     }
 
     /**
@@ -102,7 +127,15 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
 
     @Override
     public boolean modifica(Docente elemento) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if(elemento == null) return false;
+        
+        if(!docenti.containsKey(elemento.getEmail())) return false;
+        
+        Docente a = validaEStandardizza(elemento.getNome(),elemento.getCognome(),elemento.getEmail());
+        a.setEmail(elemento.getEmail());
+        docenti.replace(elemento.getEmail(), a);
+        salva();
+        return true;
     }
 
     @Override
@@ -117,12 +150,23 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
 
     @Override
     public boolean aggiungi(Docente elemento) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        Docente valido = validaEStandardizza(elemento.getNome(),elemento.getCognome(),elemento.getEmail());
+        String chiave = valido.getEmail();
+
+        if (docenti.containsKey(chiave)) {
+            throw new IllegalArgumentException("Esiste già un docente con email: " + chiave);
+        }
+        docenti.put(chiave, valido);
     }
 
     @Override
-    public boolean rimuovi(String id) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    public boolean rimuovi(String email) {
+        Docente docente = docenti.get(email);
+        
+        if (docente == null || docente.getEmail() == null || docente.getEmail().trim().isEmpty()) {
+            return false;
+        }
+        return docenti.remove(docente.getEmail()) != null;
     }
 
     @Override

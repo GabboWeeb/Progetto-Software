@@ -17,11 +17,13 @@ package Segreteria.Repository;
 import Segreteria.Model.Docente;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -58,14 +60,19 @@ public class FileDocenti implements Repository<Docente> {
      * @return Lista dei docenti caricati dal file.
      */
     public List<Docente> caricaTutti() {
+        File file = new File(percorsoFile);
+        if(!file.exists() || file.length() == 0) {
+            return new ArrayList<>();
+        }
+        
         List<Docente> docenti = null;
         
         try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
             docenti = (List<Docente>) ois.readObject();
         } catch (IOException ex) {
-            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
         } catch (ClassNotFoundException ex) {
-            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
         }
         
         return docenti;

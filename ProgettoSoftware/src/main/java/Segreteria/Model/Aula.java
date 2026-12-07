@@ -18,7 +18,9 @@
 
 package Segreteria.Model;
 
-public class Aula implements Comparable<Aula> {
+import java.io.Serializable;
+
+public class Aula implements Comparable<Aula>, Serializable {
 
     private String codice;
     private String nome;

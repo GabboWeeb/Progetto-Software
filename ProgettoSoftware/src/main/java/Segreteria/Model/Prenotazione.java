@@ -19,11 +19,12 @@
 
 package Segreteria.Model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-public class Prenotazione implements Comparable<Prenotazione> {
+public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     
     private static int cont;
     

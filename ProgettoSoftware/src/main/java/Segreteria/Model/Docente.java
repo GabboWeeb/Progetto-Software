@@ -16,7 +16,9 @@
 
 package Segreteria.Model;
 
-public class Docente implements Comparable<Docente> {
+import java.io.Serializable;
+
+public class Docente implements Comparable<Docente>, Serializable {
 
     private String nome;
     private String cognome;

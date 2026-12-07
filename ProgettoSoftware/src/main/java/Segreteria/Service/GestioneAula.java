@@ -19,9 +19,9 @@ package Segreteria.Service;
 import Segreteria.Model.Aula;
 import Segreteria.Repository.Repository;
 import Segreteria.Repository.RepositoryFactory;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeMap;
 
 public class GestioneAula implements GestoreModificabile<String, Aula> {
@@ -43,11 +43,7 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
     public GestioneAula() {
         repository = RepositoryFactory.creaRepositoryAule();
         this.aule = new TreeMap<>();
-        
-        
-        for(Aula a : repository.caricaTutti()) {
-            aule.put(a.getCodice(), a);
-        }
+        carica();
     }
 
     /**
@@ -71,7 +67,29 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
      * @return Una nuova istanza di Aula con i campi validati e standardizzati.
      */
     public Aula validaEStandardizza(String nome, String edificio, String piano, int capienza) {
-        
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto.");
+        }
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio non può essere vuoto.");
+        }
+        if (piano == null || piano.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il piano non può essere vuoto.");
+        }
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza deve essere maggiore di zero.");
+        }
+
+        String nomeNorm = nome.trim();
+        String edificioNorm = edificio.trim().toUpperCase();
+        String pianoNorm = piano.trim().toUpperCase();
+        String codice = (edificioNorm + "-" + pianoNorm + "-" + nomeNorm)
+                .toUpperCase()
+                .replaceAll("\\s+", "");
+
+        // Adatta la chiamata al costruttore effettivo della tua classe Aula
+        Aula aula = new Aula(codice, nomeNorm, edificioNorm, pianoNorm, capienza);
+        return aula;
     }
 
     /**
@@ -83,7 +101,10 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
      * @return true se il codice è già presente in archivio, false altrimenti.
      */
     public boolean esisteCodice(String codice) {
-        return aule.containsKey(codice);
+        if (codice == null || codice.trim().isEmpty()) {
+            return false;
+        }
+        return aule.containsKey(codice.trim().toUpperCase());
     }
 
     /**
@@ -134,13 +155,13 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         Aula a = validaEStandardizza(elemento.getNome(),elemento.getEdificio(),elemento.getPiano(),elemento.getCapienza());
         a.setCodice(elemento.getCodice());
         aule.replace(elemento.getCodice(), a);
-        
+        salva();
         return true;
     }
 
     @Override
     public List<Aula> getTutti() {
-        List<Aula>
+        return new ArrayList<>(aule.values());
     }
 
     @Override
@@ -150,21 +171,60 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
 
     @Override
     public boolean aggiungi(Aula elemento) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (elemento == null) {
+            return false;
+        }
+
+        Aula validata = validaEStandardizza(
+                elemento.getNome(),
+                elemento.getEdificio(),
+                elemento.getPiano(),
+                elemento.getCapienza()
+        );
+
+        if (elemento.getCodice() != null && !elemento.getCodice().trim().isEmpty()) {
+            validata.setCodice(elemento.getCodice().trim().toUpperCase());
+        }
+
+        if (aule.containsKey(validata.getCodice())) {
+            return false;
+        }
+
+        aule.put(validata.getCodice(), validata);
+        salva();
+        return true;
     }
 
     @Override
     public boolean rimuovi(String id) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (id == null || id.trim().isEmpty()) {
+            return false;
+        }
+
+        Aula rimossa = aule.remove(id.trim().toUpperCase());
+        if (rimossa == null) {
+            return false;
+        }
+
+        salva();
+        return true;
     }
 
     @Override
     public void salva() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        repository.salvaTutti(getTutti());
     }
 
     @Override
     public void carica() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        aule.clear();
+        List<Aula> caricate = repository.caricaTutti();
+        if(caricate != null) {
+            for(Aula a : repository.caricaTutti()) {
+                if(a != null && a.getCodice() != null) {
+                    aule.put(a.getCodice(), a);
+                }
+            }
+        }
     }
 }

@@ -60,17 +60,17 @@ public class ControllerHome implements Initializable {
     @FXML private Button btnAddPrenotazione;
     @FXML private Button btnAddAula;
     @FXML private Button btnAddDocente;
-    @FXML private TableView<?> tableViewPrenotazioniInCorso;
-    @FXML private TableColumn<?, ?> colId;
-    @FXML private TableColumn<?, ?> colTipoAttivita;
-    @FXML private TableColumn<?, ?> colDenominazione;
-    @FXML private TableColumn<?, ?> colDocente;
-    @FXML private TableColumn<?, ?> colAula;
-    @FXML private TableColumn<?, ?> colData;
-    @FXML private TableColumn<?, ?> colOraInizio;
-    @FXML private TableColumn<?, ?> colOraFine;
-    @FXML private TableColumn<?, ?> colRicorrente;    
-    @FXML private TableColumn<?, ?> colActions;
+    @FXML private TableView<Integer> tableViewPrenotazioniInCorso;
+    @FXML private TableColumn<Integer, Prenotazione> colId;
+    @FXML private TableColumn<Integer, Prenotazione> colTipoAttivita;
+    @FXML private TableColumn<Integer, Prenotazione> colDenominazione;
+    @FXML private TableColumn<Integer, Prenotazione> colDocente;
+    @FXML private TableColumn<Integer, Prenotazione> colAula;
+    @FXML private TableColumn<Integer, Prenotazione> colData;
+    @FXML private TableColumn<Integer, Prenotazione> colOraInizio;
+    @FXML private TableColumn<Integer, Prenotazione> colOraFine;
+    @FXML private TableColumn<Integer, Prenotazione> colRicorrente;    
+    @FXML private TableColumn<Integer, Prenotazione> colActions;
 
     
     /**
