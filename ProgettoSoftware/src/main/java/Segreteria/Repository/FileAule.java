@@ -15,7 +15,6 @@
 package Segreteria.Repository;
 
 import Segreteria.Model.Aula;
-import Segreteria.Model.Docente;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.FileInputStream;
@@ -41,8 +40,8 @@ public class FileAule implements Repository<Aula> {
      *
      * @param[in] percorsoFile Percorso del file su cui leggere e salvare le aule.
      */
-    public FileAule(String percorsoFile) {
-        this.percorsoFile = percorsoFile;
+    public FileAule() {
+        this.percorsoFile = "Aule.obj";
     }
 
     /**

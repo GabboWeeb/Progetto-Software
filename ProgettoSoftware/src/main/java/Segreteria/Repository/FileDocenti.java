@@ -40,8 +40,8 @@ public class FileDocenti implements Repository<Docente> {
      *
      * @param[in] percorsoFile Percorso del file su cui leggere e salvare i docenti.
      */
-    public FileDocenti(String percorsoFile) {
-        this.percorsoFile = percorsoFile;
+    public FileDocenti() {
+        this.percorsoFile = "Docenti.obj";
     }
 
     /**

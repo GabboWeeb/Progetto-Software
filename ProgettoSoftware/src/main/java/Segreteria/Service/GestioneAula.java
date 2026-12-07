@@ -18,6 +18,7 @@ package Segreteria.Service;
 
 import Segreteria.Model.Aula;
 import Segreteria.Repository.Repository;
+import Segreteria.Repository.RepositoryFactory;
 import java.util.List;
 import java.util.Map;
 
@@ -37,8 +38,8 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
      *
      * @param[in] repository Repository utilizzato per la persistenza delle aule.
      */
-    public GestioneAula(Repository<Aula> repository) {
-        this.repository = repository;
+    public GestioneAula() {
+        repository = RepositoryFactory.creaRepositoryAule();
         this.aule = null; // da inizializzare (es. new HashMap<>())
     }
 

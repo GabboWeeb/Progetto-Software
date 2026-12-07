@@ -17,8 +17,6 @@
 
 package Segreteria.Repository;
 
-import Segreteria.Model.Aula;
-import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -50,8 +48,8 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      * @param[in] percorsoFile   Percorso del file su cui leggere e salvare le prenotazioni.
     
      */
-    public FilePrenotazioni(String percorsoFile) {
-        this.percorsoFile = percorsoFile;      
+    public FilePrenotazioni() {
+        this.percorsoFile = "Prenotazioni.obj";      
     }
 
     /**
