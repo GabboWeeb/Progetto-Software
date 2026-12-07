@@ -22,8 +22,14 @@ import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 import Segreteria.Model.Aula;
 import Segreteria.Service.GestioneAula;
+import Segreteria.Service.GestoreModificabile;
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.List;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -38,7 +44,17 @@ import javafx.scene.input.KeyEvent;
 
 public class ControllerAula implements Initializable {
 
-    private GestioneAula gestoreAule;
+    private GestoreModificabile<String, Aula> gestoreAule;
+    
+    private Aula rigaModificabile = null;
+    private String bozzaNome = "";
+    private String bozzaEdificio = "";
+    private String bozzaPiano = "";
+    private int bozzaCapienza;
+    
+    private ObservableList<Aula> listaAule;
+    private FilteredList<Aula> listaFiltrata;
+    private Timeline clockTimeline;
     
     @FXML
     private Button btnHome;
@@ -55,19 +71,19 @@ public class ControllerAula implements Initializable {
     @FXML
     private Button btnAddAula;
     @FXML
-    private TableView<?> tableViewAule;
+    private TableView<Aula> tableViewAule;
     @FXML
-    private TableColumn<?, ?> colId;
+    private TableColumn<Aula, String> colId;
     @FXML
-    private TableColumn<?, ?> colEdificio;
+    private TableColumn<Aula, String> colEdificio;
     @FXML
-    private TableColumn<?, ?> colPiano;
+    private TableColumn<Aula, String> colPiano;
     @FXML
-    private TableColumn<?, ?> colNome;
+    private TableColumn<Aula, String> colNome;
     @FXML
-    private TableColumn<?, ?> colCapienza;
+    private TableColumn<Aula, Integer> colCapienza;
     @FXML
-    private TableColumn<?, ?> colActions;
+    private TableColumn<Aula, String> colActions;
     
     /**
      * @brief Costruttore della classe ControllerAula.
@@ -76,25 +92,22 @@ public class ControllerAula implements Initializable {
      * prenotazioni necessari per eseguire le operazioni CRUD e i controlli
      * di integrità referenziale.
      *
-     * @pre ga != null
-     * @pre gp != null
-     * @post this.gestoreAule == ga && this.gestorePrenotazioni == gp
+     * @post this.gestoreAule != null
      *
-     * @param[in] ga Servizio per la gestione delle aule.
-     * @param[in] gp Servizio per la gestione delle prenotazioni.
+     * 
      */
-    public ControllerAula(GestioneAula ga) {
+    public ControllerAula() {
         this.gestoreAule = new GestioneAula();
     }
 
     /**
      * @brief Carica tutte le aule presenti in archivio e aggiorna la tabella della vista.
      *
-     * @pre view != null
      * @post La tabella in ViewAula riflette l'elenco completo delle aule correnti.
      */
     public void caricaVista() {
-        
+        listaAule.setAll(gestoreAule.getTutti());
+        tableViewAule.refresh();
     }
 
     /**
@@ -127,8 +140,73 @@ public class ControllerAula implements Initializable {
      */
     @FXML
     public void aggiungiAula() {
-    }
+        if (searchField != null && !searchField.getText().isEmpty()) {
+            searchField.clear();
+            listaFiltrata.setPredicate(d -> true);
+        }
 
+        if (rigaModificabile != null) {
+            int indiceCorrente = tableViewAule.getItems().indexOf(rigaModificabile);
+            if (indiceCorrente >= 0) {
+                tableViewAule.getSelectionModel().select(indiceCorrente);
+                Platform.runLater(() -> tableViewAule.edit(indiceCorrente, colNome));
+            }
+            return;
+        }
+
+        bozzaNome = "";
+        bozzaEdificio = "";
+        bozzaPiano = "";
+        bozzaCapienza = 0;
+        rigaModificabile = new Aula("-", "-", "-", 0);
+        listaAule.add(rigaModificabile);
+
+        int ultimoIndice = tableViewAule.getItems().indexOf(rigaModificabile);
+        tableViewAule.getSelectionModel().select(ultimoIndice);
+        tableViewAule.scrollTo(ultimoIndice);
+
+        Platform.runLater(() -> {
+            tableViewAule.requestFocus();
+            tableViewAule.edit(ultimoIndice, colNome);
+        });
+    }
+    
+    private void confermaORichiediCampi(int riga) {
+        boolean nomeVuoto = bozzaNome == null || bozzaNome.trim().isEmpty();
+        boolean edificioVuoto = bozzaEdificio == null || bozzaEdificio.trim().isEmpty();
+        boolean pianoVuoto = bozzaPiano == null || bozzaPiano.trim().isEmpty();
+        boolean capienzaVuota = bozzaCapienza <= 0;
+
+        if (nomeVuoto || edificioVuoto || pianoVuoto || capienzaVuota) {
+            mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
+                    "Inserisci Nome, Edificio, Piano e Capienza prima di confermare (oppure premi ESC per annullare).");
+
+            TableColumn<Aula, String> primaVuota = nomeVuoto ? colNome : (edificioVuoto ? colEdificio : colPiano);
+            Platform.runLater(() -> tableViewDocenti.edit(riga, primaVuota));
+            return;
+        }
+
+        try {
+            Docente nuovoDocente = new Docente(bozzaEmail, bozzaNome, bozzaCognome);
+            if (!gestoreDocenti.aggiungi(nuovoDocente)) {
+                mostraAlert(Alert.AlertType.ERROR, "Docente già presente",
+                        "Esiste già un docente registrato con questa e-mail.");
+                Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
+                return;
+            }
+            gestoreDocenti.salva();
+            rigaModificabile = null;
+            bozzaNome = "";
+            bozzaCognome = "";
+            bozzaEmail = "";
+            tableViewDocenti.edit(-1, null);
+            caricaVista();
+        } catch (RuntimeException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
+            Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
+        }
+    }
+    
     /**
      * @brief Modifica i dati di un'aula esistente identificata dal codice.
      *
