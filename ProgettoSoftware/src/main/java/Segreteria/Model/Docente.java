@@ -109,7 +109,11 @@ public class Docente implements Comparable<Docente> {
      */
     @Override
     public boolean equals(Object obj) {
-        return true;
+        if (obj == null) return false;
+        if(this == obj) return true;
+        if(!(obj instanceof Docente)) return false;
+        Docente d = (Docente) obj;
+        return this.email.equals(d.email);
     }
 
     /**
@@ -126,6 +130,6 @@ public class Docente implements Comparable<Docente> {
      */
     @Override
     public int compareTo(Docente other) {
-        return 1;
+        return this.email.compareTo(other.email);
     }
 }
