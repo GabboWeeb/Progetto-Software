@@ -27,7 +27,7 @@ public class Aula implements Comparable<Aula>, Serializable {
     /* Sigillo di Compatibilità: Assicura alla JVM che la struttura dell'Aula 
        sia ancora compatibile con i dati salvati nel file, 
        se cambia passi a una versione nuova esempio 2L */
-    private String codice;
+    private final String codice;
     private String nome;
     private String edificio;
     private String piano;
@@ -161,18 +161,7 @@ public class Aula implements Comparable<Aula>, Serializable {
     public int getCapienza() {
         return capienza;
     }
-    
-    /**
-     * @brief Imposta un nuovo codice per l'aula.
-     *
-     * @pre codice != null && !codice.trim().isEmpty()
-     * @param[in] codice Nuovo codice dell'aula.
-     * @throws IllegalArgumentException se codice è nullo o vuoto.
-     */
-    public void setCodice(String codice) {
-        this.codice = validaTesto(codice, "codice");
-    }
-    
+
     /**
      * @brief Imposta un nuovo nome per l'aula.
      *

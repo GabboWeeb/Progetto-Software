@@ -3,17 +3,16 @@
  * @brief Servizio per la gestione dei docenti.
  *
  * @details Implementa la logica di business relativa ai docenti: mantenimento
- * dell'archivio in memoria, validazione e standardizzazione dei dati anagrafici
- * e dell'indirizzo email, ricerche per cognome o email, e coordinamento della
+ * dell'archivio in memoria, standardizzazione dei dati anagrafici e dell'email,
+ * verifica dell'unicità dell'indirizzo email, ricerche e coordinamento della
  * persistenza tramite il repository configurato.
  *
  * @invariant docenti != null
  * @invariant repository != null
  *
- * @date Dicembre 05, 2026
- * @version 1.0
+ * @date Dicembre 07, 2026
+ * @version 1.1
  */
-
 package Segreteria.Service;
 
 import Segreteria.Model.Docente;
@@ -24,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class GestioneDocente implements GestoreModificabile<String,Docente> {
+public class GestioneDocente implements GestoreModificabile<String, Docente> {
 
     private final Map<String, Docente> docenti;
     private final Repository<Docente> repository;
@@ -32,84 +31,83 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
     /**
      * @brief Costruttore della classe GestioneDocente.
      *
-     * @details Inizializza la struttura dati in memoria per i docenti e associa
-     * il repository incaricato delle operazioni di salvataggio e caricamento.
+     * @details Inizializza la struttura dati in memoria per i docenti, associa
+     * il repository configurato e carica eventuali dati già salvati su file.
      *
-     * @pre repository != null
-     * @post this.repository == repository && this.docenti != null
-     *
-     * @param[in] repository Repository utilizzato per la persistenza dei docenti.
+     * @post this.repository != null && this.docenti != null
      */
     public GestioneDocente() {
-        repository = RepositoryFactory.creaRepositoryDocenti();
+        this.repository = RepositoryFactory.creaRepositoryDocenti();
         this.docenti = new TreeMap<>();
         carica();
     }
 
     /**
-     * @brief Valida e standardizza i dati di un nuovo docente, restituendone l'istanza.
+     * @brief Crea una nuova istanza di Docente delegando la validazione al Model e standardizzandone i campi.
      *
-     * @details Verifica che nome, cognome ed email non siano nulli o vuoti e che
-     * l'email rispetti un formato valido; normalizza le stringhe (es. trim,
-     * capitalizzazione di nome/cognome, email in minuscolo) prima di creare l'oggetto.
+     * @details Istanzia Docente (che valida email, nome e cognome e normalizza
+     * l'email in minuscolo) e capitalizza nome e cognome.
      *
-     * @pre nome != null && !nome.isEmpty()
-     * @pre cognome != null && !cognome.isEmpty()
-     * @pre email != null && !email.isEmpty()
+     * @pre nome != null && !nome.trim().isEmpty()
+     * @pre cognome != null && !cognome.trim().isEmpty()
+     * @pre email != null && !email.trim().isEmpty()
      * @post Lo stato dell'archivio in memoria rimane invariato.
      *
-     * @param[in] nome    Nome del docente.
-     * @param[in] cognome Cognome del docente.
-     * @param[in] email   Indirizzo email istituzionale del docente.
-     * @throws IllegalArgumentException se uno o più parametri non rispettano i vincoli di validazione.
+     * @param[in] nome:    Nome del docente.
+     * @param[in] cognome: Cognome del docente.
+     * @param[in] email:   Indirizzo email istituzionale del docente.
      * @return Una nuova istanza di Docente con i campi validati e standardizzati.
+     * @throws IllegalArgumentException se uno o più parametri violano i vincoli di Docente.
      */
     public Docente validaEStandardizza(String nome, String cognome, String email) {
-         if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto.");
-        }
-        if (cognome == null || cognome.trim().isEmpty()) {
-            throw new IllegalArgumentException("L'edificio non può essere vuoto.");
-        }
-        if (email == null || email.trim().isEmpty()) {
-            throw new IllegalArgumentException("Il piano non può essere vuoto.");
-        }
-        
-        String pulnome = nome.trim();
-        String nomeNorm = pulnome.substring(0, 1).toUpperCase() + pulnome.substring(1).toLowerCase();
-        String pulito = cognome.trim();
-        String cognomeNorm = pulito.substring(0, 1).toUpperCase() + pulito.substring(1).toLowerCase();
-        String emailNorm = email.trim().toLowerCase();
-        
-        // Adatta la chiamata al costruttore effettivo della tua classe Aula
-        return new Docente(emailNorm, nomeNorm, cognomeNorm);
+        Docente docente = new Docente(email, nome, cognome);
+        standardizza(docente);
+        return docente;
+    }
+
+    /**
+     * @brief Standardizza nome e cognome di un docente senza alterarne l'email.
+     *
+     * @pre docente != null
+     * @post nome e cognome hanno l'iniziale maiuscola e il resto minuscolo; l'email resta invariata.
+     *
+     * @param[in] docente: Istanza di Docente da standardizzare.
+     */
+    private void standardizza(Docente docente) {
+        docente.setNome(capitalizza(docente.getNome()));
+        docente.setCognome(capitalizza(docente.getCognome()));
+    }
+
+    /**
+     * @brief Formatta una stringa con la prima lettera maiuscola e le successive minuscole.
+     *
+     * @param[in] valore: Stringa da formattare.
+     * @return La stringa capitalizzata.
+     */
+    private static String capitalizza(String valore) {
+        String pulito = valore.trim();
+        return pulito.substring(0, 1).toUpperCase() + pulito.substring(1).toLowerCase();
     }
 
     /**
      * @brief Verifica se esiste già un docente registrato con l'email specificata.
      *
-     * @pre email != null && !email.isEmpty()
-     *
-     * @param[in] email Indirizzo email da controllare.
+     * @param[in] email: Indirizzo email da controllare.
      * @return true se l'email è già presente in archivio, false altrimenti.
      */
     public boolean esisteEmail(String email) {
         if (email == null || email.trim().isEmpty()) {
             return false;
         }
-        
-        String emailNorm = email.trim().toLowerCase();
-        
-        return docenti.containsKey(emailNorm);
+        return docenti.containsKey(email.trim().toLowerCase());
     }
 
     /**
      * @brief Cerca i docenti il cui cognome corrisponde o contiene la stringa fornita.
      *
-     * @pre cognome != null && !cognome.isEmpty()
-     *
-     * @param[in] cognome Cognome (o parte del cognome) da cercare.
-     * @return Lista dei docenti corrispondenti (mai null; vuota se non ci sono risultati).
+     * @pre cognome != null && !cognome.trim().isEmpty()
+     * @param[in] cognome: Cognome (o parte del cognome) da cercare.
+     * @return Lista dei docenti corrispondenti.
      */
     private List<Docente> cercaPerCognome(String cognome) {
         return null;
@@ -118,24 +116,49 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
     /**
      * @brief Cerca i docenti la cui email corrisponde o contiene la stringa fornita.
      *
-     * @pre email != null && !email.isEmpty()
-     *
-     * @param[in] email Indirizzo email (o sottostringa) da cercare.
-     * @return Lista dei docenti corrispondenti (mai null; vuota se non ci sono risultati).
+     * @pre email != null && !email.trim().isEmpty()
+     * @param[in] email: Indirizzo email (o sottostringa) da cercare.
+     * @return Lista dei docenti corrispondenti.
      */
     private List<Docente> cercaPerEmail(String email) {
         return null;
     }
 
     @Override
+    public boolean aggiungi(Docente elemento) {
+        if (elemento == null || docenti.containsKey(elemento.getEmail())) {
+            return false;
+        }
+
+        standardizza(elemento);
+        docenti.put(elemento.getEmail(), elemento);
+        salva();
+        return true;
+    }
+
+    @Override
     public boolean modifica(Docente elemento) {
-        if(elemento == null) return false;
-        
-        if(!docenti.containsKey(elemento.getEmail())) return false;
-        
-        Docente a = validaEStandardizza(elemento.getNome(),elemento.getCognome(),elemento.getEmail());
-        a.setEmail(elemento.getEmail());
-        docenti.replace(elemento.getEmail(), a);
+        if (elemento == null || !docenti.containsKey(elemento.getEmail())) {
+            return false;
+        }
+
+        standardizza(elemento);
+        docenti.replace(elemento.getEmail(), elemento);
+        salva();
+        return true;
+    }
+
+    @Override
+    public boolean rimuovi(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            return false;
+        }
+
+        Docente rimosso = docenti.remove(email.trim().toLowerCase());
+        if (rimosso == null) {
+            return false;
+        }
+
         salva();
         return true;
     }
@@ -147,29 +170,7 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
 
     @Override
     public List<Docente> cerca(String testo) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-    }
-
-    @Override
-    public boolean aggiungi(Docente elemento) {
-        Docente valido = validaEStandardizza(elemento.getNome(),elemento.getCognome(),elemento.getEmail());
-        String chiave = valido.getEmail();
-
-        if (docenti.containsKey(chiave)) {
-            throw new IllegalArgumentException("Esiste già un docente con email: " + chiave);
-        }
-        docenti.put(chiave, valido);
-        return true;
-    }
-
-    @Override
-    public boolean rimuovi(String email) {
-        Docente docente = docenti.get(email);
-        
-        if (docente == null || docente.getEmail() == null || docente.getEmail().trim().isEmpty()) {
-            return false;
-        }
-        return docenti.remove(docente.getEmail()) != null;
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
@@ -181,10 +182,10 @@ public class GestioneDocente implements GestoreModificabile<String,Docente> {
     public void carica() {
         docenti.clear();
         List<Docente> caricate = repository.caricaTutti();
-        if(caricate != null) {
-            for(Docente a : repository.caricaTutti()) {
-                if(a != null && a.getEmail() != null) {
-                    docenti.put(a.getEmail(), a);
+        if (caricate != null) {
+            for (Docente d : caricate) {
+                if (d != null) {
+                    docenti.put(d.getEmail(), d);
                 }
             }
         }

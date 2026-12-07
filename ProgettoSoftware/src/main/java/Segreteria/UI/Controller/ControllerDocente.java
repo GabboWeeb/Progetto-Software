@@ -2,18 +2,15 @@
  * @file ControllerDocente.java
  * @brief Controller MVC per la gestione dei docenti.
  *
- * @details Coordina le interazioni tra la vista ViewDocente e i servizi
- * GestioneDocente e GestionePrenotazione, gestendo caricamento, ricerca,
- * inserimento, modifica ed eliminazione (con controllo delle prenotazioni
- * associate) dei docenti.
+ * @details Coordina le interazioni tra la vista Docenti e i servizi
+ * GestioneDocente, gestendo caricamento, ricerca, inserimento, modifica
+ * ed eliminazione dei docenti.
  *
  * @invariant gestoreDocenti != null
- * @invariant gestorePrenotazioni != null
  *
- * @date Dicembre 05, 2026
- * @version 1.0
+ * @date Dicembre 07, 2026
+ * @version 1.1
  */
-
 package Segreteria.UI.Controller;
 
 import Segreteria.Model.Docente;
@@ -35,7 +32,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
-import javafx.util.Duration;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -55,17 +51,22 @@ import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.util.Callback;
+import javafx.util.Duration;
 import javafx.util.converter.DefaultStringConverter;
 
 public class ControllerDocente implements Initializable {
 
     private GestoreModificabile<String, Docente> gestoreDocenti;
-    
+
     private Docente rigaModificabile = null;
+    private String bozzaNome = "";
+    private String bozzaCognome = "";
+    private String bozzaEmail = "";
+
     private ObservableList<Docente> listaDocenti;
     private FilteredList<Docente> listaFiltrata;
     private Timeline clockTimeline;
-    
+
     @FXML
     private Button btnHome;
     @FXML
@@ -80,7 +81,7 @@ public class ControllerDocente implements Initializable {
     private Label lblDateTime;
     @FXML
     private Button btnAddDocente;
-    @FXML 
+    @FXML
     private TableView<Docente> tableViewDocenti;
     @FXML
     private TableColumn<Docente, String> colNome;
@@ -94,16 +95,9 @@ public class ControllerDocente implements Initializable {
     /**
      * @brief Costruttore della classe ControllerDocente.
      *
-     * @details Associa il controller ai servizi di gestione dei docenti e delle
-     * prenotazioni necessari per eseguire le operazioni CRUD e i controlli
-     * di integrità referenziale.
+     * @details Inizializza il controller associandolo al servizio GestioneDocente.
      *
-     * @pre gd != null
-     * @pre gp != null
-     * @post this.gestoreDocenti == gd && this.gestorePrenotazioni == gp
-     *
-     * @param[in] gd Servizio per la gestione dei docenti.
-     * @param[in] gp Servizio per la gestione delle prenotazioni.
+     * @post this.gestoreDocenti != null
      */
     public ControllerDocente() {
         this.gestoreDocenti = new GestioneDocente();
@@ -112,14 +106,12 @@ public class ControllerDocente implements Initializable {
     /**
      * @brief Carica tutti i docenti presenti in archivio e aggiorna la tabella della vista.
      *
-     * @pre view != null
-     * @post La tabella in ViewDocente riflette l'elenco completo dei docenti correnti.
+     * @post La tabella riflette l'elenco completo dei docenti correnti.
      */
     public void caricaVista() {
         listaDocenti.setAll(gestoreDocenti.getTutti());
         tableViewDocenti.refresh();
     }
-    
 
     /**
      * @brief Modifica i dati anagrafici di un docente esistente identificato dall'email.
@@ -127,16 +119,14 @@ public class ControllerDocente implements Initializable {
      * @details Valida i nuovi dati, aggiorna il docente tramite GestioneDocente, persiste
      * le modifiche e aggiorna la vista; in caso di errore mostra un avviso all'utente.
      *
-     * @pre view != null
      * @pre email != null && !email.trim().isEmpty()
      * @post Se i dati sono validi e il docente esiste, nome e cognome risultano aggiornati in memoria e su file.
      *
-     * @param[in] email   Indirizzo email identificativo del docente da modificare.
-     * @param[in] nome    Nuovo nome del docente.
-     * @param[in] cognome Nuovo cognome del docente.
+     * @param[in] email:   Indirizzo email identificativo del docente da modificare.
+     * @param[in] nome:    Nuovo nome del docente.
+     * @param[in] cognome: Nuovo cognome del docente.
      */
     public void modificaDocente(String email, String nome, String cognome) {
-        
         if (email == null || email.trim().isEmpty()) {
             mostraAlert(Alert.AlertType.WARNING, "Modifica docente", "Email del docente non valida.");
             tableViewDocenti.refresh();
@@ -156,15 +146,10 @@ public class ControllerDocente implements Initializable {
     /**
      * @brief Elimina un docente dall'archivio previa conferma dell'utente.
      *
-     * @details Verifica eventuali prenotazioni associate tramite GestionePrenotazione,
-     * richiede conferma tramite ViewDocente e, in caso affermativo, rimuove in cascata
-     * le prenotazioni collegate e il docente stesso, salvando le modifiche.
-     *
-     * @pre view != null
      * @pre email != null && !email.trim().isEmpty()
-     * @post Se confermata, il docente e le relative prenotazioni sono rimossi dall'archivio e la vista è aggiornata.
+     * @post Se confermata, il docente è rimosso dall'archivio e la vista è aggiornata.
      *
-     * @param[in] email Indirizzo email identificativo del docente da eliminare.
+     * @param[in] email: Indirizzo email identificativo del docente da eliminare.
      */
     public void eliminaDocente(String email) {
         if (email == null || email.trim().isEmpty()) {
@@ -189,15 +174,17 @@ public class ControllerDocente implements Initializable {
     }
 
     /**
-     * @brief Annulla l'operazione corrente di inserimento o modifica chiudendo il form.
+     * @brief Annulla l'operazione corrente di inserimento chiudendo la riga in bozza.
      *
-     * @pre view != null
-     * @post Il form aperto nella vista viene chiuso senza applicare modifiche all'archivio.
+     * @post La riga temporanea viene rimossa dalla tabella senza applicare modifiche all'archivio.
      */
     public void annullaOperazione() {
         if (rigaModificabile != null) {
             listaDocenti.remove(rigaModificabile);
             rigaModificabile = null;
+            bozzaNome = "";
+            bozzaCognome = "";
+            bozzaEmail = "";
             tableViewDocenti.edit(-1, null);
         }
     }
@@ -208,30 +195,19 @@ public class ControllerDocente implements Initializable {
      * @pre docenti != null
      * @post La lista in ingresso rimane invariata.
      *
-     * @param[in] docenti Lista dei docenti da formattare.
-     * @return Lista di array di stringhe, ciascuno rappresentante una riga della tabella (mai null).
+     * @param[in] docenti: Lista dei docenti da formattare.
+     * @return Lista di array di stringhe, ciascuno rappresentante una riga della tabella.
      */
     private List<String[]> creaRighe(List<Docente> docenti) {
         return null;
     }
-    
+
     /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
+     * @brief Inizializza i componenti grafici della vista Docenti, i listener di editing e l'orologio.
+     *
+     * @param[in] location:  Percorso utilizzato per risolvere i riferimenti relativi dell'oggetto radice.
+     * @param[in] resources: Risorse utilizzate per localizzare l'oggetto radice.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         listaDocenti = FXCollections.observableArrayList();
@@ -250,9 +226,12 @@ public class ControllerDocente implements Initializable {
         // 1. Configurazione Colonne e Editing inline
         tableViewDocenti.setEditable(true);
 
-        colNome.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getNome()));
-        colCognome.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getCognome()));
-        colEmail.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getEmail()));
+        colNome.setCellValueFactory(r -> new SimpleStringProperty(
+                r.getValue() == rigaModificabile ? bozzaNome : r.getValue().getNome()));
+        colCognome.setCellValueFactory(r -> new SimpleStringProperty(
+                r.getValue() == rigaModificabile ? bozzaCognome : r.getValue().getCognome()));
+        colEmail.setCellValueFactory(r -> new SimpleStringProperty(
+                r.getValue() == rigaModificabile ? bozzaEmail : r.getValue().getEmail()));
 
         Callback<TableColumn<Docente, String>, TableCell<Docente, String>> cellFactorySingolaRiga =
             col -> {
@@ -287,7 +266,7 @@ public class ControllerDocente implements Initializable {
                                             } else if (col == colCognome) {
                                                 Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
                                             } else if (col == colEmail) {
-                                                Platform.runLater(() -> confermaORichiediCampi(corrente, riga));
+                                                Platform.runLater(() -> confermaORichiediCampi(riga));
                                             }
                                         }
                                     });
@@ -302,9 +281,9 @@ public class ControllerDocente implements Initializable {
                                                 Docente item = getTableRow() != null ? (Docente) getTableRow().getItem() : null;
 
                                                 if (item == rigaModificabile && item != null) {
-                                                    if (col == colNome) item.setNome(testo);
-                                                    else if (col == colCognome) item.setCognome(testo);
-                                                    else if (col == colEmail) item.setEmail(testo);
+                                                    if (col == colNome) bozzaNome = testo;
+                                                    else if (col == colCognome) bozzaCognome = testo;
+                                                    else if (col == colEmail) bozzaEmail = testo;
                                                     cancelEdit();
                                                 } else if (item != null) {
                                                     String valoreAttuale = (col == colNome) ? item.getNome() : item.getCognome();
@@ -339,14 +318,20 @@ public class ControllerDocente implements Initializable {
                             super.cancelEdit();
                             Docente d = getTableRow() != null ? (Docente) getTableRow().getItem() : null;
                             if (d != null) {
-                                if (col == colNome) setText(d.getNome());
-                                else if (col == colCognome) setText(d.getCognome());
-                                else if (col == colEmail) setText(d.getEmail());
+                                if (d == rigaModificabile) {
+                                    if (col == colNome) setText(bozzaNome);
+                                    else if (col == colCognome) setText(bozzaCognome);
+                                    else if (col == colEmail) setText(bozzaEmail);
+                                } else {
+                                    if (col == colNome) setText(d.getNome());
+                                    else if (col == colCognome) setText(d.getCognome());
+                                    else if (col == colEmail) setText(d.getEmail());
+                                }
                             }
                         }
                     };
 
-                // Singolo click: sulla riga in inserimento (e se vuoi, anche su nome/cognome salvati cambiando condizione)
+                // Singolo click sulla riga in inserimento, doppio click su nome/cognome delle righe salvate
                 cell.setOnMouseClicked(e -> {
                     if (!cell.isEmpty() && !cell.isEditing() && cell.getTableRow() != null) {
                         Docente d = (Docente) cell.getTableRow().getItem();
@@ -367,7 +352,7 @@ public class ControllerDocente implements Initializable {
             Docente d = event.getRowValue();
             String nuovoNome = event.getNewValue() != null ? event.getNewValue().trim() : "";
             if (d == rigaModificabile) {
-                d.setNome(nuovoNome);
+                bozzaNome = nuovoNome;
             } else {
                 Platform.runLater(() -> modificaDocente(d.getEmail(), nuovoNome, d.getCognome()));
             }
@@ -377,7 +362,7 @@ public class ControllerDocente implements Initializable {
             Docente d = event.getRowValue();
             String nuovoCognome = event.getNewValue() != null ? event.getNewValue().trim() : "";
             if (d == rigaModificabile) {
-                d.setCognome(nuovoCognome);
+                bozzaCognome = nuovoCognome;
             } else {
                 Platform.runLater(() -> modificaDocente(d.getEmail(), d.getNome(), nuovoCognome));
             }
@@ -386,9 +371,10 @@ public class ControllerDocente implements Initializable {
         colEmail.setOnEditCommit(event -> {
             Docente d = event.getRowValue();
             if (d == rigaModificabile) {
-                d.setEmail(event.getNewValue() != null ? event.getNewValue().trim() : "");
+                bozzaEmail = event.getNewValue() != null ? event.getNewValue().trim() : "";
             }
         });
+
         // 2. Colonna Azioni (Rimozione)
         colActions.setCellFactory(param -> new TableCell<Docente, String>() {
             private final Button btnRemove = new Button("Elimina");
@@ -431,72 +417,72 @@ public class ControllerDocente implements Initializable {
         clockTimeline.setCycleCount(Timeline.INDEFINITE);
         clockTimeline.play();
     }
-    
+
     /**
      * @brief Chiude la sezione corrente e ritorna alla schermata Home.
      *
-     * @post La vista prenotazioni è chiusa e il controllo torna a ControllerHome.
+     * @param[in] event: Evento generato dal click sul pulsante Home.
+     * @post La vista corrente è chiusa e il controllo torna a Home.fxml.
      */
     @FXML
     private void apriGestioneHome(ActionEvent event) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Home.fxml"));
-            
+
             Scene scene = ((Node) event.getSource()).getScene();
             scene.setRoot(root);
-            
+
             System.out.println("Navigazione verso: Gestione Home");
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    
+
     /**
      * @brief Apre la vista dedicata alla gestione completa delle prenotazioni.
      *
-     * @post La sezione Gestione Prenotazioni è inizializzata e visualizzata tramite ControllerPrenotazione.
+     * @param[in] event: Evento generato dal click sul pulsante Prenotazioni.
+     * @post La sezione Gestione Prenotazioni è inizializzata e visualizzata.
      */
     @FXML
     private void apriGestionePrenotazioni(ActionEvent event) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Prenotazioni.fxml"));
-            
+
             Scene scene = ((Node) event.getSource()).getScene();
             scene.setRoot(root);
-            
+
             System.out.println("Navigazione verso: Gestione Prenotazioni");
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    
+
     /**
      * @brief Apre la vista dedicata alla gestione completa delle Aule.
      *
-     * @post La sezione Gestione Aule è inizializzata e visualizzata tramite ControllerAule.
+     * @param[in] event: Evento generato dal click sul pulsante Aule.
+     * @post La sezione Gestione Aule è inizializzata e visualizzata.
      */
     @FXML
     private void apriGestioneAule(ActionEvent event) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Aule.fxml"));
-            
+
             Scene scene = ((Node) event.getSource()).getScene();
             scene.setRoot(root);
-            
+
             System.out.println("Navigazione verso: Gestione Aule");
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    
+
     /**
-     * @brief Filtra i docenti in base al testo fornito e aggiorna la vista con i risultati.
+     * @brief Filtra i docenti in base al testo digitato nella barra di ricerca.
      *
-     * @pre view != null
-     * @pre testo != null
-     * @post La tabella in ViewDocente mostra solo i docenti corrispondenti al criterio di ricerca.
-     *
-     * @param[in] testo Criterio di ricerca testuale (cognome o email).
+     * @param[in] event: Evento generato dalla digitazione nel campo di ricerca.
+     * @post La tabella mostra solo i docenti corrispondenti al criterio di ricerca.
      */
     @FXML
     private void cercaDocenti(KeyEvent event) {
@@ -512,24 +498,15 @@ public class ControllerDocente implements Initializable {
                     || contiene(docente.getEmail(), filtro);
         });
     }
-    
+
     private boolean contiene(String campo, String filtro) {
         return campo != null && campo.toLowerCase(Locale.ROOT).contains(filtro);
     }
-    
+
     /**
-     * @brief Valida e aggiunge un nuovo docente all'archivio, aggiornando vista e persistenza.
+     * @brief Prepara una nuova riga modificabile in tabella per l'inserimento di un docente.
      *
-     * @details Delega la validazione a GestioneDocente; in caso di esito positivo salva
-     * le modifiche, chiude il form e mostra un messaggio di conferma, altrimenti
-     * segnala l'errore sulla vista.
-     *
-     * @pre view != null
-     * @post Se i dati sono validi e l'email non è già registrata, il docente viene inserito, salvato e mostrato in tabella.
-     *
-     * @param[in] nome    Nome del docente.
-     * @param[in] cognome Cognome del docente.
-     * @param[in] email   Indirizzo email istituzionale univoco del docente.
+     * @param[in] event: Evento generato dal click sul pulsante di aggiunta docente.
      */
     @FXML
     private void aggiungiDocente(ActionEvent event) {
@@ -547,11 +524,13 @@ public class ControllerDocente implements Initializable {
             return;
         }
 
-        Docente nuovoDocente = new Docente("", "", "");
-        rigaModificabile = nuovoDocente;
-        listaDocenti.add(nuovoDocente);
+        bozzaNome = "";
+        bozzaCognome = "";
+        bozzaEmail = "";
+        rigaModificabile = new Docente("bozza@temp.local", "-", "-");
+        listaDocenti.add(rigaModificabile);
 
-        int ultimoIndice = tableViewDocenti.getItems().indexOf(nuovoDocente);
+        int ultimoIndice = tableViewDocenti.getItems().indexOf(rigaModificabile);
         tableViewDocenti.getSelectionModel().select(ultimoIndice);
         tableViewDocenti.scrollTo(ultimoIndice);
 
@@ -560,11 +539,11 @@ public class ControllerDocente implements Initializable {
             tableViewDocenti.edit(ultimoIndice, colNome);
         });
     }
-    
-    private void confermaORichiediCampi(Docente d, int riga) {
-        boolean nomeVuoto = d.getNome() == null || d.getNome().trim().isEmpty();
-        boolean cognomeVuoto = d.getCognome() == null || d.getCognome().trim().isEmpty();
-        boolean emailVuota = d.getEmail() == null || d.getEmail().trim().isEmpty();
+
+    private void confermaORichiediCampi(int riga) {
+        boolean nomeVuoto = bozzaNome == null || bozzaNome.trim().isEmpty();
+        boolean cognomeVuoto = bozzaCognome == null || bozzaCognome.trim().isEmpty();
+        boolean emailVuota = bozzaEmail == null || bozzaEmail.trim().isEmpty();
 
         if (nomeVuoto || cognomeVuoto || emailVuota) {
             mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
@@ -576,9 +555,18 @@ public class ControllerDocente implements Initializable {
         }
 
         try {
-            gestoreDocenti.aggiungi(d);
+            Docente nuovoDocente = new Docente(bozzaEmail, bozzaNome, bozzaCognome);
+            if (!gestoreDocenti.aggiungi(nuovoDocente)) {
+                mostraAlert(Alert.AlertType.ERROR, "Docente già presente",
+                        "Esiste già un docente registrato con questa e-mail.");
+                Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
+                return;
+            }
             gestoreDocenti.salva();
             rigaModificabile = null;
+            bozzaNome = "";
+            bozzaCognome = "";
+            bozzaEmail = "";
             tableViewDocenti.edit(-1, null);
             caricaVista();
         } catch (RuntimeException e) {
@@ -586,17 +574,17 @@ public class ControllerDocente implements Initializable {
             Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
         }
     }
-    
+
     private boolean isCellaModificabile(Docente d, TableColumn<Docente, String> col) {
         if (d == null) {
             return false;
         }
         if (rigaModificabile != null) {
-            return d == rigaModificabile; // durante un inserimento è modificabile solo la nuova riga (tutte e 3 le colonne)
+            return d == rigaModificabile;
         }
-        return col == colNome || col == colCognome; // sulle righe salvate solo nome e cognome
+        return col == colNome || col == colCognome;
     }
-    
+
     private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
