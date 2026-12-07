@@ -46,12 +46,10 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
      * @pre risolviDocente != null
      * @pre risolviAula != null
      * @post Tutti gli attributi del repository sono inizializzati con i parametri forniti.
-     *
-     * @param[in] percorsoFile   Percorso del file su cui leggere e salvare le prenotazioni.
-    
+     *    
      */
     public FilePrenotazioni() {
-        this.percorsoFile = "Prenotazioni.obj";      
+        this.percorsoFile = "Prenotazioni.csv";      
     }
 
     /**

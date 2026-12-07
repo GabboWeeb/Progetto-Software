@@ -40,10 +40,9 @@ public class FileAule implements Repository<Aula> {
      *
      * @pre percorsoFile != null && !percorsoFile.isEmpty()
      *
-     * @param[in] percorsoFile Percorso del file su cui leggere e salvare le aule.
      */
     public FileAule() {
-        this.percorsoFile = "Aule.obj";
+        this.percorsoFile = "Aule.csv";
     }
 
     /**

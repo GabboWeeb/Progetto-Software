@@ -28,8 +28,6 @@ public class RepositoryFactory {
     * @pre Il percorso specificato deve essere valido.
     * @post Viene creato un repository associato ai docenti.
     * 
-    * @param[in] percorso Percorso del file utilizzato per
-    *           la persistenza dei docenti.
     * 
     * @return Il repository per la gestione dei docenti.
     */
@@ -46,9 +44,7 @@ public class RepositoryFactory {
     * 
     * @pre Il percorso specificato deve essere valido.
     * @post Viene creato un repository associato alle aule.
-    * 
-    * @param[in] percorso Percorso del file utilizzato per
-    *           la persistenza delle aule.
+    *
     * 
     * @return Il repository per la gestione delle aule.
     */
@@ -68,8 +64,6 @@ public class RepositoryFactory {
     * @pre Le funzioni risolviDocente e risolviAula devono essere diverse da null.
     * @post Viene creato un repository associato alle prenotazioni.
     * 
-    * @param[in] percorso Percorso del file utilizzato per
-    *           la persistenza dei docenti.
     * @return Il repository per la gestione delle prenotazioni.
     */
     public static Repository<Prenotazione> creaRepositoryPrenotazioni(){
