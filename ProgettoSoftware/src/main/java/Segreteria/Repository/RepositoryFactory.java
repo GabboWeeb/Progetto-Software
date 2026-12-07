@@ -15,6 +15,12 @@ package Segreteria.Repository;
 import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
+import java.io.BufferedOutputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 public class RepositoryFactory {
@@ -34,7 +40,8 @@ public class RepositoryFactory {
     * @return Il repository per la gestione dei docenti.
     */
     public Repository<Docente> creaRepositoryDocenti(String percorso){ 
-        return null; 
+        Repository<Docente> docenti = new FileDocenti(percorso);
+        return docenti;
     }
     
     /**
@@ -52,7 +59,8 @@ public class RepositoryFactory {
     * @return Il repository per la gestione delle aule.
     */
     public Repository<Aula> creaRepositoryAule(String percorso){
-        return null;
+        Repository<Aula> aule = new FileAule(percorso);
+        return aule;
     }
     
     /**
@@ -71,7 +79,8 @@ public class RepositoryFactory {
     * @return Il repository per la gestione delle prenotazioni.
     */
     public Repository<Prenotazione> creaRepositoryPrenotazioni(String percorso){
-        return null;
+        Repository<Prenotazione> prenotazioni = new FilePrenotazioni(percorso);
+        return prenotazioni;
     }
     
 }

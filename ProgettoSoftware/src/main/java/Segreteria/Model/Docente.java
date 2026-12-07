@@ -20,7 +20,7 @@ public class Docente implements Comparable<Docente> {
 
     private String nome;
     private String cognome;
-    private final String email;
+    private String email;
 
     /**
      * @brief Costruttore della classe Docente.
@@ -95,7 +95,19 @@ public class Docente implements Comparable<Docente> {
     public void setCognome(String cognome) {
         this.cognome = cognome;
     }
-
+    
+    /**
+     * @brief Imposta un nuovo nome per il docente.
+     *
+     * @pre nome != null && !nome.isEmpty()
+     * 
+     *
+     * @param[in] nome Nuovo nome del docente.
+     */
+    public void setEmail(String email) {
+        this.email = email;
+    }
+    
     /**
      * @brief Verifica l'uguaglianza tra questo docente e un altro oggetto.
      *
