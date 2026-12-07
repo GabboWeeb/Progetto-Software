@@ -23,7 +23,7 @@ import java.util.UUID;
 
 public class Aula implements Comparable<Aula>, Serializable {
 
-    private static final long serialVersionUID = 1L; 
+    private static final long serialVersionUID = 1L;
     /* Sigillo di Compatibilità: Assicura alla JVM che la struttura dell'Aula 
        sia ancora compatibile con i dati salvati nel file, 
        se cambia passi a una versione nuova esempio 2L */
@@ -45,10 +45,10 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @pre capienza > 0
      * @post Tutti gli attributi sono inizializzati e il codice univoco è generato.
      *
-     * @param[in] nome     Denominazione dell'aula.
-     * @param[in] edificio Edificio in cui è situata l'aula.
-     * @param[in] piano    Piano dell'edificio in cui si trova l'aula.
-     * @param[in] capienza Numero massimo di posti disponibili nell'aula.
+     * @param[in] nome:     Denominazione dell'aula.
+     * @param[in] edificio: Edificio in cui è situata l'aula.
+     * @param[in] piano:    Piano dell'edificio in cui si trova l'aula.
+     * @param[in] capienza: Numero massimo di posti disponibili nell'aula.
      * @throws IllegalArgumentException se uno dei parametri viola le precondizioni.
      */
     public Aula(String nome, String edificio, String piano, int capienza) {
@@ -68,11 +68,11 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @pre capienza > 0
      * @post Tutti gli attributi sono validati e inizializzati.
      *
-     * @param[in] codice   Codice identificativo univoco dell'aula.
-     * @param[in] nome     Denominazione dell'aula.
-     * @param[in] edificio Edificio in cui è situata l'aula.
-     * @param[in] piano    Piano dell'edificio in cui si trova l'aula.
-     * @param[in] capienza Numero massimo di posti disponibili nell'aula.
+     * @param[in] codice:   Codice identificativo univoco dell'aula.
+     * @param[in] nome:     Denominazione dell'aula.
+     * @param[in] edificio: Edificio in cui è situata l'aula.
+     * @param[in] piano:    Piano dell'edificio in cui si trova l'aula.
+     * @param[in] capienza: Numero massimo di posti disponibili nell'aula.
      * @throws IllegalArgumentException se uno dei parametri viola le precondizioni.
      */
     public Aula(String codice, String nome, String edificio, String piano, int capienza) {
@@ -89,15 +89,15 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Codice univoco nel formato "AUL-XXXXXXXX".
      */
     private static String generaCodice() {
-        return "AUL-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(); 
-        /*  In questo modo un'aula ha la possibilità di pescare lo stesso codice di un'altra inferiore allo 0,01% fino a 1000 aule registrate*/
+        return "AUL-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        /* In questo modo un'aula ha la possibilità di pescare lo stesso codice di un'altra inferiore allo 0,01% fino a 1000 aule registrate */
     }
 
     /**
      * @brief Valida una stringa verificando che non sia nulla o composta da soli spazi.
      *
-     * @param[in] valore Valore da validare.
-     * @param[in] campo  Nome del campo per comporre il messaggio di errore.
+     * @param[in] valore: Valore da validare.
+     * @param[in] campo:  Nome del campo per comporre il messaggio di errore.
      * @return La stringa ripulita dagli spazi superflui iniziali e finali.
      * @throws IllegalArgumentException se valore è nullo o vuoto/blank.
      */
@@ -111,7 +111,7 @@ public class Aula implements Comparable<Aula>, Serializable {
     /**
      * @brief Valida la capienza dell'aula.
      *
-     * @param[in] capienza Numero di posti da validare.
+     * @param[in] capienza: Numero di posti da validare.
      * @return La capienza validata.
      * @throws IllegalArgumentException se capienza <= 0.
      */
@@ -166,7 +166,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @brief Imposta un nuovo nome per l'aula.
      *
      * @pre nome != null && !nome.trim().isEmpty()
-     * @param[in] nome Nuovo nome dell'aula.
+     * @param[in] nome: Nuovo nome dell'aula.
      * @throws IllegalArgumentException se nome è nullo o vuoto.
      */
     public void setNome(String nome) {
@@ -177,7 +177,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @brief Imposta un nuovo edificio per l'aula.
      *
      * @pre edificio != null && !edificio.trim().isEmpty()
-     * @param[in] edificio Nuovo edificio dell'aula.
+     * @param[in] edificio: Nuovo edificio dell'aula.
      * @throws IllegalArgumentException se edificio è nullo o vuoto.
      */
     public void setEdificio(String edificio) {
@@ -188,7 +188,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @brief Imposta un nuovo piano per l'aula.
      *
      * @pre piano != null && !piano.trim().isEmpty()
-     * @param[in] piano Nuovo piano dell'aula.
+     * @param[in] piano: Nuovo piano dell'aula.
      * @throws IllegalArgumentException se piano è nullo o vuoto.
      */
     public void setPiano(String piano) {
@@ -199,7 +199,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @brief Imposta una nuova capienza per l'aula.
      *
      * @pre capienza > 0
-     * @param[in] capienza Nuova capienza massima dell'aula.
+     * @param[in] capienza: Nuova capienza massima dell'aula.
      * @throws IllegalArgumentException se capienza <= 0.
      */
     public void setCapienza(int capienza) {
@@ -212,7 +212,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @details Due istanze di Aula sono considerate uguali se e solo se
      * possiedono lo stesso codice identificativo normalizzato.
      *
-     * @param[in] obj Oggetto da confrontare con l'aula corrente.
+     * @param[in] obj: Oggetto da confrontare con l'aula corrente.
      * @return true se obj è un'istanza di Aula con lo stesso codice, false altrimenti.
      */
     @Override
@@ -244,15 +244,16 @@ public class Aula implements Comparable<Aula>, Serializable {
      * risultando coerente con equals().
      *
      * @pre other != null
-     * @param[in] other L'altra aula con cui effettuare il confronto.
+     * @param[in] other: L'altra aula con cui effettuare il confronto.
      * @return Valore negativo, zero o positivo se questa aula precede,
      *         è uguale o segue other.
      * @throws NullPointerException se other è nullo.
      */
     @Override
     public int compareTo(Aula other) {
-        if (other == null)
+        if (other == null) {
             throw new NullPointerException("L'aula da confrontare non può essere nulla.");
+        }
         return this.codice.compareTo(other.codice);
     }
 
