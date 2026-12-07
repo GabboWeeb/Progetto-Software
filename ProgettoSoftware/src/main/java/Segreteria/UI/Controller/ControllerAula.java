@@ -39,8 +39,8 @@ import javafx.scene.input.KeyEvent;
 
 public class ControllerAula implements Initializable {
 
-    private final GestioneAula gestoreAule;
-    private final GestionePrenotazione gestorePrenotazioni;
+    private GestioneAula gestoreAule;
+    private GestionePrenotazione gestorePrenotazioni;
     
     @FXML
     private Button btnHome;

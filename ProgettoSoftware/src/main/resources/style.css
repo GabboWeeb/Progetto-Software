@@ -257,31 +257,86 @@
     -fx-text-fill: rgb(255, 255, 255);
     -fx-padding: 15 20;
     -fx-background-radius: 8;
-    -fx-cursor: hand;
+    -fx-cursor: pointer;
     -fx-font-size: 14px;
+}
+
+.button-action_remove:hover {
+    -fx-background-color: #8f0a0a;
+}
+
+/* Dimensioni del bottone dentro la tabella */
+.table-cell .button-action_remove {
+    -fx-padding: 6 20;
+    -fx-pref-width: 110px;
+    -fx-font-size: 13px;
 }
 
 /* --- Tabella --- */
 .table-view {
-    -fx-background-color: #1c1c1b;
-    -fx-border-color: #333333;
+    -fx-background-color: -bg-main;
+    -fx-border-color: -border-color;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
 }
 
-.table-view .column-header .label {
-    -fx-text-fill: #e5e7eb;
-    -fx-font-weight: bold;
-    -fx-alignment: CENTER_LEFT;
+.table-view .column-header-background,
+.table-view .filler,
+.table-view .corner {
+    -fx-background-color: #1e1e1e;
 }
 
 .table-view .column-header {
     -fx-background-color: #1e1e1e;
-    -fx-border-color: #333333;
+    -fx-border-color: transparent -border-color -border-color transparent;
+    -fx-padding: 8 12;
 }
 
-.table-row-cell {
-    -fx-text-fill: #e5e7eb;
-    -fx-padding: 10;
+.table-view .column-header .label {
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: -bg-main;
+    -fx-border-color: transparent transparent -border-color transparent;
+    -fx-padding: 0;
+}
+
+.table-view .table-row-cell:empty {
+    -fx-background-color: -bg-main;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #252b36;
+}
+
+/* Cella normale */
+.table-view .table-cell {
+    -fx-text-fill: -text-primary;
+    -fx-alignment: CENTER;
+    -fx-padding: 8 12;
+    -fx-font-size: 14px;
+    -fx-border-color: transparent;
+}
+
+/* Cella in modalità modifica */
+.table-view .table-cell:editing {
+    -fx-padding: 0;
+}
+
+/* Campo di testo espanso dentro la cella in modifica */
+.table-view .text-field-table-cell .text-field {
+    -fx-background-color: -bg-field;
+    -fx-border-color: -accent-text;
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-muted;
+    -fx-padding: 6.5 10.5;
+    -fx-font-size: 14px;
 }
 

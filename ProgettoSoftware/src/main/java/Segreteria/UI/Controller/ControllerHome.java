@@ -47,7 +47,7 @@ public class ControllerHome implements Initializable {
     private GestioneAula gestoreAule;
     private GestionePrenotazione gestorePrenotazioni;
     
-    private ObservableList<Prenotazione> listaPrenotazioniInCorso = FXCollections.observableArrayList(gestorePrenotazioni.getTutti());
+    //private ObservableList<> listaPrenotazioniInCorso = FXCollections.observableArrayList(gestorePrenotazioni.getTutti());
     
     @FXML private Button btnHome;
     @FXML private Button btnPrenotazioni;
