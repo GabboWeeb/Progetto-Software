@@ -18,13 +18,14 @@ package Segreteria.UI.Controller;
 
 import Segreteria.Model.Docente;
 import Segreteria.Service.GestioneDocente;
-import Segreteria.Service.GestionePrenotazione;
+import Segreteria.Service.GestoreModificabile;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -32,6 +33,7 @@ import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.util.Duration;
 import javafx.fxml.FXML;
@@ -43,12 +45,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -57,11 +59,12 @@ import javafx.util.converter.DefaultStringConverter;
 
 public class ControllerDocente implements Initializable {
 
-    private GestioneDocente gestoreDocenti;
-    private GestionePrenotazione gestorePrenotazioni;
+    private GestoreModificabile<String, Docente> gestoreDocenti;
     
     private Docente rigaModificabile = null;
     private ObservableList<Docente> listaDocenti;
+    private FilteredList<Docente> listaFiltrata;
+    private Timeline clockTimeline;
     
     @FXML
     private Button btnHome;
@@ -102,10 +105,9 @@ public class ControllerDocente implements Initializable {
      * @param[in] gd Servizio per la gestione dei docenti.
      * @param[in] gp Servizio per la gestione delle prenotazioni.
      */
-    //public ControllerDocente(GestioneDocente gd, GestionePrenotazione gp) {
-    //    this.gestoreDocenti = gd;
-    //    this.gestorePrenotazioni = gp;
-    //}
+    public ControllerDocente() {
+        this.gestoreDocenti = new GestioneDocente();
+    }
 
     /**
      * @brief Carica tutti i docenti presenti in archivio e aggiorna la tabella della vista.
@@ -114,6 +116,8 @@ public class ControllerDocente implements Initializable {
      * @post La tabella in ViewDocente riflette l'elenco completo dei docenti correnti.
      */
     public void caricaVista() {
+        listaDocenti.setAll(gestoreDocenti.getTutti());
+        tableViewDocenti.refresh();
     }
     
 
@@ -132,6 +136,21 @@ public class ControllerDocente implements Initializable {
      * @param[in] cognome Nuovo cognome del docente.
      */
     public void modificaDocente(String email, String nome, String cognome) {
+        
+        if (email == null || email.trim().isEmpty()) {
+            mostraAlert(Alert.AlertType.WARNING, "Modifica docente", "Email del docente non valida.");
+            tableViewDocenti.refresh();
+            return;
+        }
+        try {
+            Docente aggiornato = new Docente(email, nome, cognome);
+            gestoreDocenti.modifica(aggiornato);
+            gestoreDocenti.salva();
+            caricaVista();
+        } catch (RuntimeException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore modifica", e.getMessage());
+            tableViewDocenti.refresh();
+        }
     }
 
     /**
@@ -148,6 +167,25 @@ public class ControllerDocente implements Initializable {
      * @param[in] email Indirizzo email identificativo del docente da eliminare.
      */
     public void eliminaDocente(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            return;
+        }
+
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("Conferma eliminazione");
+        conferma.setHeaderText(null);
+        conferma.setContentText("Vuoi davvero eliminare il docente con email \"" + email + "\"?");
+
+        Optional<ButtonType> esito = conferma.showAndWait();
+        if (esito.isPresent() && esito.get() == ButtonType.OK) {
+            try {
+                gestoreDocenti.rimuovi(email);
+                gestoreDocenti.salva();
+                caricaVista();
+            } catch (RuntimeException e) {
+                mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
+            }
+        }
     }
 
     /**
@@ -157,6 +195,11 @@ public class ControllerDocente implements Initializable {
      * @post Il form aperto nella vista viene chiuso senza applicare modifiche all'archivio.
      */
     public void annullaOperazione() {
+        if (rigaModificabile != null) {
+            listaDocenti.remove(rigaModificabile);
+            rigaModificabile = null;
+            tableViewDocenti.edit(-1, null);
+        }
     }
 
     /**
@@ -191,24 +234,34 @@ public class ControllerDocente implements Initializable {
     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        listaDocenti = FXCollections.observableArrayList(/* gestoreDocenti.getTutti() */);
-        tableViewDocenti.setItems(listaDocenti);
+        listaDocenti = FXCollections.observableArrayList();
+        listaFiltrata = new FilteredList<>(listaDocenti, d -> true);
+        tableViewDocenti.setItems(listaFiltrata);
 
-        // 1. Configurazione Colonne e Editing
+        // Caricamento iniziale da archivio
+        try {
+            gestoreDocenti.carica();
+            caricaVista();
+        } catch (RuntimeException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore caricamento",
+                    "Impossibile caricare i docenti salvati: " + e.getMessage());
+        }
+
+        // 1. Configurazione Colonne e Editing inline
         tableViewDocenti.setEditable(true);
 
         colNome.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getNome()));
         colCognome.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getCognome()));
         colEmail.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getEmail()));
 
-        // CellFactory condivisa per Nome, Cognome ed Email (attiva SOLO su rigaModificabile)
         Callback<TableColumn<Docente, String>, TableCell<Docente, String>> cellFactorySingolaRiga =
             col -> {
                 TextFieldTableCell<Docente, String> cell =
                     new TextFieldTableCell<Docente, String>(new DefaultStringConverter()) {
                         @Override
                         public void startEdit() {
-                            if (getTableRow() != null && getTableRow().getItem() == rigaModificabile) {
+                            Docente d = getTableRow() != null ? (Docente) getTableRow().getItem() : null;
+                            if (isCellaModificabile(d, col)) {
                                 super.startEdit();
 
                                 if (getGraphic() instanceof TextField) {
@@ -216,21 +269,25 @@ public class ControllerDocente implements Initializable {
                                     textField.setMaxWidth(Double.MAX_VALUE);
                                     textField.prefWidthProperty().bind(this.widthProperty());
 
-                                    // INVIO: conferma il campo e passa al successivo (o salva su Email)
+                                    // INVIO: conferma il campo
                                     textField.setOnAction(e -> {
                                         e.consume();
                                         int riga = getIndex();
                                         String testo = textField.getText() != null ? textField.getText().trim() : "";
+                                        Docente corrente = (riga >= 0 && riga < tableViewDocenti.getItems().size())
+                                                ? tableViewDocenti.getItems().get(riga)
+                                                : null;
+
                                         commitEdit(testo);
 
-                                        if (riga >= 0 && riga < tableViewDocenti.getItems().size()) {
+                                        // Avanza tra le colonne solo durante l'inserimento di una nuova riga
+                                        if (corrente != null && corrente == rigaModificabile) {
                                             if (col == colNome) {
                                                 Platform.runLater(() -> tableViewDocenti.edit(riga, colCognome));
                                             } else if (col == colCognome) {
                                                 Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
                                             } else if (col == colEmail) {
-                                                Docente d = tableViewDocenti.getItems().get(riga);
-                                                Platform.runLater(() -> confermaORichiediCampi(d, riga));
+                                                Platform.runLater(() -> confermaORichiediCampi(corrente, riga));
                                             }
                                         }
                                     });
@@ -238,29 +295,37 @@ public class ControllerDocente implements Initializable {
                                     if (textField.getUserData() == null) {
                                         textField.setUserData(true);
 
-                                        // Cambio focus: salva il testo nel Docente senza ricostruire la riga
+                                        // Cambio focus: salva la modifica e chiude l'editor
                                         textField.focusedProperty().addListener((obs, eraAttivo, oraAttivo) -> {
                                             if (!oraAttivo && isEditing()) {
                                                 String testo = textField.getText() != null ? textField.getText().trim() : "";
-                                                Docente d = getTableRow() != null ? (Docente) getTableRow().getItem() : null;
-                                                if (d != null) {
-                                                    if (col == colNome) d.setNome(testo);
-                                                    else if (col == colCognome) d.setCognome(testo);
-                                                    else if (col == colEmail) d.setEmail(testo);
+                                                Docente item = getTableRow() != null ? (Docente) getTableRow().getItem() : null;
+
+                                                if (item == rigaModificabile && item != null) {
+                                                    if (col == colNome) item.setNome(testo);
+                                                    else if (col == colCognome) item.setCognome(testo);
+                                                    else if (col == colEmail) item.setEmail(testo);
+                                                    cancelEdit();
+                                                } else if (item != null) {
+                                                    String valoreAttuale = (col == colNome) ? item.getNome() : item.getCognome();
+                                                    cancelEdit();
+                                                    if (!testo.equals(valoreAttuale != null ? valoreAttuale.trim() : "")) {
+                                                        String nuovoNome = (col == colNome) ? testo : item.getNome();
+                                                        String nuovoCognome = (col == colCognome) ? testo : item.getCognome();
+                                                        Platform.runLater(() -> modificaDocente(item.getEmail(), nuovoNome, nuovoCognome));
+                                                    }
                                                 }
-                                                cancelEdit();
                                             }
                                         });
 
-                                        // ESC: annulla l'inserimento ed elimina la riga temporanea
+                                        // ESC: annulla l'inserimento solo se è una riga nuova, altrimenti ripristina la cella
                                         textField.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
                                             if (e.getCode() == KeyCode.ESCAPE) {
                                                 e.consume();
-                                                Docente daRimuovere = rigaModificabile;
-                                                rigaModificabile = null;
+                                                Docente item = getTableRow() != null ? (Docente) getTableRow().getItem() : null;
                                                 cancelEdit();
-                                                if (daRimuovere != null) {
-                                                    listaDocenti.remove(daRimuovere);
+                                                if (item == rigaModificabile) {
+                                                    annullaOperazione();
                                                 }
                                             }
                                         });
@@ -268,30 +333,62 @@ public class ControllerDocente implements Initializable {
                                 }
                             }
                         }
+
+                        @Override
+                        public void cancelEdit() {
+                            super.cancelEdit();
+                            Docente d = getTableRow() != null ? (Docente) getTableRow().getItem() : null;
+                            if (d != null) {
+                                if (col == colNome) setText(d.getNome());
+                                else if (col == colCognome) setText(d.getCognome());
+                                else if (col == colEmail) setText(d.getEmail());
+                            }
+                        }
                     };
 
-                // Permette di aprire la cella della nuova riga anche con un solo click
+                // Singolo click: sulla riga in inserimento (e se vuoi, anche su nome/cognome salvati cambiando condizione)
                 cell.setOnMouseClicked(e -> {
-                    if (!cell.isEmpty()
-                            && !cell.isEditing()
-                            && cell.getTableRow() != null
-                            && cell.getTableRow().getItem() == rigaModificabile) {
-                        tableViewDocenti.edit(cell.getIndex(), col);
+                    if (!cell.isEmpty() && !cell.isEditing() && cell.getTableRow() != null) {
+                        Docente d = (Docente) cell.getTableRow().getItem();
+                        if (d == rigaModificabile || (e.getClickCount() == 2 && isCellaModificabile(d, col))) {
+                            tableViewDocenti.edit(cell.getIndex(), col);
+                        }
                     }
                 });
 
                 return cell;
             };
 
-        // Applica la factory a TUTTE E TRE le colonne dati
         colNome.setCellFactory(cellFactorySingolaRiga);
         colCognome.setCellFactory(cellFactorySingolaRiga);
         colEmail.setCellFactory(cellFactorySingolaRiga);
 
-        colNome.setOnEditCommit(event -> event.getRowValue().setNome(event.getNewValue()));
-        colCognome.setOnEditCommit(event -> event.getRowValue().setCognome(event.getNewValue()));
-        colEmail.setOnEditCommit(event -> event.getRowValue().setEmail(event.getNewValue()));
+        colNome.setOnEditCommit(event -> {
+            Docente d = event.getRowValue();
+            String nuovoNome = event.getNewValue() != null ? event.getNewValue().trim() : "";
+            if (d == rigaModificabile) {
+                d.setNome(nuovoNome);
+            } else {
+                Platform.runLater(() -> modificaDocente(d.getEmail(), nuovoNome, d.getCognome()));
+            }
+        });
 
+        colCognome.setOnEditCommit(event -> {
+            Docente d = event.getRowValue();
+            String nuovoCognome = event.getNewValue() != null ? event.getNewValue().trim() : "";
+            if (d == rigaModificabile) {
+                d.setCognome(nuovoCognome);
+            } else {
+                Platform.runLater(() -> modificaDocente(d.getEmail(), d.getNome(), nuovoCognome));
+            }
+        });
+
+        colEmail.setOnEditCommit(event -> {
+            Docente d = event.getRowValue();
+            if (d == rigaModificabile) {
+                d.setEmail(event.getNewValue() != null ? event.getNewValue().trim() : "");
+            }
+        });
         // 2. Colonna Azioni (Rimozione)
         colActions.setCellFactory(param -> new TableCell<Docente, String>() {
             private final Button btnRemove = new Button("Elimina");
@@ -310,11 +407,10 @@ public class ControllerDocente implements Initializable {
                     tableViewDocenti.edit(-1, null);
 
                     if (docente == rigaModificabile) {
-                        rigaModificabile = null;
+                        annullaOperazione();
                     } else {
-                        gestoreDocenti.rimuovi(docente.getEmail());
+                        eliminaDocente(docente.getEmail());
                     }
-                    getTableView().getItems().remove(idx);
                 });
             }
 
@@ -326,14 +422,14 @@ public class ControllerDocente implements Initializable {
         });
 
         // 3. Orologio di Sistema
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE dd MMMM yyyy HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE dd MMMM yyyy HH:mm", Locale.ITALIAN);
         lblDateTime.setText(LocalDateTime.now().format(formatter));
 
-        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            lblDateTime.setText(LocalDateTime.now().format(formatter));
-        }));
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
+        clockTimeline = new Timeline(new KeyFrame(Duration.seconds(1), event ->
+                lblDateTime.setText(LocalDateTime.now().format(formatter))
+        ));
+        clockTimeline.setCycleCount(Timeline.INDEFINITE);
+        clockTimeline.play();
     }
     
     /**
@@ -404,7 +500,21 @@ public class ControllerDocente implements Initializable {
      */
     @FXML
     private void cercaDocenti(KeyEvent event) {
-        
+        String testo = searchField.getText();
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+
+        listaFiltrata.setPredicate(docente -> {
+            if (filtro.isEmpty() || docente == rigaModificabile) {
+                return true;
+            }
+            return contiene(docente.getNome(), filtro)
+                    || contiene(docente.getCognome(), filtro)
+                    || contiene(docente.getEmail(), filtro);
+        });
+    }
+    
+    private boolean contiene(String campo, String filtro) {
+        return campo != null && campo.toLowerCase(Locale.ROOT).contains(filtro);
     }
     
     /**
@@ -423,10 +533,17 @@ public class ControllerDocente implements Initializable {
      */
     @FXML
     private void aggiungiDocente(ActionEvent event) {
+        if (searchField != null && !searchField.getText().isEmpty()) {
+            searchField.clear();
+            listaFiltrata.setPredicate(d -> true);
+        }
+
         if (rigaModificabile != null) {
-            int indiceCorrente = listaDocenti.indexOf(rigaModificabile);
-            tableViewDocenti.getSelectionModel().select(indiceCorrente);
-            Platform.runLater(() -> tableViewDocenti.edit(indiceCorrente, colNome));
+            int indiceCorrente = tableViewDocenti.getItems().indexOf(rigaModificabile);
+            if (indiceCorrente >= 0) {
+                tableViewDocenti.getSelectionModel().select(indiceCorrente);
+                Platform.runLater(() -> tableViewDocenti.edit(indiceCorrente, colNome));
+            }
             return;
         }
 
@@ -434,11 +551,10 @@ public class ControllerDocente implements Initializable {
         rigaModificabile = nuovoDocente;
         listaDocenti.add(nuovoDocente);
 
-        int ultimoIndice = listaDocenti.size() - 1;
+        int ultimoIndice = tableViewDocenti.getItems().indexOf(nuovoDocente);
         tableViewDocenti.getSelectionModel().select(ultimoIndice);
         tableViewDocenti.scrollTo(ultimoIndice);
 
-        // Avvia l'editing dopo che la TableView ha creato graficamente la nuova riga
         Platform.runLater(() -> {
             tableViewDocenti.requestFocus();
             tableViewDocenti.edit(ultimoIndice, colNome);
@@ -451,19 +567,41 @@ public class ControllerDocente implements Initializable {
         boolean emailVuota = d.getEmail() == null || d.getEmail().trim().isEmpty();
 
         if (nomeVuoto || cognomeVuoto || emailVuota) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Campi mancanti");
-            alert.setHeaderText(null);
-            alert.setContentText("Inserisci Nome, Cognome ed E-mail prima di confermare (oppure premi ESC per annullare).");
-            alert.showAndWait();
+            mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
+                    "Inserisci Nome, Cognome ed E-mail prima di confermare (oppure premi ESC per annullare).");
 
             TableColumn<Docente, String> primaVuota = nomeVuoto ? colNome : (cognomeVuoto ? colCognome : colEmail);
             Platform.runLater(() -> tableViewDocenti.edit(riga, primaVuota));
-        } else {
+            return;
+        }
+
+        try {
+            gestoreDocenti.aggiungi(d);
+            gestoreDocenti.salva();
             rigaModificabile = null;
             tableViewDocenti.edit(-1, null);
-            tableViewDocenti.refresh();
-            gestoreDocenti.aggiungi(d); // adatta ai parametri del tuo metodo
+            caricaVista();
+        } catch (RuntimeException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
+            Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
         }
+    }
+    
+    private boolean isCellaModificabile(Docente d, TableColumn<Docente, String> col) {
+        if (d == null) {
+            return false;
+        }
+        if (rigaModificabile != null) {
+            return d == rigaModificabile; // durante un inserimento è modificabile solo la nuova riga (tutte e 3 le colonne)
+        }
+        return col == colNome || col == colCognome; // sulle righe salvate solo nome e cognome
+    }
+    
+    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 }
