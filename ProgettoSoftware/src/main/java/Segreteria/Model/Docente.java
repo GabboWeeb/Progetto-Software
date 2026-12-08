@@ -139,6 +139,9 @@ public class Docente implements Comparable<Docente>, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
+        if(obj == null) {
+            return false;
+        }
         if (this == obj) {
             return true;
         }

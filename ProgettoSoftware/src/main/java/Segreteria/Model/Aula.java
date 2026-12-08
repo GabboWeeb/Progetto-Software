@@ -217,6 +217,9 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
+        if(obj == null) {
+            return false;
+        }
         if (this == obj) {
             return true;
         }
