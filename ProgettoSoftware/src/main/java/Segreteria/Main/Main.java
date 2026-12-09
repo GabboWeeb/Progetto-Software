@@ -41,6 +41,7 @@ public class Main extends Application {
         
         Scene scene = new Scene(root);
         
+        
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/icon.png")));
         stage.setScene(scene);
         stage.show();
