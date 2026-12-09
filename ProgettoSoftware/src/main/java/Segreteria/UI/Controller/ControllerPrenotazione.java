@@ -678,6 +678,12 @@ public class ControllerPrenotazione implements Initializable {
             LocalTime oraInizio = parseOra(bozzaOraInizio);
             LocalTime oraFine = parseOra(bozzaOraFine);
 
+            if (data.isBefore(LocalDate.now())) {
+                mostraAlert(Alert.AlertType.WARNING, "Data non valida",
+                        "Non è possibile inserire una prenotazione con data precedente a oggi.");
+                return;
+            }
+
             if (data.getDayOfWeek() == DayOfWeek.SUNDAY) {
                 mostraAlert(Alert.AlertType.WARNING, "Giorno non consentito",
                         "Non è possibile inserire prenotazioni di domenica.");
