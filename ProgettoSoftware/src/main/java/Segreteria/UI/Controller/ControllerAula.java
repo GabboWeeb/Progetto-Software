@@ -618,7 +618,7 @@ public class ControllerAula implements Initializable {
      * @param[in] event: Evento generato dal click sul pulsante di aggiunta aula.
      */
     @FXML
-    public void aggiungiAula(ActionEvent event) {
+    void aggiungiAula(ActionEvent event) {
         if (searchField != null && searchField.getText() != null && !searchField.getText().isEmpty()) {
             searchField.clear();
             listaFiltrata.setPredicate(a -> true);

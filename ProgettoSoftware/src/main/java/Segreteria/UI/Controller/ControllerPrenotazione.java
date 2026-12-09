@@ -252,6 +252,7 @@ public class ControllerPrenotazione implements Initializable {
             private boolean aggiornando = false;
 
             {
+                comboDocente.getStyleClass().add("combo-prenotazione");
                 comboDocente.setMaxWidth(Double.MAX_VALUE);
                 comboDocente.setPromptText("Seleziona docente");
                 comboDocente.setConverter(new StringConverter<Docente>() {
@@ -300,6 +301,7 @@ public class ControllerPrenotazione implements Initializable {
             private boolean aggiornando = false;
 
             {
+                comboAula.getStyleClass().add("combo-prenotazione");
                 comboAula.setMaxWidth(Double.MAX_VALUE);
                 comboAula.setPromptText("Seleziona aula");
                 comboAula.setConverter(new StringConverter<Aula>() {
@@ -595,7 +597,7 @@ public class ControllerPrenotazione implements Initializable {
     }
 
     @FXML
-    private void aggiungiPrenotazione(ActionEvent event) {
+    void aggiungiPrenotazione(ActionEvent event) {
         if (searchField != null && searchField.getText() != null && !searchField.getText().isEmpty()) {
             searchField.clear();
             listaFiltrata.setPredicate(p -> true);

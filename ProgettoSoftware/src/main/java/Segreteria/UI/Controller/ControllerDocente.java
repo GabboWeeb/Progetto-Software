@@ -509,7 +509,7 @@ public class ControllerDocente implements Initializable {
      * @param[in] event: Evento generato dal click sul pulsante di aggiunta docente.
      */
     @FXML
-    private void aggiungiDocente(ActionEvent event) {
+    void aggiungiDocente(ActionEvent event) {
         if (searchField != null && searchField.getText() != null && !searchField.getText().isEmpty()) {
             searchField.clear();
             listaFiltrata.setPredicate(d -> true);

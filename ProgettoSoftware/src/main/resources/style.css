@@ -266,7 +266,8 @@
 }
 
 /* Dimensioni del bottone dentro la tabella */
-.table-cell .button-action_remove {
+.table-cell .button-action_remove,
+.table-cell .button-action_add {
     -fx-padding: 6 20;
     -fx-pref-width: 110px;
     -fx-font-size: 13px;
@@ -338,5 +339,101 @@
     -fx-prompt-text-fill: -text-muted;
     -fx-padding: 6.5 10.5;
     -fx-font-size: 14px;
+}
+
+/* --- Tendine (ComboBox) dentro la tabella --- */
+.table-view .table-cell .combo-box {
+    -fx-background-color: -bg-field;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+    -fx-padding: 0;
+}
+
+.table-view .table-cell .combo-box:hover {
+    -fx-border-color: -text-muted;
+}
+
+.table-view .table-cell .combo-box:focused,
+.table-view .table-cell .combo-box:showing {
+    -fx-border-color: -accent-text;
+    -fx-border-width: 1.5px;
+}
+
+/* Testo mostrato dentro la tendina chiusa */
+.table-view .table-cell .combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 5 8;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-view .table-cell .combo-box .list-cell:empty {
+    -fx-text-fill: -text-muted;
+}
+
+/* Freccia a destra */
+.table-view .table-cell .combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 8 0 4;
+}
+
+.table-view .table-cell .combo-box .arrow {
+    -fx-background-color: -text-secondary;
+}
+
+.table-view .table-cell .combo-box:hover .arrow,
+.table-view .table-cell .combo-box:showing .arrow {
+    -fx-background-color: -accent-text;
+}
+
+/* Menu a discesa aperto */
+.combo-box-popup .list-view {
+    -fx-background-color: -bg-field;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 4 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 12, 0, 0, 4);
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: -bg-field;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 8 12;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: #2c3442;
+    -fx-text-fill: -text-primary;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:selected:hover {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+}
+
+/* Scrollbar del menu a discesa (quando docenti/aule sono molti) */
+.combo-box-popup .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+
+.combo-box-popup .scroll-bar:vertical .thumb {
+    -fx-background-color: -border-color;
+    -fx-background-radius: 4;
+}
+
+.combo-box-popup .scroll-bar:vertical .increment-button,
+.combo-box-popup .scroll-bar:vertical .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
 }
 
