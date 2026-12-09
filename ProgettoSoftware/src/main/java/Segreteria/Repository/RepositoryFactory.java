@@ -15,6 +15,7 @@ package Segreteria.Repository;
 import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
+import java.util.function.Function;
 
 
 public class RepositoryFactory {
@@ -66,9 +67,10 @@ public class RepositoryFactory {
     * 
     * @return Il repository per la gestione delle prenotazioni.
     */
-    public static Repository<Prenotazione> creaRepositoryPrenotazioni(){
-        Repository<Prenotazione> prenotazioni = new FilePrenotazioni();
-        return prenotazioni;
+    public static Repository<Prenotazione> creaRepositoryPrenotazioni(
+            Function<String, Docente> risolviDocente,
+            Function<String, Aula> risolviAula) {
+        return new FilePrenotazioni(risolviDocente, risolviAula);
     }
     
 }

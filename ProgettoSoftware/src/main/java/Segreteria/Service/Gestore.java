@@ -30,19 +30,6 @@ public interface Gestore<K, T> {
     List<T> getTutti();
 
     /**
-     * @brief Cerca le entità corrispondenti al criterio testuale fornito.
-     *
-     * @details Filtra gli elementi presenti nell'archivio in base a una corrispondenza
-     * (tipicamente case-insensitive e parziale) sui campi principali dell'entità.
-     *
-     * @pre testo != null
-     *
-     * @param[in] testo Criterio di ricerca testuale.
-     * @return Lista delle entità corrispondenti al filtro (mai null; vuota se non vi sono corrispondenze).
-     */
-    List<T> cerca(String testo);
-
-    /**
      * @brief Aggiunge una nuova entità all'archivio.
      *
      * @details Inserisce l'elemento nell'archivio in memoria solo se non è già

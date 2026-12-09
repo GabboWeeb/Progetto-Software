@@ -20,6 +20,7 @@ import Segreteria.Repository.Repository;
 import Segreteria.Repository.RepositoryFactory;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -94,39 +95,6 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         return aule.containsKey(codice.trim().toUpperCase());
     }
 
-    /**
-     * @brief Cerca le aule il cui codice corrisponde o contiene la stringa fornita.
-     *
-     * @pre codice != null && !codice.trim().isEmpty()
-     * @param[in] codice: Codice (o prefisso/sottostringa) da cercare.
-     * @return Lista delle aule corrispondenti.
-     */
-    private List<Aula> cercaPerCodice(String codice) {
-        return null;
-    }
-
-    /**
-     * @brief Cerca le aule il cui nome corrisponde o contiene la stringa fornita.
-     *
-     * @pre nome != null && !nome.trim().isEmpty()
-     * @param[in] nome: Nome (o parte del nome) da cercare.
-     * @return Lista delle aule corrispondenti.
-     */
-    private List<Aula> cercaPerNome(String nome) {
-        return null;
-    }
-
-    /**
-     * @brief Cerca le aule che dispongono di almeno la capienza minima indicata.
-     *
-     * @pre minCapienza > 0
-     * @param[in] minCapienza: Capienza minima richiesta.
-     * @return Lista delle aule con capienza >= minCapienza.
-     */
-    private List<Aula> cercaPerCapienza(int minCapienza) {
-        return null;
-    }
-
     @Override
     public boolean aggiungi(Aula elemento) {
         if (elemento == null || aule.containsKey(elemento.getCodice())) {
@@ -181,11 +149,6 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
     }
 
     @Override
-    public List<Aula> cerca(String testo) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
     public void salva() {
         repository.salvaTutti(new ArrayList<>(aule.values()));
     }
@@ -201,5 +164,12 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
                 }
             }
         }
+    }
+    
+    public Aula getPerCodice(String codice) {
+        if (codice == null || codice.trim().isEmpty()) {
+            return null;
+        }
+        return aule.get(codice.trim().toUpperCase(Locale.ROOT));
     }
 }

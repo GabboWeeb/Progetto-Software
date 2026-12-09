@@ -20,6 +20,7 @@ import Segreteria.Repository.Repository;
 import Segreteria.Repository.RepositoryFactory;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -102,28 +103,6 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
         return docenti.containsKey(email.trim().toLowerCase());
     }
 
-    /**
-     * @brief Cerca i docenti il cui cognome corrisponde o contiene la stringa fornita.
-     *
-     * @pre cognome != null && !cognome.trim().isEmpty()
-     * @param[in] cognome: Cognome (o parte del cognome) da cercare.
-     * @return Lista dei docenti corrispondenti.
-     */
-    private List<Docente> cercaPerCognome(String cognome) {
-        return null;
-    }
-
-    /**
-     * @brief Cerca i docenti la cui email corrisponde o contiene la stringa fornita.
-     *
-     * @pre email != null && !email.trim().isEmpty()
-     * @param[in] email: Indirizzo email (o sottostringa) da cercare.
-     * @return Lista dei docenti corrispondenti.
-     */
-    private List<Docente> cercaPerEmail(String email) {
-        return null;
-    }
-
     @Override
     public boolean aggiungi(Docente elemento) {
         if (elemento == null || docenti.containsKey(elemento.getEmail())) {
@@ -138,12 +117,22 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
 
     @Override
     public boolean modifica(Docente elemento) {
-        if (elemento == null || !docenti.containsKey(elemento.getEmail())) {
+        if (elemento == null || elemento.getEmail() == null) {
+            return false;
+        }
+
+        String chiave = elemento.getEmail().trim().toLowerCase();
+        Docente esistente = docenti.get(chiave);
+        if (esistente == null) {
             return false;
         }
 
         standardizza(elemento);
-        docenti.replace(elemento.getEmail(), elemento);
+        if (esistente != elemento) {
+            esistente.setNome(elemento.getNome());
+            esistente.setCognome(elemento.getCognome());
+        }
+
         salva();
         return true;
     }
@@ -169,11 +158,6 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
     }
 
     @Override
-    public List<Docente> cerca(String testo) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
     public void salva() {
         repository.salvaTutti(new ArrayList<>(docenti.values()));
     }
@@ -185,9 +169,17 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
         if (caricate != null) {
             for (Docente d : caricate) {
                 if (d != null) {
-                    docenti.put(d.getEmail(), d);
+                    String chiave = d.getEmail().trim().toLowerCase();
+                    docenti.put(chiave, d);
                 }
             }
         }
+    }
+    
+    public Docente getPerEmail(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            return null;
+        }
+        return docenti.get(email.trim().toLowerCase(Locale.ROOT));
     }
 }
