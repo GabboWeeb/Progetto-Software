@@ -30,6 +30,7 @@ import java.net.URL;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Locale;
 import java.util.ResourceBundle;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -408,6 +409,15 @@ public class ControllerPrenotazione implements Initializable {
      */
     @FXML
     private void cercaPrenotazioni(KeyEvent event) {
+        String testo = searchField.getText();
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+        listaFiltrata.setPredicate(p -> {
+            if (filtro.isEmpty()) return true;
+            return p.getDenominazione().toLowerCase().contains(filtro) ||
+                   p.getTipoAttivita().toLowerCase().contains(filtro) ||
+                   p.getDocente().getNome().toLowerCase().contains(filtro) ||
+                   p.getAula().getNome().toLowerCase().contains(filtro);
+        });
     }
     
     
