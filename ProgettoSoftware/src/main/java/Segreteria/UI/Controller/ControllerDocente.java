@@ -12,7 +12,7 @@
  * @invariant gestorePrenotazioni != null
  *
  * @date Dicembre 09, 2026
- * @version 1.2
+ * @version 1.3
  */
 package Segreteria.UI.Controller;
 
@@ -239,6 +239,7 @@ public class ControllerDocente implements Initializable {
         tableViewDocenti.setItems(listaOrdinata);
 
         if (searchField != null) {
+            searchField.setPromptText("Cerca per nome, cognome o e-mail...");
             searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
         }
 

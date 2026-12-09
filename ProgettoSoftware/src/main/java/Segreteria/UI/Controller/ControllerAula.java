@@ -12,7 +12,7 @@
  * @invariant gestorePrenotazioni != null
  *
  * @date Dicembre 09, 2026
- * @version 1.2
+ * @version 1.4
  */
 package Segreteria.UI.Controller;
 
@@ -247,6 +247,7 @@ public class ControllerAula implements Initializable {
         tableViewAule.setItems(listaOrdinata);
 
         if (searchField != null) {
+            searchField.setPromptText("Cerca per codice, aula, edificio, piano o capienza min...");
             searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
         }
 
@@ -265,21 +266,21 @@ public class ControllerAula implements Initializable {
 
         colId.setCellValueFactory(r -> new SimpleStringProperty(
                 r.getValue() == rigaNuova ? "Automatico" : r.getValue().getCodice()));
-        colNome.setCellValueFactory(r -> new SimpleStringProperty(
-                r.getValue() == rigaNuova ? bozzaNome : r.getValue().getNome()));
         colEdificio.setCellValueFactory(r -> new SimpleStringProperty(
                 r.getValue() == rigaNuova ? bozzaEdificio : r.getValue().getEdificio()));
         colPiano.setCellValueFactory(r -> new SimpleStringProperty(
                 r.getValue() == rigaNuova ? bozzaPiano : r.getValue().getPiano()));
+        colNome.setCellValueFactory(r -> new SimpleStringProperty(
+                r.getValue() == rigaNuova ? bozzaNome : r.getValue().getNome()));
         colCapienza.setCellValueFactory(r -> new SimpleObjectProperty<Integer>(
                 r.getValue() == rigaNuova
                         ? (bozzaCapienza > 0 ? Integer.valueOf(bozzaCapienza) : null)
                         : Integer.valueOf(r.getValue().getCapienza())));
 
         DefaultStringConverter testoConverter = new DefaultStringConverter();
-        configuraColonna(colNome, testoConverter);
         configuraColonna(colEdificio, testoConverter);
         configuraColonna(colPiano, testoConverter);
+        configuraColonna(colNome, testoConverter);
         configuraColonna(colCapienza, new StringConverter<Integer>() {
             @Override
             public String toString(Integer n) {
@@ -519,11 +520,11 @@ public class ControllerAula implements Initializable {
     }
 
     private void avanzaSuRigaNuova(Aula a, TableColumn<Aula, ?> col) {
-        if (col == colNome) {
-            modificaCella(a, colEdificio);
-        } else if (col == colEdificio) {
+        if (col == colEdificio) {
             modificaCella(a, colPiano);
         } else if (col == colPiano) {
+            modificaCella(a, colNome);
+        } else if (col == colNome) {
             modificaCella(a, colCapienza);
         } else if (col == colCapienza) {
             Platform.runLater(this::confermaNuovaAula);
@@ -625,14 +626,27 @@ public class ControllerAula implements Initializable {
         }
 
         if (rigaNuova != null) {
-            modificaCella(rigaNuova, colNome);
+            int indiceCorrente = tableViewAule.getItems().indexOf(rigaNuova);
+            if (indiceCorrente >= 0) {
+                tableViewAule.getSelectionModel().select(indiceCorrente);
+                tableViewAule.scrollTo(indiceCorrente);
+                tableViewAule.requestFocus();
+            }
             return;
         }
 
         resetBozza();
         rigaNuova = new Aula("Bozza", "-", "-", "-", 1);
         listaAule.add(rigaNuova);
-        modificaCella(rigaNuova, colNome);
+
+        Platform.runLater(() -> {
+            int ultimoIndice = tableViewAule.getItems().indexOf(rigaNuova);
+            if (ultimoIndice >= 0) {
+                tableViewAule.getSelectionModel().select(ultimoIndice);
+                tableViewAule.scrollTo(ultimoIndice);
+                tableViewAule.requestFocus();
+            }
+        });
     }
 
     private void confermaNuovaAula() {
@@ -641,19 +655,19 @@ public class ControllerAula implements Initializable {
         }
 
         TableColumn<Aula, ?> primaVuota = null;
-        if (bozzaNome.isEmpty()) {
-            primaVuota = colNome;
-        } else if (bozzaEdificio.isEmpty()) {
+        if (bozzaEdificio.isEmpty()) {
             primaVuota = colEdificio;
         } else if (bozzaPiano.isEmpty()) {
             primaVuota = colPiano;
+        } else if (bozzaNome.isEmpty()) {
+            primaVuota = colNome;
         } else if (bozzaCapienza <= 0) {
             primaVuota = colCapienza;
         }
 
         if (primaVuota != null) {
             mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
-                    "Inserisci Nome, Edificio, Piano e Capienza prima di confermare (oppure premi ESC per annullare).");
+                    "Inserisci Edificio, Piano, Aula e Capienza prima di confermare (oppure premi ESC per annullare).");
             modificaCella(rigaNuova, primaVuota);
             return;
         }
@@ -663,7 +677,7 @@ public class ControllerAula implements Initializable {
             if (!gestoreAule.aggiungi(nuova)) {
                 mostraAlert(Alert.AlertType.ERROR, "Aula già presente",
                         "Esiste già un'aula registrata con questi dati.");
-                modificaCella(rigaNuova, colNome);
+                modificaCella(rigaNuova, colEdificio);
                 return;
             }
 
@@ -671,7 +685,7 @@ public class ControllerAula implements Initializable {
             caricaVista();
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
-            modificaCella(rigaNuova, colNome);
+            modificaCella(rigaNuova, colEdificio);
         }
     }
 

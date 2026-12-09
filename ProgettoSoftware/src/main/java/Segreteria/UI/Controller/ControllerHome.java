@@ -5,15 +5,15 @@
  * @details Coordina la vista Home con i servizi GestioneDocente, GestioneAula
  * e GestionePrenotazione, gestendo la pulizia delle prenotazioni scadute,
  * il caricamento e la ricerca delle prenotazioni attualmente in corso,
- * l'aggiornamento delle statistiche e la navigazione verso le viste o
- * l'inserimento rapido di docenti, aule e prenotazioni.
+ * l'aggiornamento dei contatori nei label della dashboard e la navigazione
+ * verso le viste o l'inserimento rapido di docenti, aule e prenotazioni.
  *
  * @invariant gestoreDocenti != null
  * @invariant gestoreAule != null
  * @invariant gestorePrenotazioni != null
  *
  * @date Dicembre 05, 2026
- * @version 1.2
+ * @version 1.6
  */
 package Segreteria.UI.Controller;
 
@@ -29,9 +29,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.Set;
 import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -153,7 +155,7 @@ public class ControllerHome implements Initializable {
      * @brief Avvia l'aggiornamento iniziale della dashboard Home.
      *
      * @details Esegue la pulizia delle prenotazioni scadute e aggiorna la tabella
-     * delle prenotazioni in corso e le card statistiche.
+     * delle prenotazioni in corso e i contatori nei label.
      *
      * @post Le prenotazioni scadute sono rimosse, la tabella in corso e i contatori sono aggiornati.
      */
@@ -163,30 +165,48 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Esegue la rimozione delle prenotazioni scadute e aggiorna la persistenza.
+     * @brief Esegue la rimozione delle prenotazioni scadute senza interrompere la vista in caso di assenza o errori.
      *
-     * @post Nessuna prenotazione scaduta è presente nell'archivio in memoria e su file.
+     * @post Le prenotazioni scadute sono rimosse ove possibile senza mostrare alert bloccanti.
      */
     public void eseguiPuliziaScadute() {
-        gestorePrenotazioni.pulisciPrenotazioniScadute();
+        try {
+            gestorePrenotazioni.pulisciPrenotazioniScadute();
+        } catch (RuntimeException ignored) {
+        }
     }
 
     /**
-     * @brief Carica esclusivamente le prenotazioni letteralmente in corso nel momento attuale.
+     * @brief Carica esclusivamente le prenotazioni letteralmente in corso nel momento attuale
+     * e aggiorna i contatori dei label della dashboard.
      *
-     * @post La tabella delle prenotazioni in corso riflette solo le prenotazioni attive nell'istante corrente.
+     * @post La tabella delle prenotazioni in corso e i label statistici riflettono lo stato attuale.
      */
     public void caricaPrenotazioniInCorso() {
         LocalDateTime adesso = LocalDateTime.now();
+        List<Prenotazione> inCorso = recuperaPrenotazioniInCorso(adesso);
 
-        List<Prenotazione> inCorso = gestorePrenotazioni.getTutti().stream()
-                .filter(p -> p != null && isPrenotazioneInCorso(p, adesso))
-                .collect(Collectors.toList());
-
-        listaPrenotazioniInCorso.setAll(inCorso);
-        aggiornaStatistiche(adesso.toLocalDate(), adesso.toLocalTime());
+        if (listaPrenotazioniInCorso != null) {
+            listaPrenotazioniInCorso.setAll(inCorso);
+        }
+        aggiornaContatoriLabel(adesso, inCorso);
         if (tableViewPrenotazioniInCorso != null) {
             tableViewPrenotazioniInCorso.refresh();
+        }
+    }
+
+    private List<Prenotazione> recuperaPrenotazioniInCorso(LocalDateTime momento) {
+        try {
+            List<Prenotazione> attive = gestorePrenotazioni.cercaInCorso(
+                    searchField != null ? searchField.getText() : "");
+            if (attive == null || attive.isEmpty()) {
+                return Collections.emptyList();
+            }
+            return attive.stream()
+                    .filter(p -> p != null && isPrenotazioneInCorso(p, momento))
+                    .collect(Collectors.toList());
+        } catch (RuntimeException e) {
+            return Collections.emptyList();
         }
     }
 
@@ -325,15 +345,11 @@ public class ControllerHome implements Initializable {
         }
 
         if (searchField != null) {
+            searchField.setPromptText("Cerca per codice, attività, denominazione, docente, aula o data...");
             searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
         }
 
-        try {
-            avvia();
-        } catch (RuntimeException e) {
-            mostraAlert(Alert.AlertType.ERROR, "Errore caricamento",
-                    "Impossibile caricare i dati della dashboard: " + e.getMessage());
-        }
+        avvia();
 
         if (lblDateTime != null) {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE dd MMMM yyyy HH:mm", Locale.ITALIAN);
@@ -342,8 +358,9 @@ public class ControllerHome implements Initializable {
             clockTimeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
                 LocalDateTime adesso = LocalDateTime.now();
                 lblDateTime.setText(adesso.format(formatter));
-                aggiornaStatistiche(adesso.toLocalDate(), adesso.toLocalTime());
-                sincronizzaPrenotazioniInCorso(adesso);
+                List<Prenotazione> inCorsoOra = recuperaPrenotazioniInCorso(adesso);
+                aggiornaContatoriLabel(adesso, inCorsoOra);
+                sincronizzaPrenotazioniInCorso(adesso, inCorsoOra);
             }));
             clockTimeline.setCycleCount(Timeline.INDEFINITE);
             clockTimeline.play();
@@ -377,14 +394,10 @@ public class ControllerHome implements Initializable {
         }
     }
 
-    private void sincronizzaPrenotazioniInCorso(LocalDateTime momento) {
+    private void sincronizzaPrenotazioniInCorso(LocalDateTime momento, List<Prenotazione> aggiornate) {
         if (listaPrenotazioniInCorso == null) {
             return;
         }
-        List<Prenotazione> aggiornate = gestorePrenotazioni.getTutti().stream()
-                .filter(p -> p != null && isPrenotazioneInCorso(p, momento))
-                .collect(Collectors.toList());
-
         if (!listaPrenotazioniInCorso.equals(aggiornate)) {
             listaPrenotazioniInCorso.setAll(aggiornate);
             if (tableViewPrenotazioniInCorso != null) {
@@ -393,22 +406,55 @@ public class ControllerHome implements Initializable {
         }
     }
 
-    private void aggiornaStatistiche(LocalDate oggi, LocalTime oraAttuale) {
-        if (lblNumeroPrenotazioniOggi != null) {
-            long countOggi = gestorePrenotazioni.getTutti().stream()
-                    .filter(p -> p != null && isPrenotazioneAttivaNelGiorno(p, oggi))
-                    .count();
-            lblNumeroPrenotazioniOggi.setText(String.valueOf(countOggi));
-        }
+    /**
+     * Aggiorna i label della Home:
+     * - lblNumeroPrenotazioniOggi: numero di prenotazioni attive oggi
+     * - lblAuleLibereOggiOra: aule attualmente libere rispetto alle prenotazioni in corso in questo momento
+     */
+    private void aggiornaContatoriLabel(LocalDateTime momento, List<Prenotazione> prenotazioniInCorso) {
+        try {
+            LocalDate oggi = momento.toLocalDate();
 
-        if (lblAuleLibereOggiOra != null) {
-            List<Aula> tutteAule = gestoreAule.getTutti();
-            long auleLibere = tutteAule.stream()
-                    .filter(a -> a != null && gestorePrenotazioni.aulaDisponibile(
-                            a.getCodice(), oggi, oraAttuale, oraAttuale, false))
-                    .count();
-            lblAuleLibereOggiOra.setText(auleLibere + " / " + tutteAule.size());
+            if (lblNumeroPrenotazioniOggi != null) {
+                long prenotazioniOggi = contaPrenotazioniOggi(oggi);
+                lblNumeroPrenotazioniOggi.setText(String.valueOf(prenotazioniOggi));
+            }
+
+            if (lblAuleLibereOggiOra != null) {
+                List<Aula> tutteAule = gestoreAule.getTutti();
+                if (tutteAule == null || tutteAule.isEmpty()) {
+                    lblAuleLibereOggiOra.setText("0 / 0");
+                } else {
+                    Set<String> codiciAuleOccupateOra = (prenotazioniInCorso == null)
+                            ? Collections.emptySet()
+                            : prenotazioniInCorso.stream()
+                                    .filter(p -> p != null && p.getAula() != null && p.getAula().getCodice() != null)
+                                    .map(p -> p.getAula().getCodice().trim().toUpperCase(Locale.ROOT))
+                                    .collect(Collectors.toSet());
+
+                    long auleLibere = tutteAule.stream()
+                            .filter(a -> a != null && a.getCodice() != null
+                                    && !codiciAuleOccupateOra.contains(a.getCodice().trim().toUpperCase(Locale.ROOT)))
+                            .count();
+
+                    lblAuleLibereOggiOra.setText(auleLibere + " / " + tutteAule.size());
+                }
+            }
+        } catch (RuntimeException ignored) {
         }
+    }
+
+    private long contaPrenotazioniOggi(LocalDate oggi) {
+        if (oggi == null || oggi.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            return 0;
+        }
+        List<Prenotazione> tutte = gestorePrenotazioni.getTutti();
+        if (tutte == null || tutte.isEmpty()) {
+            return 0;
+        }
+        return tutte.stream()
+                .filter(p -> p != null && p.getData() != null && isPrenotazioneAttivaNelGiorno(p, oggi))
+                .count();
     }
 
     private boolean isPrenotazioneAttivaNelGiorno(Prenotazione p, LocalDate giorno) {

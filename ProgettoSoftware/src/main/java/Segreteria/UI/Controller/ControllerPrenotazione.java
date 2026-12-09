@@ -11,7 +11,7 @@
  * @invariant gestoreAule != null
  *
  * @date Dicembre 09, 2026
- * @version 1.2
+ * @version 1.3
  */
 package Segreteria.UI.Controller;
 
@@ -203,6 +203,7 @@ public class ControllerPrenotazione implements Initializable {
         elencoAule = FXCollections.observableArrayList();
 
         if (searchField != null) {
+            searchField.setPromptText("Cerca per codice, attività, denominazione, docente, aula o data...");
             searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
         }
 
