@@ -16,8 +16,10 @@
 
 package Segreteria.UI.Controller;
 
+import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
+import Segreteria.Repository.RepositoryFactory;
 import Segreteria.Service.GestioneAula;
 import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
@@ -25,10 +27,15 @@ import Segreteria.Service.Gestore;
 import Segreteria.Service.GestoreModificabile;
 import java.io.IOException;
 import java.net.URL;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
@@ -38,6 +45,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -48,10 +56,12 @@ import javafx.scene.input.KeyEvent;
 public class ControllerPrenotazione implements Initializable {
 
     private GestoreModificabile<String, Prenotazione> gestorePrenotazioni;
+    private GestoreModificabile<String, Docente>gestoreDocente;
+    private GestoreModificabile<String, Docente>gestoreAule;
 
     private Prenotazione rigaModificabile = null;
     private String bozzaid = "";
-    private String bozzaTipoattività = "";
+    private String bozzaTipoAttività = "";
     private String bozzaDenominazione = "";
     private String bozzaDocente = "";
     private String bozzaAula = "";
@@ -60,7 +70,7 @@ public class ControllerPrenotazione implements Initializable {
     private LocalTime bozzaOraFine = null;
     private boolean bozzaRicorrente = false;
 
-    private ObservableList<Prenotazione> listPrenotazioni;
+    private ObservableList<Prenotazione> listaPrenotazioni;
     private FilteredList<Prenotazione> listaFiltrata;
     private Timeline clockTimeline;
 
@@ -119,7 +129,10 @@ public class ControllerPrenotazione implements Initializable {
      */
     
     public ControllerPrenotazione() {
-        this.gestorePrenotazioni = new GestionePrenotazione();
+        this.gestorePrenotazioni = new GestionePrenotazione(RepositoryFactory.creaRepositoryPrenotazioni(), Clock.systemDefaultZone());
+        this.gestoreDocente= new GestioneDocente();
+        this.gestoreAule= new GestioneAula();
+        
     }
 
     /**
@@ -132,6 +145,7 @@ public class ControllerPrenotazione implements Initializable {
      * @post La tabella delle prenotazioni è popolata e la schermata è visibile.
      */
     public void avvia() {
+      caricaPrenotazioni();
     }
 
     /**
@@ -141,6 +155,8 @@ public class ControllerPrenotazione implements Initializable {
      * @post La tabella in ViewPrenotazione riflette tutte le prenotazioni presenti in archivio.
      */
     public void caricaPrenotazioni() {
+        listaPrenotazioni.setAll(gestorePrenotazioni.getTutti());
+        tableViewPrenotazioni.refresh();
     }
 
     /**
@@ -153,7 +169,37 @@ public class ControllerPrenotazione implements Initializable {
      */
     @FXML
     public void aggiungiPrenotazione() {
+        if (rigaModificabile != null ) // se c' è una riga modificabile si sposta su quella 
+        {int indiceCorrente = tableViewPrenotazioni.getItems().indexOf(rigaModificabile);
+            if(indiceCorrente >=0)
+            {
+                tableViewPrenotazioni.getSelectionModel().select(indiceCorrente);
+                Platform.runLater(()->tableViewPrenotazioni.edit(indiceCorrente,colDenominazione));
+            }
+            return;
+        }
+        Docente dummyDocente = new Docente("bozza@temp.local", "-", "-");
+        Aula dummyAula = new Aula("AUL-TEMP", "Aula Dummy", "Temp", "1", 10);
+
+        // Creazione dell'oggetto bozza
+        rigaModificabile = new Prenotazione("Lezione", "-", dummyDocente, dummyAula, LocalDate.now(), LocalTime.MIN, LocalTime.MAX, false);
+        listaPrenotazioni.add(rigaModificabile);
+
+        // Selezione e attivazione editing
+        int ultimoIndice = tableViewPrenotazioni.getItems().indexOf(rigaModificabile);
+        tableViewPrenotazioni.getSelectionModel().select(ultimoIndice);
+        tableViewPrenotazioni.scrollTo(ultimoIndice);
+
+        Platform.runLater(() -> {
+            tableViewPrenotazioni.requestFocus();
+            tableViewPrenotazioni.edit(ultimoIndice, colDenominazione);
+        });
     }
+    
+    
+    
+        
+    
 
     /**
      * @brief Registra una nuova prenotazione verificando validità e assenza di conflitti.
@@ -164,6 +210,22 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] p Prenotazione da inserire.
      */
     public void salvaPrenotazione(Prenotazione p) {
+        try{
+            if(gestorePrenotazioni.aggiungi(p))
+            {
+                gestorePrenotazioni.salva();
+                rigaModificabile= null;    // reset della bozza 
+                bozzaTipoAttività= "";
+                bozzaDenominazione= "";
+                caricaPrenotazioni();
+            }
+            else 
+            {
+                mostraAlert(Alert.AlertType.ERROR,"Errore","Impossibile aggiungere la prenotazione");
+            }
+        }catch (Exception e){
+            mostraAlert(Alert.AlertType.ERROR, "Errore Salvataggio", e.getMessage());
+        }
     }
 
     /**
@@ -176,6 +238,8 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] p Prenotazione selezionata da modificare.
      */
     public void apriFormModificaPrenotazione(Prenotazione p) {
+        System.out.println("Modifica richiesta per " + p.getCodice());
+       
     }
 
     /**
@@ -189,6 +253,16 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] nuova Oggetto contenente i nuovi dati della prenotazione.
      */
     public void aggiornaPrenotazione(Prenotazione vecchia, Prenotazione nuova) {
+        try{
+            if (gestorePrenotazioni.modifica(nuova))
+            {
+                gestorePrenotazioni.salva();
+                caricaPrenotazioni();
+            }
+        }catch (RuntimeException e )
+        {
+           mostraAlert(Alert.AlertType.ERROR, "Errore modifica", e.getMessage()); 
+        }
     }
 
     /**
@@ -200,6 +274,11 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] p Prenotazione da eliminare.
      */
     public void eliminaPrenotazione(Prenotazione p) {
+        if(p==null) return;
+        Alert conferma= new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("conferma eliminazione");
+        conferma.setHeaderText(null);
+        conferma.setContentText("Vuoi davvero eliminare la prenotazione " + p.getDenominazione() + " ?" );
     }
 
     /**
@@ -209,6 +288,7 @@ public class ControllerPrenotazione implements Initializable {
      * @post Nessuna prenotazione scaduta è presente in archivio e la tabella è aggiornata.
      */
     public void eseguiPuliziaScadute() {
+        caricaPrenotazioni();
     }
     
     
@@ -232,6 +312,33 @@ public class ControllerPrenotazione implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         //throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        listaPrenotazioni = FXCollections.observableArrayList();
+        listaFiltrata= new FilteredList<>(listaPrenotazioni , p-> true );
+        tableViewPrenotazioni.setItems(listaFiltrata);
+
+
+        try 
+        {
+            gestorePrenotazioni.carica();
+            caricaPrenotazioni();
+        } catch(RuntimeException e)
+        {
+            mostraAlert(Alert.AlertType.ERROR, "Errore caricamento", e.getMessage());
+        }
+        
+        tableViewPrenotazioni.setEditable(true);
+        
+        
+        // Setup Colonne
+        colId.setCellValueFactory(r-> new SimpleStringProperty (r.getValue().getCodice()));
+        colTipoAttivita.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getTipoAttivita()));
+        colDenominazione.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getDenominazione()));
+        colDocente.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getDocente().getNome() + " " + r.getValue().getDocente().getCognome()));
+        colAula.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getAula().getNome() + " [" + r.getValue().getAula().getCodice() + "]"));
+        colData.setCellValueFactory(r -> new SimpleObjectProperty(r.getValue().getData().toString()));
+        colOraInizio.setCellValueFactory(r -> new SimpleObjectProperty(r.getValue().getOraInizio().toString()));
+        colOraFine.setCellValueFactory(r -> new SimpleObjectProperty(r.getValue().getOraFine().toString()));
+        colRicorrente.setCellValueFactory(r -> new SimpleObjectProperty(r.getValue().isRicorrente() ? "SÌ" : "NO"));
     }
     
     /**
@@ -302,6 +409,16 @@ public class ControllerPrenotazione implements Initializable {
      */
     @FXML
     private void cercaPrenotazioni(KeyEvent event) {
+    }
+    
+    
+    
+       private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
    
 }
