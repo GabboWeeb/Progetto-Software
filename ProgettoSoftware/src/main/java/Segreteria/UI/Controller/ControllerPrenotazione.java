@@ -57,6 +57,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -1039,6 +1040,37 @@ public class ControllerPrenotazione implements Initializable {
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
+
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getStyleClass().add("segreteria-alert");
+
+        if (tipo != null) {
+            switch (tipo) {
+                case ERROR:
+                    dialogPane.getStyleClass().add("alert-error");
+                    break;
+                case WARNING:
+                    dialogPane.getStyleClass().add("alert-warning");
+                    break;
+                case CONFIRMATION:
+                    dialogPane.getStyleClass().add("alert-confirmation");
+                    break;
+                default:
+                    dialogPane.getStyleClass().add("alert-information");
+                    break;
+            }
+        }
+
+        URL cssUrl = getClass().getResource("/style.css");
+        if (cssUrl != null && !dialogPane.getStylesheets().contains(cssUrl.toExternalForm())) {
+            dialogPane.getStylesheets().add(cssUrl.toExternalForm());
+        }
+
+        if (tableViewPrenotazioni != null && tableViewPrenotazioni.getScene() != null
+                && tableViewPrenotazioni.getScene().getWindow() != null) {
+            alert.initOwner(tableViewPrenotazioni.getScene().getWindow());
+        }
+
         alert.showAndWait();
     }
 

@@ -49,6 +49,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -779,6 +780,37 @@ public class ControllerDocente implements Initializable {
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
+
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getStyleClass().add("segreteria-alert");
+
+        if (tipo != null) {
+            switch (tipo) {
+                case ERROR:
+                    dialogPane.getStyleClass().add("alert-error");
+                    break;
+                case WARNING:
+                    dialogPane.getStyleClass().add("alert-warning");
+                    break;
+                case CONFIRMATION:
+                    dialogPane.getStyleClass().add("alert-confirmation");
+                    break;
+                default:
+                    dialogPane.getStyleClass().add("alert-information");
+                    break;
+            }
+        }
+
+        URL cssUrl = getClass().getResource("/style.css");
+        if (cssUrl != null && !dialogPane.getStylesheets().contains(cssUrl.toExternalForm())) {
+            dialogPane.getStylesheets().add(cssUrl.toExternalForm());
+        }
+
+        if (tableViewDocenti != null && tableViewDocenti.getScene() != null
+                && tableViewDocenti.getScene().getWindow() != null) {
+            alert.initOwner(tableViewDocenti.getScene().getWindow());
+        }
+
         alert.showAndWait();
     }
 }

@@ -421,3 +421,92 @@
     -fx-padding: 0;
     -fx-pref-height: 0;
 }
+
+/* --- Dialoghi e Alert --- */
+.segreteria-alert {
+    -fx-background-color: -bg-elevated;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 16, 0, 0, 6);
+}
+
+.segreteria-alert:header-panel {
+    -fx-background-color: -bg-elevated;
+}
+
+.segreteria-alert:header-panel .label {
+    -fx-text-fill: -text-primary;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.segreteria-alert > *.content.label {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-primary;
+    -fx-font-size: 14px;
+    -fx-padding: 12 16;
+    -fx-wrap-text: true;
+}
+
+.segreteria-alert .button-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 8 12 4 12;
+}
+
+.segreteria-alert .button {
+    -fx-background-color: -bg-field;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-text-fill: -text-primary;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.segreteria-alert .button:hover {
+    -fx-background-color: -bg-hover;
+    -fx-border-color: -accent-text;
+}
+
+.segreteria-alert.alert-error {
+    -fx-border-color: -exit-color;
+}
+
+.segreteria-alert.alert-warning {
+    -fx-border-color: #d97706;
+}
+
+.segreteria-alert.alert-information {
+    -fx-border-color: -accent-text;
+}
+
+.segreteria-alert.alert-confirmation {
+    -fx-border-color: -accent-text;
+}
+
+.segreteria-alert.alert-confirmation .button:default {
+    -fx-background-color: -success-color;
+    -fx-border-color: -success-color;
+    -fx-text-fill: -text-primary;
+}
+
+.segreteria-alert.alert-confirmation .button:default:hover {
+    -fx-background-color: #059e2e;
+    -fx-border-color: #059e2e;
+}
+
+.segreteria-alert.alert-error .button:default {
+    -fx-background-color: -danger-color;
+    -fx-border-color: -danger-color;
+    -fx-text-fill: -text-primary;
+}
+
+.segreteria-alert.alert-error .button:default:hover {
+    -fx-background-color: -danger-hover;
+    -fx-border-color: -danger-hover;
+}
