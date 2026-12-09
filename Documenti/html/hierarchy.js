@@ -41,9 +41,7 @@ var hierarchy =
       [ "Segreteria.UI.Controller.ControllerPrenotazione", "class_segreteria_1_1_u_i_1_1_controller_1_1_controller_prenotazione.html", null ]
     ] ],
     [ "Segreteria.Model.PrenotazioneTest", "class_segreteria_1_1_model_1_1_prenotazione_test.html", null ],
-    [ "Segreteria.Repository.Repository&lt; T &gt;", "interface_segreteria_1_1_repository_1_1_repository.html", [
-      [ "Segreteria.Repository.RepositoryTest.RepositoryImpl", "class_segreteria_1_1_repository_1_1_repository_test_1_1_repository_impl.html", null ]
-    ] ],
+    [ "Segreteria.Repository.Repository&lt; T &gt;", "interface_segreteria_1_1_repository_1_1_repository.html", null ],
     [ "Segreteria.Repository.Repository&lt; Aula &gt;", "interface_segreteria_1_1_repository_1_1_repository.html", [
       [ "Segreteria.Repository.FileAule", "class_segreteria_1_1_repository_1_1_file_aule.html", null ]
     ] ],

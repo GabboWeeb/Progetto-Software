@@ -9,6 +9,5 @@ var searchData=
   ['repository_3c_20segreteria_3a_3amodel_3a_3aprenotazione_20_3e_6',['Repository&lt; Segreteria::Model::Prenotazione &gt;',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
   ['repositoryfactory_7',['RepositoryFactory',['../class_segreteria_1_1_repository_1_1_repository_factory.html',1,'Segreteria::Repository']]],
   ['repositoryfactorytest_8',['RepositoryFactoryTest',['../class_segreteria_1_1_repository_1_1_repository_factory_test.html',1,'Segreteria::Repository']]],
-  ['repositoryimpl_9',['RepositoryImpl',['../class_segreteria_1_1_repository_1_1_repository_test_1_1_repository_impl.html',1,'Segreteria::Repository::RepositoryTest']]],
-  ['repositorytest_10',['RepositoryTest',['../class_segreteria_1_1_repository_1_1_repository_test.html',1,'Segreteria::Repository']]]
+  ['repositorytest_9',['RepositoryTest',['../class_segreteria_1_1_repository_1_1_repository_test.html',1,'Segreteria::Repository']]]
 ];

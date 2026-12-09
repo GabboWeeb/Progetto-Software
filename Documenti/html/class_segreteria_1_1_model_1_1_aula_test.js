@@ -1,7 +1,5 @@
 var class_segreteria_1_1_model_1_1_aula_test =
 [
-    [ "setUp", "class_segreteria_1_1_model_1_1_aula_test.html#a9c42295197c24e39166c374f9a7a9d12", null ],
-    [ "tearDown", "class_segreteria_1_1_model_1_1_aula_test.html#a684bb50b783c59215f5fce6861c2d764", null ],
     [ "testCompareTo", "class_segreteria_1_1_model_1_1_aula_test.html#a9d2427c1ef05510f5f98a0aaee0949ee", null ],
     [ "testEquals", "class_segreteria_1_1_model_1_1_aula_test.html#a2b18dc9183e4f03fab693f3ddd43c219", null ],
     [ "testGetCapienza", "class_segreteria_1_1_model_1_1_aula_test.html#a2ddffaa1df3406639b56e506ca167a6f", null ],
