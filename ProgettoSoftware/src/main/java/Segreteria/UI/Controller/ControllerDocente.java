@@ -12,7 +12,7 @@
  * @invariant gestorePrenotazioni != null
  *
  * @date Dicembre 09, 2026
- * @version 1.4
+ * @version 1.5
  */
 package Segreteria.UI.Controller;
 
@@ -449,6 +449,10 @@ public class ControllerDocente implements Initializable {
 
     @FXML
     void aggiungiDocente(ActionEvent event) {
+        avviaInserimentoDocente();
+    }
+
+    public void avviaInserimentoDocente() {
         tableViewDocenti.edit(-1, null);
         tableViewDocenti.getSortOrder().clear();
 
@@ -509,12 +513,26 @@ public class ControllerDocente implements Initializable {
             if (indice < 0) {
                 return;
             }
+            tableViewDocenti.layout();
             tableViewDocenti.getSelectionModel().clearSelection();
-            tableViewDocenti.getSelectionModel().select(indice);
             tableViewDocenti.getFocusModel().focus(indice, col);
+            tableViewDocenti.getSelectionModel().select(indice);
             tableViewDocenti.scrollTo(indice);
-            tableViewDocenti.requestFocus();
-            tableViewDocenti.edit(indice, col);
+
+            Platform.runLater(() -> {
+                if (rigaNuova == null || docente != rigaNuova) {
+                    return;
+                }
+                int idxAggiornato = tableViewDocenti.getItems().indexOf(docente);
+                if (idxAggiornato < 0) {
+                    return;
+                }
+                tableViewDocenti.getSelectionModel().clearSelection();
+                tableViewDocenti.getSelectionModel().select(idxAggiornato);
+                tableViewDocenti.getFocusModel().focus(idxAggiornato, col);
+                tableViewDocenti.requestFocus();
+                tableViewDocenti.edit(idxAggiornato, col);
+            });
         });
     }
 

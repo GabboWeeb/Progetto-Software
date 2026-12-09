@@ -11,7 +11,7 @@
  * @invariant gestoreAule != null
  *
  * @date Dicembre 09, 2026
- * @version 1.4
+ * @version 1.5
  */
 package Segreteria.UI.Controller;
 
@@ -591,6 +591,10 @@ public class ControllerPrenotazione implements Initializable {
 
     @FXML
     void aggiungiPrenotazione(ActionEvent event) {
+        avviaInserimentoPrenotazione();
+    }
+
+    public void avviaInserimentoPrenotazione() {
         tableViewPrenotazioni.edit(-1, null);
         tableViewPrenotazioni.getSortOrder().clear();
 
@@ -758,12 +762,26 @@ public class ControllerPrenotazione implements Initializable {
             if (indice < 0) {
                 return;
             }
+            tableViewPrenotazioni.layout();
             tableViewPrenotazioni.getSelectionModel().clearSelection();
-            tableViewPrenotazioni.getSelectionModel().select(indice);
             tableViewPrenotazioni.getFocusModel().focus(indice, col);
+            tableViewPrenotazioni.getSelectionModel().select(indice);
             tableViewPrenotazioni.scrollTo(indice);
-            tableViewPrenotazioni.requestFocus();
-            tableViewPrenotazioni.edit(indice, col);
+
+            Platform.runLater(() -> {
+                if (rigaNuova == null || prenotazione != rigaNuova) {
+                    return;
+                }
+                int idxAggiornato = tableViewPrenotazioni.getItems().indexOf(prenotazione);
+                if (idxAggiornato < 0) {
+                    return;
+                }
+                tableViewPrenotazioni.getSelectionModel().clearSelection();
+                tableViewPrenotazioni.getSelectionModel().select(idxAggiornato);
+                tableViewPrenotazioni.getFocusModel().focus(idxAggiornato, col);
+                tableViewPrenotazioni.requestFocus();
+                tableViewPrenotazioni.edit(idxAggiornato, col);
+            });
         });
     }
 
