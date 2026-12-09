@@ -1,16 +1,18 @@
 /**
  * @file GestionePrenotazione.java
- * @brief Servizio per la gestione delle prenotazioni delle aule.
+ * @brief Servizio di dominio per la gestione delle prenotazioni delle aule.
  *
- * @details Implementa la logica di business relativa alle prenotazioni:
- * mantenimento dell'archivio in memoria, validazione e standardizzazione dei dati,
- * verifica delle disponibilità di docenti e aule, filtraggio e ricerca delle
- * prenotazioni attive, operazioni di conteggio/rimozione in cascata e pulizia
- * delle prenotazioni scadute rispetto all'orologio di sistema (Clock).
+ * @details Coordina la logica applicativa sulle istanze di @c Prenotazione
+ * secondo il paradigma Design by Contract: mantiene l'archivio ordinato in
+ * memoria, valida e standardizza i dati, verifica le disponibilità di docenti
+ * e aule evitando sovrapposizioni, filtra le prenotazioni in corso, gestisce
+ * rimozioni in cascata e pulizia delle prenotazioni scadute rispetto a @c clock,
+ * e sincronizza lo stato con il @c Repository dedicato.
  *
  * @invariant prenotazioni != null
  * @invariant repository != null
  * @invariant clock != null
+ * @invariant Tutte le chiavi in @c prenotazioni sono codici non vuoti normalizzati in maiuscolo.
  *
  * @date Dicembre 09, 2026
  * @version 1.1
@@ -35,28 +37,47 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Function;
 
+/**
+ * @class GestionePrenotazione
+ * @brief Implementa @c Gestore per le entità @c Prenotazione.
+ *
+ * @details Garantisce l'integrità temporale e referenziale delle prenotazioni
+ * attraverso precondizioni, postcondizioni e invarianti di servizio, delegando
+ * la persistenza al @c Repository configurato e la misura del tempo a @c Clock.
+ */
 public class GestionePrenotazione implements Gestore<String, Prenotazione> {
 
+    /**
+     * @brief Archivio in memoria delle prenotazioni, indicizzato per codice normalizzato.
+     */
     private final Map<String, Prenotazione> prenotazioni;
+
+    /**
+     * @brief Repository incaricato del caricamento e del salvataggio delle prenotazioni.
+     */
     private final Repository<Prenotazione> repository;
+
+    /**
+     * @brief Orologio di riferimento per determinare scadenze e prenotazioni in corso.
+     */
     private final Clock clock;
 
     // --- Costruttori ---
 
     /**
-     * @brief Costruttore della classe GestionePrenotazione con repository CSV di default.
+     * @brief Costruisce il servizio con repository CSV predefinito e orologio di sistema.
      *
-     * @details Inizializza la struttura dati in memoria, istanzia il repository
-     * tramite RepositoryFactory utilizzando le funzioni di risoluzione di docenti
-     * e aule, configura l'orologio di sistema e carica le prenotazioni salvate.
+     * @details Istanzia il repository tramite @c RepositoryFactory.creaRepositoryPrenotazioni,
+     * imposta @c Clock.systemDefaultZone(), inizializza @c prenotazioni e invoca @c carica().
      *
      * @pre risolviDocente != null
      * @pre risolviAula != null
-     * @post this.repository != null && this.clock != null && this.prenotazioni != null
+     * @post @c this.repository != null && @c this.clock != null && @c this.prenotazioni != null
+     * @post @c this.prenotazioni contiene le prenotazioni valide caricate dal repository.
      *
-     * @param[in] risolviDocente Funzione di risoluzione di un Docente a partire dall'email.
-     * @param[in] risolviAula    Funzione di risoluzione di un'Aula a partire dal codice.
-     * @throws IllegalArgumentException se una delle funzioni di risoluzione è nulla.
+     * @param[in] risolviDocente Funzione per risolvere un @c Docente a partire dall'e-mail.
+     * @param[in] risolviAula Funzione per risolvere un'@c Aula a partire dal codice.
+     * @throws IllegalArgumentException Se @c risolviDocente o @c risolviAula sono @c null.
      */
     public GestionePrenotazione(Function<String, Docente> risolviDocente,
                                 Function<String, Aula> risolviAula) {
@@ -65,18 +86,19 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Costruttore della classe GestionePrenotazione con dipendenze esplicite.
+     * @brief Costruttore del servizio con repository e @c Clock iniettati esplicitamente.
      *
-     * @details Consente di iniettare un repository e un Clock personalizzati
-     * (es. per test unitari deterministici) e carica subito i dati dal repository.
+     * @details Consente l'iniezione di dipendenze (utile anche per test deterministici
+     * con @c Clock fisso o repository fittizi) e carica i dati persistenti.
      *
      * @pre repository != null
      * @pre clock != null
-     * @post this.repository == repository && this.clock == clock && this.prenotazioni != null
+     * @post @c this.repository == repository && @c this.clock == clock && @c this.prenotazioni != null
+     * @post @c this.prenotazioni contiene le prenotazioni caricate dal repository.
      *
-     * @param[in] repository Repository utilizzato per la persistenza delle prenotazioni.
-     * @param[in] clock      Orologio di riferimento per il calcolo di scadenze e stato in corso.
-     * @throws IllegalArgumentException se repository o clock sono nulli.
+     * @param[in] repository Repository per la persistenza delle prenotazioni.
+     * @param[in] clock Orologio di riferimento per scadenze e stato attivo.
+     * @throws IllegalArgumentException Se @c repository o @c clock sono @c null.
      */
     public GestionePrenotazione(Repository<Prenotazione> repository, Clock clock) {
         if (repository == null || clock == null) {
@@ -91,11 +113,10 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     // --- Metodi di Inserimento / Validazione ---
 
     /**
-     * @brief Valida e standardizza i dati di una nuova prenotazione, restituendone l'istanza.
+     * @brief Valida e standardizza i dati di una prenotazione restituendone una nuova istanza.
      *
-     * @details Verifica che i campi testuali non siano nulli o vuoti, normalizza
-     * tipo di attività e denominazione e delega a Prenotazione la validazione
-     * completa dei vincoli di dominio e la generazione del codice univoco.
+     * @details Verifica che @c denominazione e @c tipoAttivita non siano nulli o vuoti,
+     * standardizza la formattazione testuale e costruisce una @c Prenotazione validata.
      *
      * @pre denominazione != null && !denominazione.trim().isEmpty()
      * @pre tipoAttivita != null && !tipoAttivita.trim().isEmpty()
@@ -103,18 +124,19 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @pre aula != null
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
-     * @post Lo stato dell'archivio in memoria rimane invariato.
+     * @post Restituisce una nuova istanza valida di @c Prenotazione con campi standardizzati.
+     * @post Lo stato di @c this.prenotazioni e del repository rimane invariato.
      *
      * @param[in] denominazione Nome o descrizione dell'attività prenotata.
-     * @param[in] tipoAttivita  Tipologia dell'attività (es. lezione, esame, seminario).
-     * @param[in] docente       Docente titolare della prenotazione.
-     * @param[in] aula          Aula assegnata alla prenotazione.
-     * @param[in] data          Data della prenotazione (o data di inizio se ricorrente).
-     * @param[in] inizio        Orario di inizio della fascia prenotata.
-     * @param[in] fine          Orario di fine della fascia prenotata.
-     * @param[in] ricorrente    true se la prenotazione è ricorrente settimanalmente, false altrimenti.
-     * @return Una nuova istanza di Prenotazione con i campi validati e standardizzati.
-     * @throws IllegalArgumentException se uno o più parametri violano i vincoli di validazione.
+     * @param[in] tipoAttivita Tipologia dell'attività (es. @c Lezione, @c Esame, @c Seminario).
+     * @param[in] docente Docente titolare della prenotazione.
+     * @param[in] aula Aula assegnata alla prenotazione.
+     * @param[in] data Data della prenotazione (o data di inizio se ricorrente).
+     * @param[in] inizio Orario di inizio della fascia prenotata.
+     * @param[in] fine Orario di fine della fascia prenotata.
+     * @param[in] ricorrente @c true se la prenotazione si ripete settimanalmente, @c false altrimenti.
+     * @return Nuova istanza di @c Prenotazione validata e standardizzata.
+     * @throws IllegalArgumentException Se uno dei parametri viola i vincoli di validazione.
      */
     public Prenotazione validaEStandardizza(String denominazione, String tipoAttivita, Docente docente, Aula aula,
                                             LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
@@ -125,6 +147,22 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
 
     // --- Metodi di Interfaccia (Gestore) ---
 
+    /**
+     * @brief Inserisce una nuova prenotazione previa verifica di unicità e disponibilità.
+     *
+     * @details Controlla che @c elemento sia non nullo, che il codice non sia già
+     * registrato e che sia il docente sia l'aula risultino liberi nella fascia
+     * richiesta; se tutte le verifiche passano, inserisce la prenotazione e invoca @c salva().
+     *
+     * @pre @c prenotazioni, @c repository e @c clock rispettano l'invariante di classe.
+     * @post Se @c elemento != null, il codice non è duplicato e docente e aula sono
+     *       disponibili: la prenotazione è presente in @c prenotazioni, @c salva() è
+     *       invocata e il metodo restituisce @c true.
+     * @post Altrimenti: @c prenotazioni rimane invariata e il metodo restituisce @c false.
+     *
+     * @param[in] elemento Istanza di @c Prenotazione da aggiungere.
+     * @return @c true se la prenotazione è stata registrata, @c false altrimenti.
+     */
     @Override
     public boolean aggiungi(Prenotazione elemento) {
         if (elemento == null) {
@@ -163,6 +201,17 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
         return true;
     }
 
+    /**
+     * @brief Rimuove dall'archivio la prenotazione con il codice indicato e persiste.
+     *
+     * @pre @c prenotazioni e @c repository rispettano l'invariante di classe.
+     * @post Se @c id corrisponde a una prenotazione presente: l'elemento è rimosso da
+     *       @c prenotazioni, @c salva() è invocata e il metodo restituisce @c true.
+     * @post In caso contrario: @c prenotazioni resta invariata e il metodo restituisce @c false.
+     *
+     * @param[in] id Codice identificativo della prenotazione da rimuovere.
+     * @return @c true se la prenotazione è stata rimossa, @c false altrimenti.
+     */
     @Override
     public boolean rimuovi(String id) {
         String chiave = normalizzaCodice(id);
@@ -179,6 +228,15 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
         return true;
     }
 
+    /**
+     * @brief Restituisce tutte le prenotazioni ordinate secondo l'ordinamento naturale.
+     *
+     * @pre @c prenotazioni != null.
+     * @post Restituisce una nuova @c ArrayList ordinata tramite @c Collections.sort(lista)
+     *       senza alterare @c this.prenotazioni né il repository.
+     *
+     * @return Lista ordinata delle prenotazioni presenti in archivio.
+     */
     @Override
     public List<Prenotazione> getTutti() {
         List<Prenotazione> lista = new ArrayList<>(prenotazioni.values());
@@ -186,11 +244,24 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
         return lista;
     }
 
+    /**
+     * @brief Persiste sul repository tutte le prenotazioni ordinate in archivio.
+     *
+     * @pre @c repository != null && @c prenotazioni != null.
+     * @post @c repository.salvaTutti(getTutti()) è invocata; @c this.prenotazioni resta invariata.
+     */
     @Override
     public void salva() {
         repository.salvaTutti(getTutti());
     }
 
+    /**
+     * @brief Ricarica in memoria le prenotazioni dal repository.
+     *
+     * @pre @c repository != null && @c prenotazioni != null.
+     * @post @c this.prenotazioni contiene le prenotazioni valide con codice non vuoto
+     *       caricate dal repository (o è vuota se @c caricaTutti() restituisce @c null o è vuota).
+     */
     @Override
     public void carica() {
         prenotazioni.clear();
@@ -210,10 +281,13 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     // --- Metodi di Supporto e Ricerca ---
 
     /**
-     * @brief Recupera una prenotazione registrata tramite il suo codice identificativo.
+     * @brief Recupera una prenotazione tramite il codice identificativo.
      *
-     * @param[in] codice Codice della prenotazione da cercare.
-     * @return La prenotazione corrispondente, oppure null se non presente.
+     * @pre @c prenotazioni != null.
+     * @post Lo stato di @c prenotazioni e del repository rimane invariato.
+     *
+     * @param[in] codice Codice della prenotazione da cercare (case-insensitive, con trim).
+     * @return La @c Prenotazione associata al codice, oppure @c null se non presente o non valido.
      */
     public Prenotazione getPerCodice(String codice) {
         String chiave = normalizzaCodice(codice);
@@ -221,22 +295,21 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Verifica se un docente è disponibile nella fascia temporale indicata.
-     *
-     * @details Controlla che non esistano prenotazioni già registrate per il docente
-     * identificato da emailDocente che si sovrappongano alla fascia specificata.
+     * @brief Verifica se un docente è libero nella fascia temporale indicata.
      *
      * @pre emailDocente != null && !emailDocente.trim().isEmpty()
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
+     * @post Restituisce @c true se nessuna prenotazione del docente si sovrappone alla
+     *       fascia richiesta, @c false altrimenti; lo stato resta invariato.
      *
-     * @param[in] emailDocente Email identificativa del docente.
-     * @param[in] data         Data della fascia da verificare.
-     * @param[in] inizio       Orario di inizio della fascia.
-     * @param[in] fine         Orario di fine della fascia.
-     * @param[in] ricorrente   true se la fascia richiesta è ricorrente, false altrimenti.
-     * @return true se il docente è libero nella fascia indicata, false altrimenti.
-     * @throws IllegalArgumentException se l'email o la fascia temporale non sono valide.
+     * @param[in] emailDocente Indirizzo e-mail del docente.
+     * @param[in] data Data della fascia da verificare.
+     * @param[in] inizio Orario di inizio della fascia.
+     * @param[in] fine Orario di fine della fascia.
+     * @param[in] ricorrente @c true se la fascia richiesta è ricorrente, @c false altrimenti.
+     * @return @c true se il docente è disponibile, @c false se esiste sovrapposizione.
+     * @throws IllegalArgumentException Se @c emailDocente è nulla/vuota o la fascia non è valida.
      */
     public boolean docenteDisponibile(String emailDocente, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
         if (emailDocente == null || emailDocente.trim().isEmpty()) {
@@ -255,22 +328,21 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Verifica se un'aula è disponibile nella fascia temporale indicata.
-     *
-     * @details Controlla che non esistano prenotazioni già registrate per l'aula
-     * identificata da codice che si sovrappongano alla fascia specificata.
+     * @brief Verifica se un'aula è libera nella fascia temporale indicata.
      *
      * @pre codice != null && !codice.trim().isEmpty()
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
+     * @post Restituisce @c true se nessuna prenotazione dell'aula si sovrappone alla
+     *       fascia richiesta, @c false altrimenti; lo stato resta invariato.
      *
-     * @param[in] codice     Codice identificativo dell'aula.
-     * @param[in] data       Data della fascia da verificare.
-     * @param[in] inizio     Orario di inizio della fascia.
-     * @param[in] fine       Orario di fine della fascia.
-     * @param[in] ricorrente true se la fascia richiesta è ricorrente, false altrimenti.
-     * @return true se l'aula è libera nella fascia indicata, false altrimenti.
-     * @throws IllegalArgumentException se il codice o la fascia temporale non sono validi.
+     * @param[in] codice Codice identificativo dell'aula.
+     * @param[in] data Data della fascia da verificare.
+     * @param[in] inizio Orario di inizio della fascia.
+     * @param[in] fine Orario di fine della fascia.
+     * @param[in] ricorrente @c true se la fascia richiesta è ricorrente, @c false altrimenti.
+     * @return @c true se l'aula è disponibile, @c false se esiste sovrapposizione.
+     * @throws IllegalArgumentException Se @c codice è nullo/vuoto o la fascia non è valida.
      */
     public boolean aulaDisponibile(String codice, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
         String codiceNorm = normalizzaCodice(codice);
@@ -289,20 +361,21 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Filtra una lista di docenti restituendo solo quelli disponibili nella fascia indicata.
+     * @brief Restituisce i docenti della lista fornita disponibili nella fascia indicata.
      *
      * @pre docenti != null
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
-     * @post Lo stato del gestore e la lista in ingresso rimangono invariati.
+     * @post Restituisce una nuova lista (mai @c null) con i soli docenti non nulli e
+     *       disponibili; lo stato del gestore e la lista @c docenti restano invariati.
      *
-     * @param[in] docenti    Lista dei docenti candidati.
-     * @param[in] data       Data della fascia richiesta.
-     * @param[in] inizio     Orario di inizio della fascia.
-     * @param[in] fine       Orario di fine della fascia.
-     * @param[in] ricorrente true se la fascia richiesta è ricorrente, false altrimenti.
-     * @return Lista dei docenti disponibili (mai null; vuota se nessuno è disponibile).
-     * @throws IllegalArgumentException se la lista o la fascia temporale non sono valide.
+     * @param[in] docenti Lista dei docenti candidati.
+     * @param[in] data Data della fascia richiesta.
+     * @param[in] inizio Orario di inizio della fascia.
+     * @param[in] fine Orario di fine della fascia.
+     * @param[in] ricorrente @c true se la fascia richiesta è ricorrente, @c false altrimenti.
+     * @return Lista dei docenti disponibili.
+     * @throws IllegalArgumentException Se @c docenti è @c null o la fascia non è valida.
      */
     public List<Docente> filtraDocentiDisponibili(List<Docente> docenti, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
         if (docenti == null) {
@@ -320,20 +393,21 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Filtra una lista di aule restituendo solo quelle disponibili nella fascia indicata.
+     * @brief Restituisce le aule della lista fornita disponibili nella fascia indicata.
      *
      * @pre aule != null
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
-     * @post Lo stato del gestore e la lista in ingresso rimangono invariati.
+     * @post Restituisce una nuova lista (mai @c null) con le sole aule non nulle e
+     *       disponibili; lo stato del gestore e la lista @c aule restano invariati.
      *
-     * @param[in] aule       Lista delle aule candidate.
-     * @param[in] data       Data della fascia richiesta.
-     * @param[in] inizio     Orario di inizio della fascia.
-     * @param[in] fine       Orario di fine della fascia.
-     * @param[in] ricorrente true se la fascia richiesta è ricorrente, false altrimenti.
-     * @return Lista delle aule disponibili (mai null; vuota se nessuna è disponibile).
-     * @throws IllegalArgumentException se la lista o la fascia temporale non sono valide.
+     * @param[in] aule Lista delle aule candidate.
+     * @param[in] data Data della fascia richiesta.
+     * @param[in] inizio Orario di inizio della fascia.
+     * @param[in] fine Orario di fine della fascia.
+     * @param[in] ricorrente @c true se la fascia richiesta è ricorrente, @c false altrimenti.
+     * @return Lista delle aule disponibili.
+     * @throws IllegalArgumentException Se @c aule è @c null o la fascia non è valida.
      */
     public List<Aula> filtraAuleDisponibili(List<Aula> aule, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
         if (aule == null) {
@@ -353,10 +427,11 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     /**
      * @brief Restituisce tutte le prenotazioni attualmente in corso ordinate cronologicamente.
      *
-     * @details Valuta quali prenotazioni risultano attive rispetto all'istante
-     * corrente fornito dal clock configurato.
+     * @pre @c prenotazioni != null && @c clock != null.
+     * @post Restituisce una nuova lista ordinata delle prenotazioni attive rispetto a
+     *       @c LocalDateTime.now(clock); lo stato del gestore resta invariato.
      *
-     * @return Lista delle prenotazioni attualmente in corso.
+     * @return Lista delle prenotazioni in corso nell'istante corrente del @c clock.
      */
     public List<Prenotazione> getPrenotazioniInCorso() {
         LocalDateTime adesso = LocalDateTime.now(clock);
@@ -371,13 +446,15 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Cerca tra le prenotazioni attualmente in corso quelle corrispondenti al testo fornito.
+     * @brief Cerca tra le prenotazioni attualmente in corso quelle che matchano @c testo.
      *
-     * @details Filtra le prenotazioni attive rispetto al clock corrente verificando
-     * la corrispondenza del testo con codice, docente, aula, denominazione, tipo di attività o data.
+     * @pre @c prenotazioni != null && @c clock != null.
+     * @post Se @c testo è @c null o vuoto restituisce tutte le prenotazioni in corso,
+     *       altrimenti solo quelle che contengono il filtro normalizzato in uno dei campi
+     *       supportati; lo stato del gestore resta invariato.
      *
-     * @param[in] testo Criterio di ricerca testuale (se null o vuoto restituisce tutte le attive).
-     * @return Lista delle prenotazioni in corso corrispondenti al filtro.
+     * @param[in] testo Testo di ricerca opzionale.
+     * @return Lista delle prenotazioni in corso compatibili con @c testo.
      */
     public List<Prenotazione> cercaInCorso(String testo) {
         String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
@@ -396,10 +473,13 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Conta il numero di prenotazioni associate a un determinato docente.
+     * @brief Conta le prenotazioni associate a un docente identificato da @c emailDocente.
      *
-     * @param[in] emailDocente Email identificativa del docente.
-     * @return Numero di prenotazioni attualmente registrate per il docente (>= 0).
+     * @pre @c prenotazioni != null.
+     * @post Restituisce un intero maggiore o uguale a zero senza modificare @c prenotazioni.
+     *
+     * @param[in] emailDocente E-mail del docente.
+     * @return Numero di prenotazioni associate al docente (0 se e-mail nulla/vuota o assente).
      */
     public int contaPerDocente(String emailDocente) {
         if (emailDocente == null || emailDocente.trim().isEmpty()) {
@@ -416,10 +496,13 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Conta il numero di prenotazioni associate a una determinata aula.
+     * @brief Conta le prenotazioni associate a un'aula identificata da @c codice.
+     *
+     * @pre @c prenotazioni != null.
+     * @post Restituisce un intero maggiore o uguale a zero senza modificare @c prenotazioni.
      *
      * @param[in] codice Codice identificativo dell'aula.
-     * @return Numero di prenotazioni attualmente registrate per l'aula (>= 0).
+     * @return Numero di prenotazioni associate all'aula (0 se codice nullo/vuoto o assente).
      */
     public int contaPerAula(String codice) {
         String codiceNorm = normalizzaCodice(codice);
@@ -436,15 +519,14 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Rimuove tutte le prenotazioni associate a un determinato docente.
+     * @brief Rimuove in cascata tutte le prenotazioni associate a @c emailDocente e salva se necessario.
      *
-     * @details Utilizzato per mantenere l'integrità referenziale in caso di
-     * eliminazione di un docente dall'archivio.
+     * @pre @c prenotazioni != null && @c repository != null.
+     * @post Nessuna prenotazione in @c prenotazioni appartiene a @c emailDocente; se almeno
+     *       una prenotazione è stata rimossa, @c salva() è invocata.
      *
-     * @post Nessuna prenotazione nell'archivio fa più riferimento a emailDocente.
-     *
-     * @param[in] emailDocente Email identificativa del docente.
-     * @return Numero di prenotazioni effettivamente rimosse (>= 0).
+     * @param[in] emailDocente E-mail del docente di cui rimuovere le prenotazioni.
+     * @return Numero di prenotazioni rimosse (>= 0).
      */
     public int rimuoviPerDocente(String emailDocente) {
         if (emailDocente == null || emailDocente.trim().isEmpty()) {
@@ -469,15 +551,14 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Rimuove tutte le prenotazioni associate a una determinata aula.
+     * @brief Rimuove in cascata tutte le prenotazioni associate a @c codice aula e salva se necessario.
      *
-     * @details Utilizzato per mantenere l'integrità referenziale in caso di
-     * eliminazione di un'aula dall'archivio.
+     * @pre @c prenotazioni != null && @c repository != null.
+     * @post Nessuna prenotazione in @c prenotazioni fa riferimento all'aula @c codice; se
+     *       almeno una prenotazione è stata rimossa, @c salva() è invocata.
      *
-     * @post Nessuna prenotazione nell'archivio fa più riferimento a codice.
-     *
-     * @param[in] codice Codice identificativo dell'aula.
-     * @return Numero di prenotazioni effettivamente rimosse (>= 0).
+     * @param[in] codice Codice dell'aula di cui rimuovere le prenotazioni.
+     * @return Numero di prenotazioni rimosse (>= 0).
      */
     public int rimuoviPerAula(String codice) {
         String codiceNorm = normalizzaCodice(codice);
@@ -502,14 +583,13 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Rimuove dall'archivio tutte le prenotazioni scadute rispetto all'istante corrente.
+     * @brief Elimina tutte le prenotazioni scadute rispetto a @c LocalDateTime.now(clock) e salva.
      *
-     * @details Individua ed elimina le prenotazioni non ricorrenti la cui data e
-     * ora di fine risultano precedenti all'istante fornito dal clock configurato.
+     * @pre @c prenotazioni != null && @c repository != null && @c clock != null.
+     * @post Nessuna prenotazione in @c prenotazioni soddisfa @c p.isScaduta(adesso); se la
+     *       lista delle rimosse non è vuota, @c salva() è invocata.
      *
-     * @post Nessuna prenotazione scaduta è più presente in prenotazioni.
-     *
-     * @return Lista delle prenotazioni rimosse perché scadute (mai null; vuota se nessuna era scaduta).
+     * @return Lista (mai @c null) delle prenotazioni scadute rimosse dall'archivio.
      */
     public List<Prenotazione> pulisciPrenotazioniScadute() {
         LocalDateTime adesso = LocalDateTime.now(clock);

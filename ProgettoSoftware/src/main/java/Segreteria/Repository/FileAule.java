@@ -1,13 +1,14 @@
 /**
  * @file FileAule.java
- * @brief Implementazione su file del repository per la persistenza delle aule.
+ * @brief Implementazione su file binario del repository per la persistenza delle aule.
  *
- * @details Gestisce il caricamento e il salvataggio della lista di oggetti Aula
- * su un file di testo locale (es. formato CSV), convertendo ogni istanza in
- * una riga testuale e viceversa.
+ * @details Gestisce il caricamento e il salvataggio della lista di oggetti @c Aula
+ * su un file binario locale (@c Aule.bin) tramite serializzazione Java
+ * (@c ObjectOutputStream / @c ObjectInputStream).
  *
  * @invariant percorsoFile != null && !percorsoFile.isEmpty()
  *
+ * @author Segreteria
  * @date Dicembre 05, 2026
  * @version 1.0
  */
@@ -29,36 +30,50 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * @class FileAule
+ * @brief Repository basato su file binario serializzato per le istanze di @c Aula.
+ *
+ * @details Legge e scrive l'intera collezione di @c Aula sul percorso
+ * @c src/main/resources/Aule.bin, creando automaticamente le cartelle
+ * genitore in fase di salvataggio e registrando eventuali errori di I/O o
+ * deserializzazione tramite @c Logger.
+ */
 public class FileAule implements Repository<Aula> {
 
+    /**
+     * @brief Nome del file binario utilizzato per la persistenza delle aule.
+     */
     private static final String NOME_FILE = "Aule.bin";
+
+    /**
+     * @brief Percorso relativo completo del file di persistenza su disco.
+     */
     private final String percorsoFile;
 
     /**
-     * @brief Costruttore della classe FileAule
+     * @brief Costruisce il repository per le aule impostando il percorso di @c Aule.bin.
      *
-     * @details Inizializza il repository associandolo al percorso del file
-     * utilizzato per la persistenza dei dati delle aule.
+     * @details Risolve il percorso relativo @c src/main/resources/Aule.bin tramite @c Paths.get.
      *
-     * @pre percorsoFile != null && !percorsoFile.isEmpty()
-     *
+     * @post @c this.percorsoFile è valorizzato con il percorso di @c Aule.bin e non è vuoto.
      */
     public FileAule() {
         this.percorsoFile = Paths.get("src", "main", "resources", NOME_FILE).toString();
     }
 
     /**
-     * @brief Carica tutte le aule salvate dal file di persistenza.
+     * @brief Carica tutte le istanze di @c Aula dal file binario @c Aule.bin.
      *
-     * @details Legge il file riga per riga e deserializza ciascuna riga valida
-     * in un'istanza di Aula. Se il file non esiste o è vuoto, restituisce una
-     * lista vuota.
+     * @details Se il file non esiste o ha dimensione nulla restituisce una nuova
+     * @c ArrayList vuota. Altrimenti deserializza la lista tramite @c ObjectInputStream
+     * con buffering; in caso di @c IOException o @c ClassNotFoundException registra
+     * l'errore sul logger e restituisce il valore corrente di @c aule (@c null se non letta).
      *
-     * @post Lo stato del repository e il contenuto del file rimangono invariati.
+     * @post Il contenuto del file su disco non viene modificato.
      *
-     * @throws RuntimeException (o IOException, se dichiarata in Repository)
-     *         in caso di errore di lettura del file.
-     * @return Lista delle aule caricate dal file.
+     * @return Lista delle aule deserializzate dal file, oppure una lista vuota se il file
+     *         è assente o vuoto.
      */
     @Override
     public List<Aula> caricaTutti() {
@@ -81,18 +96,17 @@ public class FileAule implements Repository<Aula> {
     }
 
     /**
-     * @brief Salva l'intera lista di aule sul file di persistenza.
+     * @brief Salva l'intera lista di aule sul file binario @c Aule.bin.
      *
-     * @details Sovrascrive il contenuto del file serializzando ogni aula
-     * della lista fornita in una riga testuale.
+     * @details Crea le eventuali directory mancanti lungo il percorso del file e
+     * serializza la lista @c aule tramite @c ObjectOutputStream con buffering,
+     * sovrascrivendo il file esistente. Eventuali @c IOException vengono registrate
+     * tramite @c Logger.
      *
      * @pre aule != null
-     * @post Il file al percorso percorsoFile contiene la rappresentazione
-     *       serializzata di tutte le aule presenti nella lista.
+     * @post Il file in @c percorsoFile contiene la lista serializzata di @c Aula (se la scrittura riesce).
      *
-     * @param[in] aule Lista delle aule da salvare su file.
-     * @throws RuntimeException (o IOException, se dichiarata in Repository)
-     *         in caso di errore di scrittura del file.
+     * @param[in] aule Lista delle aule da serializzare e salvare su file.
      */
     @Override
     public void salvaTutti(List<Aula> aule) {

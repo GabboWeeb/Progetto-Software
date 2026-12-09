@@ -1,12 +1,13 @@
 /**
  * @file ControllerHome.java
- * @brief Controller MVC per la schermata principale (Home) dell'applicazione.
+ * @brief Controller MVC per la schermata principale (Home) della dashboard JavaFX.
  *
- * @details Coordina la vista Home con i servizi GestioneDocente, GestioneAula
- * e GestionePrenotazione, gestendo la pulizia delle prenotazioni scadute,
- * il caricamento e la ricerca delle prenotazioni attualmente in corso,
- * l'aggiornamento dei contatori nei label della dashboard e la navigazione
- * verso le viste o l'inserimento rapido di docenti, aule e prenotazioni.
+ * @details Coordina la vista @c Home.fxml con i servizi @c GestioneDocente,
+ * @c GestioneAula e @c GestionePrenotazione secondo il paradigma Design by
+ * Contract: gestisce la pulizia delle prenotazioni scadute, il caricamento e la
+ * sincronizzazione periodica delle prenotazioni attualmente in corso, il filtro
+ * di ricerca, l'aggiornamento dei contatori statistici nella dashboard e la
+ * navigazione verso le altre viste o l'inserimento rapido di nuove entità.
  *
  * @invariant gestoreDocenti != null
  * @invariant gestoreAule != null
@@ -61,6 +62,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.util.Duration;
 
+/**
+ * @class ControllerHome
+ * @brief Controller JavaFX per la dashboard principale e il monitoraggio delle prenotazioni attive.
+ */
 public class ControllerHome implements Initializable {
 
     private final GestioneDocente gestoreDocenti;
@@ -116,17 +121,25 @@ public class ControllerHome implements Initializable {
     @FXML
     private TableColumn<Prenotazione, String> colActions;
 
+    /**
+     * @brief Callback invocata sul controller di destinazione dopo il caricamento della vista FXML.
+     */
     @FunctionalInterface
     private interface AzionePostCaricamentoController {
+        /**
+         * @brief Esegue un'operazione sul controller caricato.
+         *
+         * @param[in] controller Istanza del controller associato alla vista caricata.
+         */
         void esegui(Object controller);
     }
 
     // --- Costruttori ---
 
     /**
-     * @brief Costruttore di default per il caricamento tramite FXMLLoader.
+     * @brief Costruttore di default per l'istanziazione tramite @c FXMLLoader.
      *
-     * @post this.gestoreDocenti != null && this.gestoreAule != null && this.gestorePrenotazioni != null
+     * @post @c this.gestoreDocenti != null && @c this.gestoreAule != null && @c this.gestorePrenotazioni != null
      */
     public ControllerHome() {
         this.gestoreDocenti = new GestioneDocente();
@@ -138,16 +151,17 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Costruttore della classe ControllerHome con servizi iniettati.
+     * @brief Costruttore con iniezione esplicita dei servizi di dominio.
      *
      * @pre gd != null
      * @pre ga != null
      * @pre gp != null
-     * @post this.gestoreDocenti == gd && this.gestoreAule == ga && this.gestorePrenotazioni == gp
+     * @post @c this.gestoreDocenti == gd && @c this.gestoreAule == ga && @c this.gestorePrenotazioni == gp
      *
      * @param[in] gd Servizio per la gestione dei docenti.
      * @param[in] ga Servizio per la gestione delle aule.
      * @param[in] gp Servizio per la gestione delle prenotazioni.
+     * @throws IllegalArgumentException Se @c gd, @c ga o @c gp sono @c null.
      */
     public ControllerHome(GestioneDocente gd, GestioneAula ga, GestionePrenotazione gp) {
         if (gd == null || ga == null || gp == null) {
@@ -160,6 +174,16 @@ public class ControllerHome implements Initializable {
 
     // --- Inizializzazione e Caricamento ---
 
+    /**
+     * @brief Inizializza tabella delle prenotazioni in corso, filtro di ricerca, dati e timer.
+     *
+     * @pre @c gestoreDocenti != null && @c gestoreAule != null && @c gestorePrenotazioni != null
+     * @post Le liste osservabili e la tabella (se presente) sono configurate; lo stato iniziale
+     *       è caricato tramite @c avvia() e, se @c lblDateTime è presente, @c clockTimeline è avviata.
+     *
+     * @param[in] location URL di localizzazione della risorsa FXML (può essere @c null).
+     * @param[in] resources Risorse di localizzazione associate (può essere @c null).
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         listaPrenotazioniInCorso = FXCollections.observableArrayList();
@@ -239,12 +263,11 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Avvia l'aggiornamento iniziale della dashboard Home.
+     * @brief Esegue l'inizializzazione operativa della Home rimuovendo le scadute e caricando i dati.
      *
-     * @details Esegue la pulizia delle prenotazioni scadute e aggiorna la tabella
-     * delle prenotazioni in corso e i contatori nei label.
-     *
-     * @post Le prenotazioni scadute sono rimosse, la tabella in corso e i contatori sono aggiornati.
+     * @pre @c gestorePrenotazioni != null && @c gestoreAule != null
+     * @post Le prenotazioni scadute sono rimosse (ove possibile), la tabella delle prenotazioni
+     *       in corso è popolata e i contatori della dashboard sono aggiornati.
      */
     public void avvia() {
         eseguiPuliziaScadute();
@@ -252,9 +275,10 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Esegue la rimozione delle prenotazioni scadute senza interrompere la vista in caso di assenza o errori.
+     * @brief Rimuove le prenotazioni scadute tramite @c gestorePrenotazioni senza bloccare la vista.
      *
-     * @post Le prenotazioni scadute sono rimosse ove possibile senza mostrare alert bloccanti.
+     * @pre @c gestorePrenotazioni != null
+     * @post Invoca @c pulisciPrenotazioniScadute(); eventuali @c RuntimeException sono ignorate.
      */
     public void eseguiPuliziaScadute() {
         try {
@@ -264,10 +288,11 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Carica esclusivamente le prenotazioni letteralmente in corso nel momento attuale
-     * e aggiorna i contatori dei label della dashboard.
+     * @brief Carica le prenotazioni attualmente in corso e aggiorna i contatori della dashboard.
      *
-     * @post La tabella delle prenotazioni in corso e i label statistici riflettono lo stato attuale.
+     * @pre @c gestorePrenotazioni != null && @c gestoreAule != null
+     * @post @c listaPrenotazioniInCorso (se inizializzata) contiene le prenotazioni attive
+     *       nell'istante corrente, i label statistici sono aggiornati e la tabella è rinfrescata.
      */
     public void caricaPrenotazioniInCorso() {
         LocalDateTime adesso = LocalDateTime.now();
@@ -285,9 +310,12 @@ public class ControllerHome implements Initializable {
     // --- Navigazione e Ricerca ---
 
     /**
-     * @brief Filtra le prenotazioni in corso in base al testo digitato nella barra di ricerca.
+     * @brief Filtra le prenotazioni in corso in base al testo corrente di @c searchField.
      *
-     * @param[in] event Evento generato dalla digitazione nel campo di ricerca.
+     * @pre @c listaFiltrata != null
+     * @post Aggiorna il predicato di @c listaFiltrata coerentemente con il testo digitato.
+     *
+     * @param[in] event Evento di tastiera sul campo di ricerca.
      */
     @FXML
     public void cercaInCorso(KeyEvent event) {
@@ -295,7 +323,12 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Apre la vista dedicata alla gestione completa dei docenti.
+     * @brief Naviga verso la vista dedicata alla gestione dei docenti.
+     *
+     * @pre @c event != null
+     * @post Arresta @c clockTimeline (se attiva) e sostituisce la radice della scena con @c Docenti.fxml.
+     *
+     * @param[in] event Evento d'azione generato dal controllo UI.
      */
     @FXML
     public void apriGestioneDocenti(ActionEvent event) {
@@ -303,7 +336,12 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Apre la vista dedicata alla gestione completa delle aule.
+     * @brief Naviga verso la vista dedicata alla gestione delle aule.
+     *
+     * @pre @c event != null
+     * @post Arresta @c clockTimeline (se attiva) e sostituisce la radice della scena con @c Aule.fxml.
+     *
+     * @param[in] event Evento d'azione generato dal controllo UI.
      */
     @FXML
     public void apriGestioneAule(ActionEvent event) {
@@ -311,7 +349,12 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Apre la vista dedicata alla gestione completa delle prenotazioni.
+     * @brief Naviga verso la vista dedicata alla gestione delle prenotazioni.
+     *
+     * @pre @c event != null
+     * @post Arresta @c clockTimeline (se attiva) e sostituisce la radice della scena con @c Prenotazioni.fxml.
+     *
+     * @param[in] event Evento d'azione generato dal controllo UI.
      */
     @FXML
     public void apriGestionePrenotazioni(ActionEvent event) {
@@ -319,7 +362,13 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Apre la vista Docenti avviando subito l'inserimento di un nuovo docente.
+     * @brief Apre la vista @c Docenti.fxml e avvia subito l'inserimento di un nuovo docente.
+     *
+     * @pre @c event != null
+     * @post Carica @c Docenti.fxml nella scena corrente e pianifica @c avviaInserimentoDocente()
+     *       sul relativo controller.
+     *
+     * @param[in] event Evento d'azione generato dal pulsante di inserimento rapido docente.
      */
     @FXML
     public void apriNuovoDocente(ActionEvent event) {
@@ -328,7 +377,13 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Apre la vista Aule avviando subito l'inserimento di una nuova aula.
+     * @brief Apre la vista @c Aule.fxml e avvia subito l'inserimento di una nuova aula.
+     *
+     * @pre @c event != null
+     * @post Carica @c Aule.fxml nella scena corrente e pianifica @c avviaInserimentoAula()
+     *       sul relativo controller.
+     *
+     * @param[in] event Evento d'azione generato dal pulsante di inserimento rapido aula.
      */
     @FXML
     public void apriNuovaAula(ActionEvent event) {
@@ -337,7 +392,13 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * @brief Apre la vista Prenotazioni avviando subito l'inserimento di una nuova prenotazione.
+     * @brief Apre la vista @c Prenotazioni.fxml e avvia subito l'inserimento di una nuova prenotazione.
+     *
+     * @pre @c event != null
+     * @post Carica @c Prenotazioni.fxml nella scena corrente e pianifica @c avviaInserimentoPrenotazione()
+     *       sul relativo controller.
+     *
+     * @param[in] event Evento d'azione generato dal pulsante di inserimento rapido prenotazione.
      */
     @FXML
     public void apriNuovaPrenotazione(ActionEvent event) {
@@ -345,6 +406,19 @@ public class ControllerHome implements Initializable {
                 controller -> ((ControllerPrenotazione) controller).avviaInserimentoPrenotazione());
     }
 
+    /**
+     * @brief Carica la vista FXML indicata, aggiorna la scena ed esegue l'eventuale azione sul controller.
+     *
+     * @pre @c event != null && @c fxmlPath != null && !fxmlPath.isEmpty()
+     * @post Arresta @c clockTimeline; se il file FXML esiste e viene caricato correttamente,
+     *       imposta la nuova radice sulla @c Scene ed esegue @c azioneController (se non nulla);
+     *       in caso di errore mostra un alert senza terminare l'applicazione.
+     *
+     * @param[in] event Evento d'azione associato a un @c Node della @c Scene corrente.
+     * @param[in] fxmlPath Percorso nel classpath del file FXML di destinazione.
+     * @param[in] nomeVista Nome leggibile della vista per i messaggi di errore.
+     * @param[in] azioneController Callback opzionale da eseguire sul controller caricato.
+     */
     private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista,
                              AzionePostCaricamentoController azioneController) {
         try {
@@ -374,6 +448,15 @@ public class ControllerHome implements Initializable {
         }
     }
 
+    /**
+     * @brief Applica il filtro testuale su @c listaFiltrata per codice, attività, denominazione, docente, aula o data.
+     *
+     * @pre @c listaFiltrata != null
+     * @post Se @c testo è nullo o vuoto mostra tutte le prenotazioni in corso; altrimenti
+     *       mantiene solo quelle che contengono il filtro normalizzato in uno dei campi supportati.
+     *
+     * @param[in] testo Testo di filtro inserito dall'utente.
+     */
     private void applicaFiltroRicerca(String testo) {
         String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
         if (listaFiltrata == null) {
@@ -394,6 +477,15 @@ public class ControllerHome implements Initializable {
 
     // --- Contatori, Stato Attivo e Helper ---
 
+    /**
+     * @brief Recupera le prenotazioni attive nell'istante @c momento filtrando secondo il testo di ricerca.
+     *
+     * @pre @c momento != null && @c gestorePrenotazioni != null
+     * @post Restituisce una lista (mai @c null) delle prenotazioni effettivamente in corso a @c momento.
+     *
+     * @param[in] momento Istante temporale di riferimento.
+     * @return Lista delle prenotazioni attive in @c momento.
+     */
     private List<Prenotazione> recuperaPrenotazioniInCorso(LocalDateTime momento) {
         try {
             List<Prenotazione> attive = gestorePrenotazioni.cercaInCorso(
@@ -409,6 +501,16 @@ public class ControllerHome implements Initializable {
         }
     }
 
+    /**
+     * @brief Aggiorna @c listaPrenotazioniInCorso e la tabella solo se l'elenco delle attive è variato.
+     *
+     * @pre @c momento != null && @c aggiornate != null
+     * @post Se @c listaPrenotazioniInCorso è diversa da @c aggiornate, ne sostituisce gli elementi
+     *       e aggiorna @c tableViewPrenotazioniInCorso (se presente).
+     *
+     * @param[in] momento Istante temporale di riferimento.
+     * @param[in] aggiornate Lista aggiornata delle prenotazioni in corso.
+     */
     private void sincronizzaPrenotazioniInCorso(LocalDateTime momento, List<Prenotazione> aggiornate) {
         if (listaPrenotazioniInCorso == null) {
             return;
@@ -422,9 +524,18 @@ public class ControllerHome implements Initializable {
     }
 
     /**
-     * Aggiorna i label della Home:
-     * - lblNumeroPrenotazioniOggi: numero di prenotazioni attive oggi
-     * - lblAuleLibereOggiOra: aule attualmente libere rispetto alle prenotazioni in corso in questo momento
+     * @brief Aggiorna i contatori della dashboard per le prenotazioni odierne e le aule libere ora.
+     *
+     * @details Aggiorna @c lblNumeroPrenotazioniOggi con il totale delle prenotazioni attive
+     * nella data di @c momento e @c lblAuleLibereOggiOra con il rapporto @c libere / totale
+     * rispetto alle aule occupate dalle prenotazioni in corso in @c prenotazioniInCorso.
+     *
+     * @pre @c momento != null && @c gestoreAule != null && @c gestorePrenotazioni != null
+     * @post I label @c lblNumeroPrenotazioniOggi e @c lblAuleLibereOggiOra (se presenti)
+     *       riflettono i valori calcolati per @c momento.
+     *
+     * @param[in] momento Istante temporale di riferimento.
+     * @param[in] prenotazioniInCorso Prenotazioni attualmente attive in @c momento.
      */
     private void aggiornaContatoriLabel(LocalDateTime momento, List<Prenotazione> prenotazioniInCorso) {
         try {
@@ -459,6 +570,15 @@ public class ControllerHome implements Initializable {
         }
     }
 
+    /**
+     * @brief Conta le prenotazioni attive nel giorno @c oggi (escludendo la domenica).
+     *
+     * @pre @c gestorePrenotazioni != null
+     * @post Restituisce un valore maggiore o uguale a zero senza modificare lo stato dei servizi.
+     *
+     * @param[in] oggi Data di riferimento.
+     * @return Numero di prenotazioni attive nella data @c oggi.
+     */
     private long contaPrenotazioniOggi(LocalDate oggi) {
         if (oggi == null || oggi.getDayOfWeek() == DayOfWeek.SUNDAY) {
             return 0;
@@ -472,6 +592,17 @@ public class ControllerHome implements Initializable {
                 .count();
     }
 
+    /**
+     * @brief Verifica se una prenotazione è attiva nel giorno @c giorno (singola o ricorrente).
+     *
+     * @pre @c p != null
+     * @post Restituisce @c false se @c giorno è nullo o domenica o se @c p.getData() è nullo;
+     *       altrimenti valuta la coincidenza puntuale o settimanale a partire da @c p.getData().
+     *
+     * @param[in] p Prenotazione da valutare.
+     * @param[in] giorno Data di controllo.
+     * @return @c true se @c p è attiva in @c giorno, @c false altrimenti.
+     */
     private boolean isPrenotazioneAttivaNelGiorno(Prenotazione p, LocalDate giorno) {
         if (giorno == null || giorno.getDayOfWeek() == DayOfWeek.SUNDAY || p.getData() == null) {
             return false;
@@ -482,6 +613,17 @@ public class ControllerHome implements Initializable {
         return !giorno.isBefore(p.getData()) && p.getData().getDayOfWeek() == giorno.getDayOfWeek();
     }
 
+    /**
+     * @brief Verifica se una prenotazione è in corso nell'istante @c momento.
+     *
+     * @pre @c p != null && @c momento != null
+     * @post Restituisce @c true se la prenotazione è attiva nel giorno di @c momento e
+     *       l'ora rientra nell'intervallo semiaperto @c [oraInizio, oraFine).
+     *
+     * @param[in] p Prenotazione da verificare.
+     * @param[in] momento Istante temporale di riferimento.
+     * @return @c true se la prenotazione è in corso in @c momento, @c false altrimenti.
+     */
     private boolean isPrenotazioneInCorso(Prenotazione p, LocalDateTime momento) {
         LocalDate giorno = momento.toLocalDate();
         LocalTime ora = momento.toLocalTime();
@@ -495,6 +637,15 @@ public class ControllerHome implements Initializable {
         return !ora.isBefore(p.getOraInizio()) && ora.isBefore(p.getOraFine());
     }
 
+    /**
+     * @brief Formatta i dati del docente associato alla prenotazione per la visualizzazione in tabella.
+     *
+     * @post Restituisce stringa vuota se @c p o il relativo docente è @c null; altrimenti
+     *       @c "Cognome Nome (email)".
+     *
+     * @param[in] p Prenotazione di cui formattare il docente.
+     * @return Rappresentazione testuale del docente.
+     */
     private String formattaDocente(Prenotazione p) {
         if (p == null || p.getDocente() == null) {
             return "";
@@ -503,6 +654,14 @@ public class ControllerHome implements Initializable {
                 + " (" + p.getDocente().getEmail() + ")";
     }
 
+    /**
+     * @brief Restituisce il codice dell'aula associata alla prenotazione per la visualizzazione in tabella.
+     *
+     * @post Restituisce stringa vuota se @c p o la relativa aula è @c null; altrimenti @c p.getAula().getCodice().
+     *
+     * @param[in] p Prenotazione di cui estrarre il codice aula.
+     * @return Codice dell'aula oppure stringa vuota.
+     */
     private String formattaAula(Prenotazione p) {
         if (p == null || p.getAula() == null) {
             return "";
@@ -510,10 +669,30 @@ public class ControllerHome implements Initializable {
         return p.getAula().getCodice();
     }
 
+    /**
+     * @brief Controlla se @c campo contiene la sottostringa @c filtro ignorando maiuscole/minuscole.
+     *
+     * @pre @c filtro != null
+     * @post Restituisce @c false se @c campo è @c null, altrimenti l'esito del confronto case-insensitive.
+     *
+     * @param[in] campo Valore testuale da esaminare.
+     * @param[in] filtro Sottostringa normalizzata in minuscolo.
+     * @return @c true se @c campo contiene @c filtro, @c false altrimenti.
+     */
     private boolean contiene(String campo, String filtro) {
         return campo != null && campo.toLowerCase(Locale.ROOT).contains(filtro);
     }
 
+    /**
+     * @brief Mostra un alert modale JavaFX con titolo e messaggio specificati.
+     *
+     * @pre @c tipo != null
+     * @post Visualizza la finestra di dialogo e attende la chiusura da parte dell'utente.
+     *
+     * @param[in] tipo Tipologia di alert JavaFX.
+     * @param[in] titolo Titolo della finestra.
+     * @param[in] messaggio Testo del messaggio mostrato all'utente.
+     */
     private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);

@@ -2,14 +2,12 @@
  * @file FilePrenotazioni.java
  * @brief Implementazione su file CSV del repository per la persistenza delle prenotazioni.
  *
- * @details Gestisce il caricamento e il salvataggio della lista di oggetti Prenotazione
- * su file CSV locale. In fase di deserializzazione utilizza due funzioni di risoluzione
- * per ricostruire i riferimenti agli oggetti Docente e Aula a partire dai rispettivi
- * identificativi (email e codice).
+ * @details Gestisce il caricamento e il salvataggio delle istanze di @c Prenotazione
+ * sul file CSV locale (@c Prenotazioni.csv), risolvendo @c Docente e @c Aula
+ * tramite le funzioni fornite al costruttore.
  *
  * @invariant percorsoFile != null && !percorsoFile.trim().isEmpty()
- * @invariant risolviDocente != null
- * @invariant risolviAula != null
+ * @invariant risolviDocente != null && risolviAula != null
  *
  * @date Dicembre 09, 2026
  * @version 1.1
@@ -36,18 +34,30 @@ import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * @class FilePrenotazioni
+ * @brief Repository CSV per la persistenza delle prenotazioni di aula.
+ */
 public class FilePrenotazioni implements Repository<Prenotazione> {
 
     private static final Logger LOGGER = Logger.getLogger(FilePrenotazioni.class.getName());
     private static final String NOME_FILE = "Prenotazioni.csv";
     private static final char SEPARATORE = ';';
-    private static final String INTESTAZIONE ="codice;tipoAttivita;denominazione;emailDocente;codiceAula;data;oraInizio;oraFine;ricorrente";
+    private static final String INTESTAZIONE = "codice;tipoAttivita;denominazione;emailDocente;codiceAula;data;oraInizio;oraFine;ricorrente";
     private static final int NUMERO_COLONNE = 9;
 
     private final String percorsoFile;
     private final Function<String, Docente> risolviDocente;
     private final Function<String, Aula> risolviAula;
 
+    /**
+     * @brief Costruisce il repository CSV per le prenotazioni.
+     *
+     * @pre risolviDocente != null && risolviAula != null
+     * @param[in] risolviDocente Funzione che recupera un @c Docente dall'e-mail.
+     * @param[in] risolviAula    Funzione che recupera un'@c Aula dal codice.
+     * @throws IllegalArgumentException Se una delle funzioni di risoluzione è nulla.
+     */
     public FilePrenotazioni(Function<String, Docente> risolviDocente, Function<String, Aula> risolviAula) {
         if (risolviDocente == null || risolviAula == null) {
             throw new IllegalArgumentException("Le funzioni di risoluzione di docente e aula non possono essere nulle.");
@@ -57,11 +67,15 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
         this.risolviAula = risolviAula;
     }
 
+    /**
+     * @brief Carica tutte le prenotazioni valide dal file CSV.
+     *
+     * @return Lista delle prenotazioni caricate (vuota se il file non esiste).
+     */
     @Override
     public List<Prenotazione> caricaTutti() {
         List<Prenotazione> prenotazioni = new ArrayList<>();
         Path sorgente = Paths.get(percorsoFile);
-
         if (!Files.exists(sorgente)) {
             return prenotazioni;
         }
@@ -69,16 +83,11 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
         try (BufferedReader reader = Files.newBufferedReader(sorgente, StandardCharsets.UTF_8)) {
             String riga;
             int numeroRiga = 0;
-
             while ((riga = reader.readLine()) != null) {
                 numeroRiga++;
-                if (riga.trim().isEmpty()) {
+                if (riga.trim().isEmpty() || (numeroRiga == 1 && riga.equalsIgnoreCase(INTESTAZIONE))) {
                     continue;
                 }
-                if (numeroRiga == 1 && riga.equalsIgnoreCase(INTESTAZIONE)) {
-                    continue;
-                }
-
                 Prenotazione p = deserializzaRiga(riga, numeroRiga);
                 if (p != null) {
                     prenotazioni.add(p);
@@ -87,10 +96,16 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
         } catch (IOException ex) {
             LOGGER.log(Level.SEVERE, "Errore durante il caricamento delle prenotazioni da " + percorsoFile, ex);
         }
-
         return prenotazioni;
     }
 
+    /**
+     * @brief Salva tutte le prenotazioni sul file CSV tramite scrittura atomica su file temporaneo.
+     *
+     * @pre prenotazioni != null
+     * @param[in] prenotazioni Lista delle prenotazioni da salvare.
+     * @throws IllegalArgumentException Se @c prenotazioni è nullo.
+     */
     @Override
     public void salvaTutti(List<Prenotazione> prenotazioni) {
         if (prenotazioni == null) {
@@ -104,7 +119,6 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
             if (destinazione.getParent() != null) {
                 Files.createDirectories(destinazione.getParent());
             }
-
             try (BufferedWriter writer = Files.newBufferedWriter(temporaneo, StandardCharsets.UTF_8)) {
                 writer.write(INTESTAZIONE);
                 writer.newLine();
@@ -115,7 +129,6 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
                     }
                 }
             }
-
             Files.move(temporaneo, destinazione, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ex) {
             LOGGER.log(Level.SEVERE, "Errore durante il salvataggio delle prenotazioni su " + percorsoFile, ex);
@@ -156,16 +169,9 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
             boolean ricorrente = parseBooleanRigido(campi.get(8).trim());
 
             Docente docente = risolviDocente.apply(emailDocente);
-            if (docente == null) {
-                LOGGER.log(Level.WARNING, "Riga {0} ignorata: docente non trovato ({1}).",
-                        new Object[]{numeroRiga, emailDocente});
-                return null;
-            }
-
             Aula aula = risolviAula.apply(codiceAula);
-            if (aula == null) {
-                LOGGER.log(Level.WARNING, "Riga {0} ignorata: aula non trovata ({1}).",
-                        new Object[]{numeroRiga, codiceAula});
+            if (docente == null || aula == null) {
+                LOGGER.log(Level.WARNING, "Riga {0} ignorata: docente o aula non trovati.", numeroRiga);
                 return null;
             }
 
@@ -191,8 +197,7 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
             return "";
         }
         String pulito = valore.replace("\r", " ").replace("\n", " ");
-        boolean serveQuota = pulito.indexOf(SEPARATORE) >= 0 || pulito.indexOf('"') >= 0;
-        if (!serveQuota) {
+        if (pulito.indexOf(SEPARATORE) < 0 && pulito.indexOf('"') < 0) {
             return pulito;
         }
         return "\"" + pulito.replace("\"", "\"\"") + "\"";
@@ -216,15 +221,13 @@ public class FilePrenotazioni implements Repository<Prenotazione> {
                 } else {
                     corrente.append(c);
                 }
+            } else if (c == '"') {
+                inVirgolette = true;
+            } else if (c == SEPARATORE) {
+                campi.add(corrente.toString());
+                corrente.setLength(0);
             } else {
-                if (c == '"') {
-                    inVirgolette = true;
-                } else if (c == SEPARATORE) {
-                    campi.add(corrente.toString());
-                    corrente.setLength(0);
-                } else {
-                    corrente.append(c);
-                }
+                corrente.append(c);
             }
         }
         campi.add(corrente.toString());
