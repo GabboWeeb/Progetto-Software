@@ -32,7 +32,6 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
-<?import java.net.URL?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -63,7 +62,7 @@
             </HBox>
             <Button fx:id="btnHome" onAction="#apriGestioneHome" styleClass="button-sidebar" text="Home" />
             <Button fx:id="btnPrenotazioni" onAction="#apriGestionePrenotazioni" styleClass="button-sidebar" text="Prenotazioni" />
-            <Button fx:id="btnAule" onAction="#apriGestioneAule" styleClass="button-sidebar"  text="Aule" />
+            <Button fx:id="btnAule" onAction="#apriGestioneAule" styleClass="button-sidebar" text="Aule" />
             <Button fx:id="btnDocenti" prefHeight="35.0" prefWidth="102.0" styleClass="button-now" text="Docenti" />
          </children>
       </VBox>
@@ -86,18 +85,18 @@
             <!-- Pulsanti Azione -->
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
-                  <Button fx:id="btnAddDocente" onAction="#aggiungiDocente" styleClass="button-action_add" text="Registra Docente " />
+                  <Button fx:id="btnAddDocente" onAction="#aggiungiDocente" styleClass="button-action_add" text="Registra Docente" />
                </children>
             </HBox>
 
             <!-- Tabella -->
-            <TableView fx:id="tableViewDocenti" prefHeight="400.0" prefWidth="800.0" styleClass="table-view" editable="true" >
+            <TableView fx:id="tableViewDocenti" editable="true" maxHeight="Infinity" maxWidth="Infinity" styleClass="table-view" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="colNome" prefWidth="100.0" text="Nome" />
                   <TableColumn fx:id="colCognome" prefWidth="100.0" text="Cognome" />
                   <TableColumn fx:id="colEmail" prefWidth="200.0" text="E-mail" />
                   <!-- Colonna Rimuovi Docente -->
-                  <TableColumn fx:id="colActions" prefWidth="100.0" text="Azioni" />                
+                  <TableColumn fx:id="colActions" prefWidth="100.0" text="Azioni" />
                </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

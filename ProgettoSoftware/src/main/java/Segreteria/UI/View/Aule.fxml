@@ -91,7 +91,7 @@
             </HBox>
 
             <!-- Tabella -->
-            <TableView fx:id="tableViewAule" prefHeight="400.0" prefWidth="800.0" styleClass="table-view" editable="true" >
+            <TableView fx:id="tableViewAule" editable="true" maxHeight="Infinity" maxWidth="Infinity" styleClass="table-view" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="colId" prefWidth="100.0" text="ID" />
                   <TableColumn fx:id="colEdificio" prefWidth="120.0" text="Edificio" />

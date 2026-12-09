@@ -32,7 +32,6 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
-<?import java.net.URL?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -66,7 +65,6 @@
             <Button fx:id="btnPrenotazioni" styleClass="button-now" text="Prenotazioni" />
             <Button fx:id="btnAule" onAction="#apriGestioneAule" styleClass="button-sidebar" text="Aule" />
             <Button fx:id="btnDocenti" onAction="#apriGestioneDocenti" prefHeight="35.0" prefWidth="102.0" styleClass="button-sidebar" text="Docenti" />
-
          </children>
       </VBox>
    </left>
@@ -85,18 +83,15 @@
                </children>
             </HBox>
 
-            <!-- Sezione Statistiche -->
-            
-
             <!-- Pulsanti Azione -->
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
-                  <Button fx:id="btnAddPrenotazione" onAction="#aggiungiPrenotazione" styleClass="button-action_add" text="Aggiungi Prenotazione " />
+                  <Button fx:id="btnAddPrenotazione" onAction="#aggiungiPrenotazione" styleClass="button-action_add" text="Aggiungi Prenotazione" />
                </children>
             </HBox>
 
             <!-- Tabella -->
-            <TableView fx:id="tableViewPrenotazioni" editable="true" prefHeight="400.0" prefWidth="800.0" styleClass="table-view">
+            <TableView fx:id="tableViewPrenotazioni" editable="true" maxHeight="Infinity" maxWidth="Infinity" styleClass="table-view" VBox.vgrow="ALWAYS">
                 <columns>
                   <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
                   <TableColumn fx:id="colTipoAttivita" prefWidth="100" text="Attività" />
