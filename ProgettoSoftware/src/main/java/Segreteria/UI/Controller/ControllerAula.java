@@ -35,6 +35,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -121,6 +122,17 @@ public class ControllerAula implements Initializable {
      */
     @FXML
     public void cercaAule(KeyEvent event) {
+        String testo = searchField.getText();
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+
+        listaFiltrata.setPredicate(aula -> {
+            if (filtro.isEmpty() || aula == rigaModificabile) {
+                return true;
+            }
+            return contiene(aula.getCodice(), filtro)
+                    || contiene(aula.getNome(), filtro)
+                    || contiene(aula.getCapienza(), filtro);
+        });
     }
 
     /**
@@ -172,38 +184,41 @@ public class ControllerAula implements Initializable {
     }
     
     private void confermaORichiediCampi(int riga) {
+        boolean codiceVuoto = bozzaCodice == null || bozzaCodice.trim().isEmpty();
         boolean nomeVuoto = bozzaNome == null || bozzaNome.trim().isEmpty();
         boolean edificioVuoto = bozzaEdificio == null || bozzaEdificio.trim().isEmpty();
         boolean pianoVuoto = bozzaPiano == null || bozzaPiano.trim().isEmpty();
-        boolean capienzaVuota = bozzaCapienza <= 0;
+        boolean capienzaVuota = bozzaCapienza == null || bozzaCapienza.trim().isEmpty();
 
-        if (nomeVuoto || edificioVuoto || pianoVuoto || capienzaVuota) {
+        if (codiceVuoto || nomeVuoto || edificioVuoto || pianoVuoto || capienzaVuota) {
             mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
-                    "Inserisci Nome, Edificio, Piano e Capienza prima di confermare (oppure premi ESC per annullare).");
+                    "Inserisci codice, nome, edificio, piano e capienza prima di confermare (oppure premi ESC per annullare).");
 
-            TableColumn<Aula, String> primaVuota = nomeVuoto ? colNome : (edificioVuoto ? colEdificio : colPiano);
-            Platform.runLater(() -> tableViewDocenti.edit(riga, primaVuota));
+            TableColumn<Aula, String> primaVuota = codiceVuoto ? colCodice : (nomeVuoto ? colNome : colEdificio);
+            Platform.runLater(() -> tableViewAula.edit(riga, primaVuota));
             return;
         }
 
         try {
-            Docente nuovoDocente = new Docente(bozzaEmail, bozzaNome, bozzaCognome);
-            if (!gestoreDocenti.aggiungi(nuovoDocente)) {
-                mostraAlert(Alert.AlertType.ERROR, "Docente già presente",
-                        "Esiste già un docente registrato con questa e-mail.");
-                Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
+            Aula nuovaaula = new Aula(bozzaNome, bozzaEdificio, bozzaPiano, bozzaCapienza);
+            if (!gestoreAule.aggiungi(nuovaaula)) {
+                mostraAlert(Alert.AlertType.ERROR, "Aula già presente",
+                        "Esiste già un'aula registrata con questo codice");
+                Platform.runLater(() -> tableViewAule.edit(riga, colCodice));
                 return;
             }
-            gestoreDocenti.salva();
+            gestoreAule.salva();
             rigaModificabile = null;
+            bozzaCodice = "";
             bozzaNome = "";
-            bozzaCognome = "";
-            bozzaEmail = "";
-            tableViewDocenti.edit(-1, null);
+            bozzaEdificio = "";
+            bozzaPiano = "";
+            bozzaCapienza = "";
+            tableViewAule.edit(-1, null);
             caricaVista();
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
-            Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
+            Platform.runLater(() -> tableViewAule.edit(riga, colCodice));
         }
     }
     
@@ -224,6 +239,20 @@ public class ControllerAula implements Initializable {
      * @param[in] capienza Nuova capienza dell'aula.
      */
     public void modificaAula(String codice, String nome, String edificio, String piano, int capienza) {
+        if (codice == null || codice.trim().isEmpty()) {
+            mostraAlert(Alert.AlertType.WARNING, "Modifica Aula", "Codice dell'aula non valida.");
+            tableViewAule.refresh();
+            return;
+        }
+        try {
+            Aula aggiornato = new Aula(nome, edificio, piano, capienza);
+            gestoreAule.modifica(aggiornato);
+            gestoreAule.salva();
+            caricaVista();
+        } catch (RuntimeException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore modifica", e.getMessage());
+            tableViewAule.refresh();
+        }
     }
 
     /**
@@ -239,7 +268,26 @@ public class ControllerAula implements Initializable {
      *
      * @param[in] codice Codice identificativo dell'aula da eliminare.
      */
-    public void eliminaAula() {
+    public void eliminaAula(String codice) {
+        if (codice == null || codice.trim().isEmpty()) {
+            return;
+        }
+
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("Conferma eliminazione");
+        conferma.setHeaderText(null);
+        conferma.setContentText("Vuoi davvero eliminare l'aula con codice \"" + codice + "\"?");
+
+        Optional<ButtonType> esito = conferma.showAndWait();
+        if (esito.isPresent() && esito.get() == ButtonType.OK) {
+            try {
+                gestoreAule.rimuovi(codice);
+                gestoreAule.salva();
+                caricaVista();
+            } catch (RuntimeException e) {
+                mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
+            }
+        }
     }
 
     /**
@@ -249,6 +297,16 @@ public class ControllerAula implements Initializable {
      * @post Il form aperto nella vista viene chiuso senza applicare modifiche all'archivio.
      */
     public void annullaOperazione() {
+        if (rigaModificabile != null) {
+            listaAule.remove(rigaModificabile);
+            rigaModificabile = null;
+            bozzaCodice = "";
+            bozzaNome = "";
+            bozzaEdificio = "";
+            bozzaPiano = "";
+            bozzaCapienza = 0;
+            tableViewAule.edit(-1, null);
+        }
     }
 
     /**
