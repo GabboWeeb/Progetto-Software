@@ -30,9 +30,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class GestionePrenotazione implements Gestore<Integer, Prenotazione> {
+public class GestionePrenotazione implements Gestore<String, Prenotazione> {
 
-    private final Map<Integer, Prenotazione> prenotazioni;
+    private final Map<String, Prenotazione> prenotazioni;
     private final Repository<Prenotazione> repository;
     private final Clock clock;
 
@@ -50,9 +50,9 @@ public class GestionePrenotazione implements Gestore<Integer, Prenotazione> {
      * @param[in] repository Repository utilizzato per la persistenza delle prenotazioni.
      * @param[in] clock      Orologio di riferimento per il calcolo di scadenze e stato in corso.
      */
-    public GestionePrenotazione(Clock clock) {
+    public GestionePrenotazione() {
         this.repository = RepositoryFactory.creaRepositoryPrenotazioni();
-        this.clock = clock;
+        this.clock = Clock.systemDefaultZone();
         this.prenotazioni = new TreeMap<>();
     }
 
@@ -304,7 +304,7 @@ public class GestionePrenotazione implements Gestore<Integer, Prenotazione> {
     }
 
     @Override
-    public boolean rimuovi(Integer id) {
+    public boolean rimuovi(String id) {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
@@ -317,4 +317,5 @@ public class GestionePrenotazione implements Gestore<Integer, Prenotazione> {
     public void carica() {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
+
 }

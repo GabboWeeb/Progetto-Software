@@ -253,16 +253,7 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] nuova Oggetto contenente i nuovi dati della prenotazione.
      */
     public void aggiornaPrenotazione(Prenotazione vecchia, Prenotazione nuova) {
-        try{
-            if (gestorePrenotazioni.modifica(nuova))
-            {
-                gestorePrenotazioni.salva();
-                caricaPrenotazioni();
-            }
-        }catch (RuntimeException e )
-        {
-           mostraAlert(Alert.AlertType.ERROR, "Errore modifica", e.getMessage()); 
-        }
+        
     }
 
     /**
