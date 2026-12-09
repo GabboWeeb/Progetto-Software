@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_repository_8j
 </div><!--header-->
 <div class="contents">
 
-<p>Interfaccia generica per la persistenza delle entità del sistema.  
+<p>Interfaccia generica per la persistenza delle entità di dominio.  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import java.util.List;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -125,17 +125,18 @@ Grafo delle dipendenze di inclusione per Repository.java:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:Segreteria_2ERepository_2ERepository_3C_20T_20_3E" id="r_Segreteria_2ERepository_2ERepository_3C_20T_20_3E"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Segreteria.Repository.Repository&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contratto generico di persistenza per collezioni di entità di tipo <code>T</code>.  <a href="interface_segreteria_1_1_repository_1_1_repository.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>
 <tr class="memitem:Segreteria_2ERepository" id="r_Segreteria_2ERepository"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespace_segreteria_1_1_repository.html">Segreteria.Repository</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Interfaccia generica per la persistenza delle entità del sistema. </p>
-<p>Definisce il contratto comune per il caricamento e il salvataggio di collezioni di oggetti su un supporto persistente, disaccoppiando il livello di servizio (Gestore) dai dettagli implementativi dello storage (Dependency Inversion Principle).</p>
+<div class="textblock"><p>Interfaccia generica per la persistenza delle entità di dominio. </p>
+<p>Definisce il contratto comune per il caricamento e il salvataggio di liste di entità su un supporto persistente, applicando il Dependency Inversion Principle tra il livello di servizio e l'implementazione concreta di storage.</p>
 <dl class="tparams"><dt>Parametri dei template</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>Tipo dell'entità gestita dal repository (es. Docente, Aula, Prenotazione).</td></tr>
+    <tr><td class="paramname">T</td><td>Tipo dell'entità gestita (es. <code>Aula</code>, <code>Docente</code>, <code>Prenotazione</code>).</td></tr>
   </table>
   </dd>
 </dl>

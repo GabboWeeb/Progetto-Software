@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_segreter
   <div class="headertitle"><div class="title">Riferimenti per la classe Segreteria.Service.GestioneDocente</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Implementa <code><a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html" title="Estende Gestore aggiungendo il supporto all&#39;aggiornamento di entità esistenti.">GestoreModificabile</a></code> per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code>.  
+ <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per Segreteria.Service.GestioneDocente</div>
 <div class="dyncontent">
@@ -126,26 +129,36 @@ Diagramma di collaborazione per Segreteria.Service.GestioneDocente:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a30c7302a496364ef40ed861948a3b6d1" id="r_a30c7302a496364ef40ed861948a3b6d1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a30c7302a496364ef40ed861948a3b6d1">GestioneDocente</a> (<a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt; repository)</td></tr>
-<tr class="memdesc:a30c7302a496364ef40ed861948a3b6d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="class_segreteria_1_1_service_1_1_gestione_docente.html">GestioneDocente</a>.  <br /></td></tr>
+<tr class="memitem:a79e2b2fe8461715b7dcb46bd551b2cb0" id="r_a79e2b2fe8461715b7dcb46bd551b2cb0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a79e2b2fe8461715b7dcb46bd551b2cb0">GestioneDocente</a> ()</td></tr>
+<tr class="memdesc:a79e2b2fe8461715b7dcb46bd551b2cb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il servizio di gestione docenti e carica i dati persistenti.  <br /></td></tr>
 <tr class="memitem:a2d380844616463e0e765052ff8351e71" id="r_a2d380844616463e0e765052ff8351e71"><td class="memItemLeft"><a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2d380844616463e0e765052ff8351e71">validaEStandardizza</a> (String nome, String cognome, String email)</td></tr>
-<tr class="memdesc:a2d380844616463e0e765052ff8351e71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida e standardizza i dati di un nuovo docente, restituendone l'istanza.  <br /></td></tr>
-<tr class="memitem:a1b828d16887ec76720b4bd88e3faefbd" id="r_a1b828d16887ec76720b4bd88e3faefbd"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a1b828d16887ec76720b4bd88e3faefbd">esisteEmail</a> (String email)</td></tr>
-<tr class="memdesc:a1b828d16887ec76720b4bd88e3faefbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esiste già un docente registrato con l'email specificata.  <br /></td></tr>
-<tr class="memitem:a7716a7665a5b871e1cb8e67f959fbf68" id="r_a7716a7665a5b871e1cb8e67f959fbf68"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a7716a7665a5b871e1cb8e67f959fbf68">modifica</a> (<a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> elemento)</td></tr>
-<tr class="memitem:a32d9040b046db1adae46e69ae196c2ac" id="r_a32d9040b046db1adae46e69ae196c2ac"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a32d9040b046db1adae46e69ae196c2ac">getTutti</a> ()</td></tr>
-<tr class="memitem:a76747be2a33531e3425c3371d787e612" id="r_a76747be2a33531e3425c3371d787e612"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a76747be2a33531e3425c3371d787e612">cerca</a> (String testo)</td></tr>
+<tr class="memdesc:a2d380844616463e0e765052ff8351e71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida i parametri e costruisce un nuovo <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> con campi standardizzati.  <br /></td></tr>
 <tr class="memitem:a5289349faf390b06f8ff5d1f8e4dc5e0" id="r_a5289349faf390b06f8ff5d1f8e4dc5e0"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a5289349faf390b06f8ff5d1f8e4dc5e0">aggiungi</a> (<a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> elemento)</td></tr>
-<tr class="memitem:a80c95f07c5bd4cb9f11cff0df56c94c3" id="r_a80c95f07c5bd4cb9f11cff0df56c94c3"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a80c95f07c5bd4cb9f11cff0df56c94c3">rimuovi</a> (String id)</td></tr>
+<tr class="memdesc:a5289349faf390b06f8ff5d1f8e4dc5e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce un nuovo docente nell'archivio e persiste lo stato aggiornato.  <br /></td></tr>
+<tr class="memitem:a7716a7665a5b871e1cb8e67f959fbf68" id="r_a7716a7665a5b871e1cb8e67f959fbf68"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a7716a7665a5b871e1cb8e67f959fbf68">modifica</a> (<a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> elemento)</td></tr>
+<tr class="memdesc:a7716a7665a5b871e1cb8e67f959fbf68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati anagrafici mutabili di un docente esistente e salva.  <br /></td></tr>
+<tr class="memitem:a431fa9e72c7bc1822bf70f5ff96bb57e" id="r_a431fa9e72c7bc1822bf70f5ff96bb57e"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a431fa9e72c7bc1822bf70f5ff96bb57e">rimuovi</a> (String email)</td></tr>
+<tr class="memdesc:a431fa9e72c7bc1822bf70f5ff96bb57e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove dall'archivio il docente identificato dall'e-mail indicata e persiste.  <br /></td></tr>
+<tr class="memitem:a32d9040b046db1adae46e69ae196c2ac" id="r_a32d9040b046db1adae46e69ae196c2ac"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a32d9040b046db1adae46e69ae196c2ac">getTutti</a> ()</td></tr>
+<tr class="memdesc:a32d9040b046db1adae46e69ae196c2ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una copia in lista di tutti i docenti presenti in memoria.  <br /></td></tr>
 <tr class="memitem:a299a68e7df5168f44d00d4a6d7bb9c54" id="r_a299a68e7df5168f44d00d4a6d7bb9c54"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a299a68e7df5168f44d00d4a6d7bb9c54">salva</a> ()</td></tr>
+<tr class="memdesc:a299a68e7df5168f44d00d4a6d7bb9c54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persiste sul repository tutti i docenti attualmente presenti in memoria.  <br /></td></tr>
 <tr class="memitem:a4efb65e4852eed0823ffccbddb11f049" id="r_a4efb65e4852eed0823ffccbddb11f049"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4efb65e4852eed0823ffccbddb11f049">carica</a> ()</td></tr>
+<tr class="memdesc:a4efb65e4852eed0823ffccbddb11f049"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ricarica in memoria l'archivio dei docenti dal repository.  <br /></td></tr>
+<tr class="memitem:a1b828d16887ec76720b4bd88e3faefbd" id="r_a1b828d16887ec76720b4bd88e3faefbd"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a1b828d16887ec76720b4bd88e3faefbd">esisteEmail</a> (String email)</td></tr>
+<tr class="memdesc:a1b828d16887ec76720b4bd88e3faefbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esiste un docente registrato con l'indirizzo e-mail specificato.  <br /></td></tr>
+<tr class="memitem:a74e65fc945573836a2314d147d2d4e26" id="r_a74e65fc945573836a2314d147d2d4e26"><td class="memItemLeft"><a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a74e65fc945573836a2314d147d2d4e26">getPerEmail</a> (String email)</td></tr>
+<tr class="memdesc:a74e65fc945573836a2314d147d2d4e26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recupera il docente associato all'indirizzo e-mail specificato.  <br /></td></tr>
 <tr class="inherit_header pub_methods_interface_segreteria_1_1_service_1_1_gestore_modificabile"><td colspan="2">Membri pubblici ereditati da <a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html">Segreteria.Service.GestoreModificabile&lt; String, Docente &gt;</a></td></tr>
 <tr class="memitem:ad0aa9ed469b722b842b4c2a2996fa690 pub_methods_interface_segreteria_1_1_service_1_1_gestore_modificabile" id="r_ad0aa9ed469b722b842b4c2a2996fa690"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html#ad0aa9ed469b722b842b4c2a2996fa690">modifica</a> (T elemento)</td></tr>
 <tr class="memdesc:ad0aa9ed469b722b842b4c2a2996fa690 pub_methods_interface_segreteria_1_1_service_1_1_gestore_modificabile"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'entità già presente nell'archivio.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
-<a id="a30c7302a496364ef40ed861948a3b6d1" name="a30c7302a496364ef40ed861948a3b6d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a30c7302a496364ef40ed861948a3b6d1">&#9670;&#160;</a></span>GestioneDocente()</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Implementa <code><a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html" title="Estende Gestore aggiungendo il supporto all&#39;aggiornamento di entità esistenti.">GestoreModificabile</a></code> per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code>. </p>
+<p>Garantisce che ogni operazione rispetti gli invarianti del servizio e quelli del modello <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code>, delegando al repository la persistenza su file. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a id="a79e2b2fe8461715b7dcb46bd551b2cb0" name="a79e2b2fe8461715b7dcb46bd551b2cb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79e2b2fe8461715b7dcb46bd551b2cb0">&#9670;&#160;</a></span>GestioneDocente()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -153,22 +166,17 @@ Membri pubblici</h2></td></tr>
         <tr>
           <td class="memname">Segreteria.Service.GestioneDocente.GestioneDocente </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>repository</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruttore della classe <a class="el" href="class_segreteria_1_1_service_1_1_gestione_docente.html">GestioneDocente</a>. </p>
-<p>Inizializza la struttura dati in memoria per i docenti e associa il repository incaricato delle operazioni di salvataggio e caricamento.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>repository != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>this.repository == repository &amp;&amp; this.docenti != null</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">repository</td><td><a class="el" href="namespace_segreteria_1_1_repository.html">Repository</a> utilizzato per la persistenza dei docenti. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Costruisce il servizio di gestione docenti e carica i dati persistenti. </p>
+<p>Crea il repository tramite <code><a class="el" href="class_segreteria_1_1_repository_1_1_repository_factory.html#af100dc6f09d6ea7ee5dccb2e6126a18e" title="Crea un repository per la persistenza dei docenti.">RepositoryFactory.creaRepositoryDocenti()</a></code>, inizializza la mappa <code>docenti</code> e invoca <code><a class="el" href="#a4efb65e4852eed0823ffccbddb11f049" title="Ricarica in memoria l&#39;archivio dei docenti dal repository.">carica()</a></code>.</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>this.repository != null &amp;&amp; this.docenti != null </dd>
+<dd>
+<code>this.docenti</code> contiene i docenti validi caricati dal repository. </dd></dl>
 
 </div>
 </div>
@@ -188,6 +196,20 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Inserisce un nuovo docente nell'archivio e persiste lo stato aggiornato. </p>
+<p>Verifica che <code>elemento</code> non sia nullo e che la sua e-mail non sia già presente in <code>docenti</code>; in tal caso standardizza i campi, inserisce il docente e invoca <code><a class="el" href="#a299a68e7df5168f44d00d4a6d7bb9c54" title="Persiste sul repository tutti i docenti attualmente presenti in memoria.">salva()</a></code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>docenti</code> e <code>repository</code> rispettano l'invariante di classe. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>elemento</code> != null e <code>!docenti</code>.containsKey(elemento.getEmail()): il docente è presente in <code>docenti</code> con campi standardizzati, <code><a class="el" href="#a299a68e7df5168f44d00d4a6d7bb9c54" title="Persiste sul repository tutti i docenti attualmente presenti in memoria.">salva()</a></code> è invocata e il metodo restituisce <code>true</code>. </dd>
+<dd>
+Se <code>elemento</code> == null o l'e-mail è già presente: l'archivio non viene modificato e il metodo restituisce <code>false</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">elemento</td><td>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> da aggiungere. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se l'inserimento è andato a buon fine, <code>false</code> altrimenti. </dd></dl>
+
 </div>
 </div>
 <a id="a4efb65e4852eed0823ffccbddb11f049" name="a4efb65e4852eed0823ffccbddb11f049"></a>
@@ -205,22 +227,10 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="a76747be2a33531e3425c3371d787e612" name="a76747be2a33531e3425c3371d787e612"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a76747be2a33531e3425c3371d787e612">&#9670;&#160;</a></span>cerca()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt; Segreteria.Service.GestioneDocente.cerca </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>testo</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
+<p>Ricarica in memoria l'archivio dei docenti dal repository. </p>
+<p>Svuota <code>docenti</code> e reinserisce gli elementi non nulli restituiti da <code>repository.caricaTutti()</code>, indicizzandoli per e-mail normalizzata.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>repository</code> != null &amp;&amp; <code>docenti</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.docenti</code> contiene i docenti validi caricati dal repository (o è vuota se <code>caricaTutti()</code> restituisce <code>null</code> o una lista vuota). </dd></dl>
 
 </div>
 </div>
@@ -239,15 +249,44 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se esiste già un docente registrato con l'email specificata. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>email != null &amp;&amp; !email.isEmpty()</dd></dl>
+<p>Verifica se esiste un docente registrato con l'indirizzo e-mail specificato. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>docenti</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato di <code>docenti</code> e del repository non viene modificato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo email da controllare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail da controllare (case-insensitive, con trim). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se l'email è già presente in archivio, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se l'e-mail è presente in <code>docenti</code>, <code>false</code> se nulla/vuota o assente. </dd></dl>
+
+</div>
+</div>
+<a id="a74e65fc945573836a2314d147d2d4e26" name="a74e65fc945573836a2314d147d2d4e26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74e65fc945573836a2314d147d2d4e26">&#9670;&#160;</a></span>getPerEmail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> Segreteria.Service.GestioneDocente.getPerEmail </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recupera il docente associato all'indirizzo e-mail specificato. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>docenti</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato di <code>docenti</code> e del repository non viene modificato.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail del docente da recuperare (case-insensitive, con trim). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>L'istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> corrispondente all'e-mail, oppure <code>null</code> se non trovata o se <code>email</code> è nulla/vuota. </dd></dl>
 
 </div>
 </div>
@@ -266,6 +305,11 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Restituisce una copia in lista di tutti i docenti presenti in memoria. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>docenti</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una nuova <code>ArrayList</code> contenente i docenti attuali senza alterare <code>this.docenti</code> né il repository.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti attualmente presenti in archivio. </dd></dl>
+
 </div>
 </div>
 <a id="a7716a7665a5b871e1cb8e67f959fbf68" name="a7716a7665a5b871e1cb8e67f959fbf68"></a>
@@ -283,10 +327,24 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Aggiorna i dati anagrafici mutabili di un docente esistente e salva. </p>
+<p>Normalizza <code>elemento.getEmail()</code> per individuare il docente in <code>docenti</code>; se trovato, standardizza i campi di <code>elemento</code>, aggiorna <code>nome</code> e <code>cognome</code> sull'istanza registrata (se distinta) e invoca <code><a class="el" href="#a299a68e7df5168f44d00d4a6d7bb9c54" title="Persiste sul repository tutti i docenti attualmente presenti in memoria.">salva()</a></code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>docenti</code> e <code>repository</code> rispettano l'invariante di classe. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>elemento</code> != null, <code>elemento.getEmail()</code> != null ed esiste un docente con tale chiave: <code>nome</code> e <code>cognome</code> del docente registrato sono aggiornati e standardizzati, <code><a class="el" href="#a299a68e7df5168f44d00d4a6d7bb9c54" title="Persiste sul repository tutti i docenti attualmente presenti in memoria.">salva()</a></code> è invocata e il metodo restituisce <code>true</code>. </dd>
+<dd>
+Se <code>elemento</code> == null, l'e-mail è nulla o il docente non esiste: lo stato resta invariato e il metodo restituisce <code>false</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">elemento</td><td>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> contenente l'e-mail esistente e i nuovi dati anagrafici. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la modifica è stata applicata, <code>false</code> altrimenti. </dd></dl>
+
 </div>
 </div>
-<a id="a80c95f07c5bd4cb9f11cff0df56c94c3" name="a80c95f07c5bd4cb9f11cff0df56c94c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80c95f07c5bd4cb9f11cff0df56c94c3">&#9670;&#160;</a></span>rimuovi()</h2>
+<a id="a431fa9e72c7bc1822bf70f5ff96bb57e" name="a431fa9e72c7bc1822bf70f5ff96bb57e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a431fa9e72c7bc1822bf70f5ff96bb57e">&#9670;&#160;</a></span>rimuovi()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -294,11 +352,25 @@ Membri pubblici</h2></td></tr>
         <tr>
           <td class="memname">boolean Segreteria.Service.GestioneDocente.rimuovi </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Rimuove dall'archivio il docente identificato dall'e-mail indicata e persiste. </p>
+<p>Normalizza <code>email</code> con <code>trim()</code>.toLowerCase(); se il docente è presente in <code>docenti</code>, lo rimuove e invoca <code><a class="el" href="#a299a68e7df5168f44d00d4a6d7bb9c54" title="Persiste sul repository tutti i docenti attualmente presenti in memoria.">salva()</a></code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>docenti</code> e <code>repository</code> rispettano l'invariante di classe. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>email</code> è non nulla/non vuota e corrisponde a un docente presente: il docente è rimosso da <code>docenti</code>, <code><a class="el" href="#a299a68e7df5168f44d00d4a6d7bb9c54" title="Persiste sul repository tutti i docenti attualmente presenti in memoria.">salva()</a></code> è invocata e il metodo restituisce <code>true</code>. </dd>
+<dd>
+In caso contrario: <code>docenti</code> rimane invariata e il metodo restituisce <code>false</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail del docente da rimuovere. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se il docente è stato rimosso, <code>false</code> altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -316,6 +388,10 @@ Membri pubblici</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Persiste sul repository tutti i docenti attualmente presenti in memoria. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>repository</code> != null &amp;&amp; <code>docenti</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>repository.salvaTutti(...)</code> è invocata con una lista dei docenti correnti; <code>this.docenti</code> rimane invariata. </dd></dl>
 
 </div>
 </div>
@@ -343,29 +419,31 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Valida e standardizza i dati di un nuovo docente, restituendone l'istanza. </p>
-<p>Verifica che nome, cognome ed email non siano nulli o vuoti e che l'email rispetti un formato valido; normalizza le stringhe (es. trim, capitalizzazione di nome/cognome, email in minuscolo) prima di creare l'oggetto.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.isEmpty() </dd>
+<p>Valida i parametri e costruisce un nuovo <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> con campi standardizzati. </p>
+<p>Delega a <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> la validazione formale e la normalizzazione dell'e-mail, quindi capitalizza <code>nome</code> e <code>cognome</code> tramite <code>standardizza</code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.trim().isEmpty() </dd>
 <dd>
-cognome != null &amp;&amp; !cognome.isEmpty() </dd>
+cognome != null &amp;&amp; !cognome.trim().isEmpty() </dd>
 <dd>
-email != null &amp;&amp; !email.isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato dell'archivio in memoria rimane invariato.</dd></dl>
+email != null &amp;&amp; !email.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce un'istanza valida di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> con e-mail in minuscolo e <code>nome</code>, <code>cognome</code> capitalizzati. </dd>
+<dd>
+Lo stato di <code>this.docenti</code> e del repository rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome del docente. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">cognome</td><td>Cognome del docente. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo email istituzionale del docente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail istituzionale del docente. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> validata e standardizzata. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se uno o più parametri non rispettano i vincoli di validazione. </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se uno dei parametri viola i vincoli di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Una nuova istanza di <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> con i campi validati e standardizzati. </dd></dl>
 
 </div>
 </div>

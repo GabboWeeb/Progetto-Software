@@ -111,103 +111,118 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_segreter
   <div class="headertitle"><div class="title">Riferimenti per la classe Segreteria.Repository.RepositoryFactory</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Fornisce metodi statici per costruire i repository delle entità di dominio.  
+ <a href="#details">Continua...</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Membri pubblici</h2></td></tr>
-<tr class="memitem:ad4658f720024960ab69c757ee277cdda" id="r_ad4658f720024960ab69c757ee277cdda"><td class="memItemLeft"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad4658f720024960ab69c757ee277cdda">creaRepositoryDocenti</a> (String percorso)</td></tr>
-<tr class="memdesc:ad4658f720024960ab69c757ee277cdda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un repository per la gestione dei docenti.  <br /></td></tr>
-<tr class="memitem:abeb5a12ec305ae2808ad0fe5b179dbea" id="r_abeb5a12ec305ae2808ad0fe5b179dbea"><td class="memItemLeft"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abeb5a12ec305ae2808ad0fe5b179dbea">creaRepositoryAule</a> (String percorso)</td></tr>
-<tr class="memdesc:abeb5a12ec305ae2808ad0fe5b179dbea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un repository per la gestione delle aule.  <br /></td></tr>
-<tr class="memitem:a6e5cf8186ab675ddf4959fe8af81fdf0" id="r_a6e5cf8186ab675ddf4959fe8af81fdf0"><td class="memItemLeft"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6e5cf8186ab675ddf4959fe8af81fdf0">creaRepositoryPrenotazioni</a> (String percorso)</td></tr>
-<tr class="memdesc:a6e5cf8186ab675ddf4959fe8af81fdf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un repository per la gestione delle prenotazioni.  <br /></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Membri pubblici statici</h2></td></tr>
+<tr class="memitem:af100dc6f09d6ea7ee5dccb2e6126a18e" id="r_af100dc6f09d6ea7ee5dccb2e6126a18e"><td class="memItemLeft">static <a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af100dc6f09d6ea7ee5dccb2e6126a18e">creaRepositoryDocenti</a> ()</td></tr>
+<tr class="memdesc:af100dc6f09d6ea7ee5dccb2e6126a18e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un repository per la persistenza dei docenti.  <br /></td></tr>
+<tr class="memitem:a2597f1d5c963eeb16a83d4f7419809c1" id="r_a2597f1d5c963eeb16a83d4f7419809c1"><td class="memItemLeft">static <a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2597f1d5c963eeb16a83d4f7419809c1">creaRepositoryAule</a> ()</td></tr>
+<tr class="memdesc:a2597f1d5c963eeb16a83d4f7419809c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un repository per la persistenza delle aule.  <br /></td></tr>
+<tr class="memitem:aaaf6e8927b08ad9fbe2cb53bfe2b38ba" id="r_aaaf6e8927b08ad9fbe2cb53bfe2b38ba"><td class="memItemLeft">static <a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aaaf6e8927b08ad9fbe2cb53bfe2b38ba">creaRepositoryPrenotazioni</a> (Function&lt; String, <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt; risolviDocente, Function&lt; String, <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt; risolviAula)</td></tr>
+<tr class="memdesc:aaaf6e8927b08ad9fbe2cb53bfe2b38ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un repository per la persistenza delle prenotazioni.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="abeb5a12ec305ae2808ad0fe5b179dbea" name="abeb5a12ec305ae2808ad0fe5b179dbea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abeb5a12ec305ae2808ad0fe5b179dbea">&#9670;&#160;</a></span>creaRepositoryAule()</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Fornisce metodi statici per costruire i repository delle entità di dominio. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a id="a2597f1d5c963eeb16a83d4f7419809c1" name="a2597f1d5c963eeb16a83d4f7419809c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2597f1d5c963eeb16a83d4f7419809c1">&#9670;&#160;</a></span>creaRepositoryAule()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt; Segreteria.Repository.RepositoryFactory.creaRepositoryAule </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>percorso</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Crea un repository per la gestione delle aule. </p>
-<p>Istanzia un'implementazione concreta dell'interfaccia <a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a> dedicata alla persistenza delle aule.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>Il percorso specificato deve essere valido. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Viene creato un repository associato alle aule.</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">percorso</td><td>Percorso del file utilizzato per la persistenza delle aule.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Il repository per la gestione delle aule. </dd></dl>
+<p>Crea un repository per la persistenza delle aule. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una nuova istanza non nulla di <code><a class="el" href="class_segreteria_1_1_repository_1_1_file_aule.html" title="Repository basato su file binario serializzato per le istanze di Aula.">FileAule</a></code>.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html" title="Contratto generico di persistenza per collezioni di entità di tipo T.">Repository</a> configurato per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code>. </dd></dl>
 
 </div>
 </div>
-<a id="ad4658f720024960ab69c757ee277cdda" name="ad4658f720024960ab69c757ee277cdda"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad4658f720024960ab69c757ee277cdda">&#9670;&#160;</a></span>creaRepositoryDocenti()</h2>
+<a id="af100dc6f09d6ea7ee5dccb2e6126a18e" name="af100dc6f09d6ea7ee5dccb2e6126a18e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af100dc6f09d6ea7ee5dccb2e6126a18e">&#9670;&#160;</a></span>creaRepositoryDocenti()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt; Segreteria.Repository.RepositoryFactory.creaRepositoryDocenti </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>percorso</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Crea un repository per la gestione dei docenti. </p>
-<p>Istanzia un'implementazione concreta dell'interfaccia <a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a> dedicata alla persistenza dei docenti.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>Il percorso specificato deve essere valido. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Viene creato un repository associato ai docenti.</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">percorso</td><td>Percorso del file utilizzato per la persistenza dei docenti.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Il repository per la gestione dei docenti. </dd></dl>
+<p>Crea un repository per la persistenza dei docenti. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una nuova istanza non nulla di <code><a class="el" href="class_segreteria_1_1_repository_1_1_file_docenti.html" title="Repository basato su file binario serializzato per le istanze di Docente.">FileDocenti</a></code>.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html" title="Contratto generico di persistenza per collezioni di entità di tipo T.">Repository</a> configurato per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code>. </dd></dl>
 
 </div>
 </div>
-<a id="a6e5cf8186ab675ddf4959fe8af81fdf0" name="a6e5cf8186ab675ddf4959fe8af81fdf0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e5cf8186ab675ddf4959fe8af81fdf0">&#9670;&#160;</a></span>creaRepositoryPrenotazioni()</h2>
+<a id="aaaf6e8927b08ad9fbe2cb53bfe2b38ba" name="aaaf6e8927b08ad9fbe2cb53bfe2b38ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaf6e8927b08ad9fbe2cb53bfe2b38ba">&#9670;&#160;</a></span>creaRepositoryPrenotazioni()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a> &gt; Segreteria.Repository.RepositoryFactory.creaRepositoryPrenotazioni </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>percorso</em></span></td><td>)</td>
+          <td class="paramtype">Function&lt; String, <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>risolviDocente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">Function&lt; String, <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>risolviAula</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Crea un repository per la gestione delle prenotazioni. </p>
-<p>Istanzia un'implementazione concreta dell'interfaccia <a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a> dedicata alla persistenza delle preotazioni, utilizzando funzioni per individuare docenti e aule associati.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>Il percorso specificato deve essere valido. </dd>
-<dd>
-Le funzioni risolviDocente e risolviAula devono essere diverse da null. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Viene creato un repository associato alle prenotazioni.</dd></dl>
+<p>Crea un repository per la persistenza delle prenotazioni. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>risolviDocente != null &amp;&amp; risolviAula != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una nuova istanza non nulla di <code><a class="el" href="class_segreteria_1_1_repository_1_1_file_prenotazioni.html" title="Repository CSV per la persistenza delle prenotazioni di aula.">FilePrenotazioni</a></code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">percorso</td><td>Percorso del file utilizzato per la persistenza dei docenti. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">risolviDocente</td><td>Funzione per risolvere un <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> a partire dall'e-mail. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">risolviAula</td><td>Funzione per risolvere un'<code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> a partire dal codice. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Il repository per la gestione delle prenotazioni. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html" title="Contratto generico di persistenza per collezioni di entità di tipo T.">Repository</a> configurato per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code>. </dd></dl>
 
 </div>
 </div>

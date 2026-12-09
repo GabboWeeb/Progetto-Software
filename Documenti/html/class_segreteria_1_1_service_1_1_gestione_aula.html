@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_segreter
   <div class="headertitle"><div class="title">Riferimenti per la classe Segreteria.Service.GestioneAula</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Implementa <code><a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html" title="Estende Gestore aggiungendo il supporto all&#39;aggiornamento di entità esistenti.">GestoreModificabile</a></code> per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code>.  
+ <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per Segreteria.Service.GestioneAula</div>
 <div class="dyncontent">
@@ -126,26 +129,36 @@ Diagramma di collaborazione per Segreteria.Service.GestioneAula:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:aceb7f3649c789ab8a8d06443ed59562a" id="r_aceb7f3649c789ab8a8d06443ed59562a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aceb7f3649c789ab8a8d06443ed59562a">GestioneAula</a> (<a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt; repository)</td></tr>
-<tr class="memdesc:aceb7f3649c789ab8a8d06443ed59562a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="class_segreteria_1_1_service_1_1_gestione_aula.html">GestioneAula</a>.  <br /></td></tr>
+<tr class="memitem:affbbf4af1b0b4ce952e18054cc082730" id="r_affbbf4af1b0b4ce952e18054cc082730"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#affbbf4af1b0b4ce952e18054cc082730">GestioneAula</a> ()</td></tr>
+<tr class="memdesc:affbbf4af1b0b4ce952e18054cc082730"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il servizio di gestione aule e carica i dati persistenti.  <br /></td></tr>
 <tr class="memitem:a6e03fc0ff1af8ce890316e46774f0a00" id="r_a6e03fc0ff1af8ce890316e46774f0a00"><td class="memItemLeft"><a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6e03fc0ff1af8ce890316e46774f0a00">validaEStandardizza</a> (String nome, String edificio, String piano, int capienza)</td></tr>
-<tr class="memdesc:a6e03fc0ff1af8ce890316e46774f0a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida e standardizza i dati di una nuova aula, restituendone l'istanza.  <br /></td></tr>
-<tr class="memitem:a1e454d1c34a20a04525f1928703fc043" id="r_a1e454d1c34a20a04525f1928703fc043"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a1e454d1c34a20a04525f1928703fc043">esisteCodice</a> (String codice)</td></tr>
-<tr class="memdesc:a1e454d1c34a20a04525f1928703fc043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esiste già un'aula registrata con il codice specificato.  <br /></td></tr>
-<tr class="memitem:a240bb3e6fca6abbb20a96667a65f9db3" id="r_a240bb3e6fca6abbb20a96667a65f9db3"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a240bb3e6fca6abbb20a96667a65f9db3">modifica</a> (<a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> elemento)</td></tr>
-<tr class="memitem:a79560e151182e80970073a84dbb39d80" id="r_a79560e151182e80970073a84dbb39d80"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a79560e151182e80970073a84dbb39d80">getTutti</a> ()</td></tr>
-<tr class="memitem:acef3ea6bda1005dac1a68469a277b52d" id="r_acef3ea6bda1005dac1a68469a277b52d"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acef3ea6bda1005dac1a68469a277b52d">cerca</a> (String testo)</td></tr>
+<tr class="memdesc:a6e03fc0ff1af8ce890316e46774f0a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida i parametri e costruisce una nuova <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> con campi testuali standardizzati.  <br /></td></tr>
 <tr class="memitem:a57731241702048e8124307d0d2cce335" id="r_a57731241702048e8124307d0d2cce335"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a57731241702048e8124307d0d2cce335">aggiungi</a> (<a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> elemento)</td></tr>
+<tr class="memdesc:a57731241702048e8124307d0d2cce335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce una nuova aula nell'archivio e persiste lo stato aggiornato.  <br /></td></tr>
+<tr class="memitem:a240bb3e6fca6abbb20a96667a65f9db3" id="r_a240bb3e6fca6abbb20a96667a65f9db3"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a240bb3e6fca6abbb20a96667a65f9db3">modifica</a> (<a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> elemento)</td></tr>
+<tr class="memdesc:a240bb3e6fca6abbb20a96667a65f9db3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati mutabili di un'aula già presente in archivio e salva.  <br /></td></tr>
 <tr class="memitem:acc7d9285d7f9014255309961fa18efe4" id="r_acc7d9285d7f9014255309961fa18efe4"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#acc7d9285d7f9014255309961fa18efe4">rimuovi</a> (String id)</td></tr>
+<tr class="memdesc:acc7d9285d7f9014255309961fa18efe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove dall'archivio l'aula identificata dal codice indicato e persiste.  <br /></td></tr>
+<tr class="memitem:a79560e151182e80970073a84dbb39d80" id="r_a79560e151182e80970073a84dbb39d80"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a79560e151182e80970073a84dbb39d80">getTutti</a> ()</td></tr>
+<tr class="memdesc:a79560e151182e80970073a84dbb39d80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una copia in lista di tutte le aule presenti in memoria.  <br /></td></tr>
 <tr class="memitem:a67128d4b38d12b8815cd1b8260d2d0ba" id="r_a67128d4b38d12b8815cd1b8260d2d0ba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67128d4b38d12b8815cd1b8260d2d0ba">salva</a> ()</td></tr>
+<tr class="memdesc:a67128d4b38d12b8815cd1b8260d2d0ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persiste sul repository tutte le aule attualmente presenti in memoria.  <br /></td></tr>
 <tr class="memitem:a0811b0f5f37a7f101ea79c8250daa0d2" id="r_a0811b0f5f37a7f101ea79c8250daa0d2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0811b0f5f37a7f101ea79c8250daa0d2">carica</a> ()</td></tr>
+<tr class="memdesc:a0811b0f5f37a7f101ea79c8250daa0d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ricarica in memoria l'archivio delle aule dal repository.  <br /></td></tr>
+<tr class="memitem:a1e454d1c34a20a04525f1928703fc043" id="r_a1e454d1c34a20a04525f1928703fc043"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a1e454d1c34a20a04525f1928703fc043">esisteCodice</a> (String codice)</td></tr>
+<tr class="memdesc:a1e454d1c34a20a04525f1928703fc043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esiste un'aula registrata con il codice specificato.  <br /></td></tr>
+<tr class="memitem:a7b50eb557a588e19616f214a12137d02" id="r_a7b50eb557a588e19616f214a12137d02"><td class="memItemLeft"><a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7b50eb557a588e19616f214a12137d02">getPerCodice</a> (String codice)</td></tr>
+<tr class="memdesc:a7b50eb557a588e19616f214a12137d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recupera l'aula associata al codice specificato.  <br /></td></tr>
 <tr class="inherit_header pub_methods_interface_segreteria_1_1_service_1_1_gestore_modificabile"><td colspan="2">Membri pubblici ereditati da <a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html">Segreteria.Service.GestoreModificabile&lt; String, Aula &gt;</a></td></tr>
 <tr class="memitem:ad0aa9ed469b722b842b4c2a2996fa690 pub_methods_interface_segreteria_1_1_service_1_1_gestore_modificabile" id="r_ad0aa9ed469b722b842b4c2a2996fa690"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html#ad0aa9ed469b722b842b4c2a2996fa690">modifica</a> (T elemento)</td></tr>
 <tr class="memdesc:ad0aa9ed469b722b842b4c2a2996fa690 pub_methods_interface_segreteria_1_1_service_1_1_gestore_modificabile"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'entità già presente nell'archivio.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
-<a id="aceb7f3649c789ab8a8d06443ed59562a" name="aceb7f3649c789ab8a8d06443ed59562a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aceb7f3649c789ab8a8d06443ed59562a">&#9670;&#160;</a></span>GestioneAula()</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Implementa <code><a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html" title="Estende Gestore aggiungendo il supporto all&#39;aggiornamento di entità esistenti.">GestoreModificabile</a></code> per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code>. </p>
+<p>Garantisce che ogni operazione rispetti gli invarianti del servizio e quelli del modello <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code>, delegando al repository la persistenza su file. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a id="affbbf4af1b0b4ce952e18054cc082730" name="affbbf4af1b0b4ce952e18054cc082730"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affbbf4af1b0b4ce952e18054cc082730">&#9670;&#160;</a></span>GestioneAula()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -153,22 +166,17 @@ Membri pubblici</h2></td></tr>
         <tr>
           <td class="memname">Segreteria.Service.GestioneAula.GestioneAula </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="interface_segreteria_1_1_repository_1_1_repository.html">Repository</a>&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>repository</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruttore della classe <a class="el" href="class_segreteria_1_1_service_1_1_gestione_aula.html">GestioneAula</a>. </p>
-<p>Inizializza la struttura dati in memoria per le aule e associa il repository incaricato delle operazioni di salvataggio e caricamento.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>repository != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>this.repository == repository &amp;&amp; this.aule != null</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">repository</td><td><a class="el" href="namespace_segreteria_1_1_repository.html">Repository</a> utilizzato per la persistenza delle aule. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Costruisce il servizio di gestione aule e carica i dati persistenti. </p>
+<p>Crea il repository tramite <code><a class="el" href="class_segreteria_1_1_repository_1_1_repository_factory.html#a2597f1d5c963eeb16a83d4f7419809c1" title="Crea un repository per la persistenza delle aule.">RepositoryFactory.creaRepositoryAule()</a></code>, inizializza la mappa <code>aule</code> e invoca <code><a class="el" href="#a0811b0f5f37a7f101ea79c8250daa0d2" title="Ricarica in memoria l&#39;archivio delle aule dal repository.">carica()</a></code>.</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>this.repository != null &amp;&amp; this.aule != null </dd>
+<dd>
+<code>this.aule</code> contiene le aule valide caricate dal repository. </dd></dl>
 
 </div>
 </div>
@@ -188,6 +196,20 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Inserisce una nuova aula nell'archivio e persiste lo stato aggiornato. </p>
+<p>Verifica che <code>elemento</code> non sia nullo e che il suo codice non sia già presente in <code>aule</code>; in tal caso standardizza i campi, inserisce l'aula e invoca <code><a class="el" href="#a67128d4b38d12b8815cd1b8260d2d0ba" title="Persiste sul repository tutte le aule attualmente presenti in memoria.">salva()</a></code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>aule</code> e <code>repository</code> rispettano l'invariante di classe. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>elemento</code> != null e <code>!aule</code>.containsKey(elemento.getCodice()): l'aula è presente in <code>aule</code> con campi standardizzati, <code><a class="el" href="#a67128d4b38d12b8815cd1b8260d2d0ba" title="Persiste sul repository tutte le aule attualmente presenti in memoria.">salva()</a></code> è invocata e il metodo restituisce <code>true</code>. </dd>
+<dd>
+Se <code>elemento</code> == null o il codice è già presente: l'archivio non viene modificato e il metodo restituisce <code>false</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">elemento</td><td>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> da aggiungere. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se l'inserimento è andato a buon fine, <code>false</code> altrimenti. </dd></dl>
+
 </div>
 </div>
 <a id="a0811b0f5f37a7f101ea79c8250daa0d2" name="a0811b0f5f37a7f101ea79c8250daa0d2"></a>
@@ -205,22 +227,10 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="acef3ea6bda1005dac1a68469a277b52d" name="acef3ea6bda1005dac1a68469a277b52d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acef3ea6bda1005dac1a68469a277b52d">&#9670;&#160;</a></span>cerca()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt; Segreteria.Service.GestioneAula.cerca </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>testo</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
+<p>Ricarica in memoria l'archivio delle aule dal repository. </p>
+<p>Svuota <code>aule</code> e reinserisce gli elementi non nulli restituiti da <code>repository.caricaTutti()</code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>repository</code> != null &amp;&amp; <code>aule</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.aule</code> contiene le aule valide caricate dal repository (o è vuota se <code>caricaTutti()</code> restituisce <code>null</code> o una lista vuota). </dd></dl>
 
 </div>
 </div>
@@ -239,15 +249,44 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se esiste già un'aula registrata con il codice specificato. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>codice != null &amp;&amp; !codice.isEmpty()</dd></dl>
+<p>Verifica se esiste un'aula registrata con il codice specificato. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>aule</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato di <code>aule</code> e del repository non viene modificato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice identificativo dell'aula da controllare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice dell'aula da cercare (case-insensitive, con trim). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se il codice è già presente in archivio, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se il codice è presente in <code>aule</code>, <code>false</code> se nullo/vuoto o assente. </dd></dl>
+
+</div>
+</div>
+<a id="a7b50eb557a588e19616f214a12137d02" name="a7b50eb557a588e19616f214a12137d02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b50eb557a588e19616f214a12137d02">&#9670;&#160;</a></span>getPerCodice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> Segreteria.Service.GestioneAula.getPerCodice </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recupera l'aula associata al codice specificato. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>aule</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato di <code>aule</code> e del repository non viene modificato.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice dell'aula da recuperare (case-insensitive, con trim). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>L'istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> corrispondente al codice, oppure <code>null</code> se non trovata o se <code>codice</code> è nullo/vuoto. </dd></dl>
 
 </div>
 </div>
@@ -266,6 +305,11 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Restituisce una copia in lista di tutte le aule presenti in memoria. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>aule</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una nuova <code>ArrayList</code> contenente le aule attuali senza alterare <code>this.aule</code> né il repository.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule attualmente presenti in archivio. </dd></dl>
+
 </div>
 </div>
 <a id="a240bb3e6fca6abbb20a96667a65f9db3" name="a240bb3e6fca6abbb20a96667a65f9db3"></a>
@@ -282,6 +326,20 @@ Membri pubblici</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Aggiorna i dati mutabili di un'aula già presente in archivio e salva. </p>
+<p>Individua l'aula tramite <code>elemento.getCodice()</code>; se trovata, standardizza i campi di <code>elemento</code>, aggiorna <code>nome</code>, <code>edificio</code>, <code>piano</code> e <code>capienza</code> sull'istanza registrata e invoca <code><a class="el" href="#a67128d4b38d12b8815cd1b8260d2d0ba" title="Persiste sul repository tutte le aule attualmente presenti in memoria.">salva()</a></code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>aule</code> e <code>repository</code> rispettano l'invariante di classe. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>elemento</code> != null ed esiste un'aula con lo stesso codice: i campi mutabili dell'aula registrata sono aggiornati e standardizzati, <code><a class="el" href="#a67128d4b38d12b8815cd1b8260d2d0ba" title="Persiste sul repository tutte le aule attualmente presenti in memoria.">salva()</a></code> è invocata e il metodo restituisce <code>true</code>. </dd>
+<dd>
+Se <code>elemento</code> == null o il codice non esiste: lo stato resta invariato e il metodo restituisce <code>false</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">elemento</td><td>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> contenente il codice esistente e i nuovi valori. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la modifica è stata applicata, <code>false</code> altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -300,6 +358,20 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Rimuove dall'archivio l'aula identificata dal codice indicato e persiste. </p>
+<p>Normalizza <code>id</code> con <code>trim()</code>.toUpperCase(); se l'aula è presente in <code>aule</code>, la rimuove e invoca <code><a class="el" href="#a67128d4b38d12b8815cd1b8260d2d0ba" title="Persiste sul repository tutte le aule attualmente presenti in memoria.">salva()</a></code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>aule</code> e <code>repository</code> rispettano l'invariante di classe. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>id</code> è non nullo/non vuoto e corrisponde a un'aula presente: l'aula è rimossa da <code>aule</code>, <code><a class="el" href="#a67128d4b38d12b8815cd1b8260d2d0ba" title="Persiste sul repository tutte le aule attualmente presenti in memoria.">salva()</a></code> è invocata e il metodo restituisce <code>true</code>. </dd>
+<dd>
+In caso contrario: <code>aule</code> rimane invariata e il metodo restituisce <code>false</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>Codice identificativo dell'aula da rimuovere. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se l'aula è stata rimossa, <code>false</code> altrimenti. </dd></dl>
+
 </div>
 </div>
 <a id="a67128d4b38d12b8815cd1b8260d2d0ba" name="a67128d4b38d12b8815cd1b8260d2d0ba"></a>
@@ -316,6 +388,10 @@ Membri pubblici</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Persiste sul repository tutte le aule attualmente presenti in memoria. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>repository</code> != null &amp;&amp; <code>aule</code> != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>repository.salvaTutti(...)</code> è invocata con una lista delle aule correnti; <code>this.aule</code> rimane invariata. </dd></dl>
 
 </div>
 </div>
@@ -348,32 +424,34 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Valida e standardizza i dati di una nuova aula, restituendone l'istanza. </p>
-<p>Verifica che nome, edificio e piano non siano nulli o vuoti e che la capienza sia strettamente positiva; normalizza le stringhe (es. trim/maiuscole) e genera il codice identificativo dell'aula prima di istanziarla.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.isEmpty() </dd>
+<p>Valida i parametri e costruisce una nuova <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> con campi testuali standardizzati. </p>
+<p>Delega a <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> la validazione formale e la generazione del codice, quindi converte in maiuscolo <code>nome</code>, <code>edificio</code> e <code>piano</code> tramite <code>standardizza</code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.trim().isEmpty() </dd>
 <dd>
-edificio != null &amp;&amp; !edificio.isEmpty() </dd>
+edificio != null &amp;&amp; !edificio.trim().isEmpty() </dd>
 <dd>
-piano != null &amp;&amp; !piano.isEmpty() </dd>
+piano != null &amp;&amp; !piano.trim().isEmpty() </dd>
 <dd>
 capienza &gt; 0 </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato dell'archivio in memoria rimane invariato.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce un'istanza valida di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> con campi testuali in maiuscolo. </dd>
+<dd>
+Lo stato di <code>this.aule</code> e del repository rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Denominazione dell'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio in cui si trova l'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano in cui è situata l'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Numero massimo di posti disponibili. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio di appartenenza dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano dell'edificio in cui si trova l'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Capienza massima dell'aula (&gt; 0). </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> validata e standardizzata. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se uno o più parametri non rispettano i vincoli di validazione. </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se uno dei parametri viola i vincoli di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Una nuova istanza di <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> con i campi validati e standardizzati. </dd></dl>
 
 </div>
 </div>

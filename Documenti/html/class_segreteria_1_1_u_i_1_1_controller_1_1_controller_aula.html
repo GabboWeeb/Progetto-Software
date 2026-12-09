@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_segreter
   <div class="headertitle"><div class="title">Riferimenti per la classe Segreteria.UI.Controller.ControllerAula</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Controller</a> JavaFX per la visualizzazione, ricerca e manutenzione delle aule.  
+ <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per Segreteria.UI.Controller.ControllerAula</div>
 <div class="dyncontent">
@@ -126,25 +129,34 @@ Diagramma di collaborazione per Segreteria.UI.Controller.ControllerAula:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a5d276106404cc339be38fc27450b7079" id="r_a5d276106404cc339be38fc27450b7079"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5d276106404cc339be38fc27450b7079">ControllerAula</a> (<a class="el" href="class_segreteria_1_1_service_1_1_gestione_aula.html">GestioneAula</a> ga, <a class="el" href="class_segreteria_1_1_service_1_1_gestione_prenotazione.html">GestionePrenotazione</a> gp)</td></tr>
-<tr class="memdesc:a5d276106404cc339be38fc27450b7079"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html">ControllerAula</a>.  <br /></td></tr>
-<tr class="memitem:a13f8dd094f55ab994f18fcdbe8463946" id="r_a13f8dd094f55ab994f18fcdbe8463946"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13f8dd094f55ab994f18fcdbe8463946">caricaVista</a> ()</td></tr>
-<tr class="memdesc:a13f8dd094f55ab994f18fcdbe8463946"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica tutte le aule presenti in archivio e aggiorna la tabella della vista.  <br /></td></tr>
-<tr class="memitem:a9e3fd0d5743ab8c124ad071622bab2e9" id="r_a9e3fd0d5743ab8c124ad071622bab2e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9e3fd0d5743ab8c124ad071622bab2e9">cercaAule</a> (String testo)</td></tr>
-<tr class="memdesc:a9e3fd0d5743ab8c124ad071622bab2e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le aule in base al testo fornito e aggiorna la vista con i risultati.  <br /></td></tr>
-<tr class="memitem:a27299ee59d2a8a2733c633f8ed6d96f3" id="r_a27299ee59d2a8a2733c633f8ed6d96f3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a27299ee59d2a8a2733c633f8ed6d96f3">aggiungiAula</a> (String nome, String edificio, String piano, int capienza)</td></tr>
-<tr class="memdesc:a27299ee59d2a8a2733c633f8ed6d96f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida e aggiunge una nuova aula all'archivio, aggiornando vista e persistenza.  <br /></td></tr>
-<tr class="memitem:a2aec3b7e60e0298e9fbea26e29a67654" id="r_a2aec3b7e60e0298e9fbea26e29a67654"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2aec3b7e60e0298e9fbea26e29a67654">modificaAula</a> (String codice, String nome, String edificio, String piano, int capienza)</td></tr>
-<tr class="memdesc:a2aec3b7e60e0298e9fbea26e29a67654"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica i dati di un'aula esistente identificata dal codice.  <br /></td></tr>
-<tr class="memitem:a21036ddf8523ee04d8b2db9e96fbed9c" id="r_a21036ddf8523ee04d8b2db9e96fbed9c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a21036ddf8523ee04d8b2db9e96fbed9c">eliminaAula</a> (String codice)</td></tr>
-<tr class="memdesc:a21036ddf8523ee04d8b2db9e96fbed9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un'aula dall'archivio previa conferma dell'utente.  <br /></td></tr>
-<tr class="memitem:ae6725f29cc502e2804c024ec2f40f74c" id="r_ae6725f29cc502e2804c024ec2f40f74c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae6725f29cc502e2804c024ec2f40f74c">annullaOperazione</a> ()</td></tr>
-<tr class="memdesc:ae6725f29cc502e2804c024ec2f40f74c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Annulla l'operazione corrente di inserimento o modifica chiudendo il form.  <br /></td></tr>
+<tr class="memitem:a8ca5166f4aa01d07cb118bfd780692bf" id="r_a8ca5166f4aa01d07cb118bfd780692bf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8ca5166f4aa01d07cb118bfd780692bf">ControllerAula</a> ()</td></tr>
+<tr class="memdesc:a8ca5166f4aa01d07cb118bfd780692bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il controller istanziando i servizi di dominio necessari.  <br /></td></tr>
 <tr class="memitem:ab6142c7fd807c30cb3a81eccc0dfbc2a" id="r_ab6142c7fd807c30cb3a81eccc0dfbc2a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab6142c7fd807c30cb3a81eccc0dfbc2a">initialize</a> (URL location, ResourceBundle resources)</td></tr>
+<tr class="memdesc:ab6142c7fd807c30cb3a81eccc0dfbc2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la vista tabellare, il filtro di ricerca, l'editing inline e l'orologio.  <br /></td></tr>
+<tr class="memitem:a13f8dd094f55ab994f18fcdbe8463946" id="r_a13f8dd094f55ab994f18fcdbe8463946"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13f8dd094f55ab994f18fcdbe8463946">caricaVista</a> ()</td></tr>
+<tr class="memdesc:a13f8dd094f55ab994f18fcdbe8463946"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reimposta la bozza di inserimento e ricarica tutte le aule nella tabella.  <br /></td></tr>
+<tr class="memitem:a5fe4994b8f71dfda5101a982e2d3c925" id="r_a5fe4994b8f71dfda5101a982e2d3c925"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5fe4994b8f71dfda5101a982e2d3c925">avviaInserimentoAula</a> ()</td></tr>
+<tr class="memdesc:a5fe4994b8f71dfda5101a982e2d3c925"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepara e avvia l'inserimento inline di una nuova aula in testa alla tabella.  <br /></td></tr>
+<tr class="memitem:a2aec3b7e60e0298e9fbea26e29a67654" id="r_a2aec3b7e60e0298e9fbea26e29a67654"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2aec3b7e60e0298e9fbea26e29a67654">modificaAula</a> (String codice, String nome, String edificio, String piano, int capienza)</td></tr>
+<tr class="memdesc:a2aec3b7e60e0298e9fbea26e29a67654"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna un'aula esistente tramite <code>gestoreAule</code> e ricarica la tabella.  <br /></td></tr>
+<tr class="memitem:a21036ddf8523ee04d8b2db9e96fbed9c" id="r_a21036ddf8523ee04d8b2db9e96fbed9c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a21036ddf8523ee04d8b2db9e96fbed9c">eliminaAula</a> (String codice)</td></tr>
+<tr class="memdesc:a21036ddf8523ee04d8b2db9e96fbed9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chiede conferma ed elimina l'aula indicata insieme alle prenotazioni associate.  <br /></td></tr>
+<tr class="memitem:ae6725f29cc502e2804c024ec2f40f74c" id="r_ae6725f29cc502e2804c024ec2f40f74c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae6725f29cc502e2804c024ec2f40f74c">annullaOperazione</a> ()</td></tr>
+<tr class="memdesc:ae6725f29cc502e2804c024ec2f40f74c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Annulla l'inserimento in corso rimuovendo la riga bozza e azzerando i campi temporanei.  <br /></td></tr>
+<tr class="memitem:a17a46a40af8058a5d4b7f28db3797b5a" id="r_a17a46a40af8058a5d4b7f28db3797b5a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a17a46a40af8058a5d4b7f28db3797b5a">apriGestioneHome</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:a17a46a40af8058a5d4b7f28db3797b5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Naviga verso la vista Home.  <br /></td></tr>
+<tr class="memitem:a962f51c231a94187e1e55cc8eb5859e1" id="r_a962f51c231a94187e1e55cc8eb5859e1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a962f51c231a94187e1e55cc8eb5859e1">apriGestionePrenotazioni</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:a962f51c231a94187e1e55cc8eb5859e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Naviga verso la vista Prenotazioni.  <br /></td></tr>
+<tr class="memitem:a338ec72c0c3582d0d41484791923a62c" id="r_a338ec72c0c3582d0d41484791923a62c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a338ec72c0c3582d0d41484791923a62c">apriGestioneDocenti</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:a338ec72c0c3582d0d41484791923a62c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Naviga verso la vista Docenti.  <br /></td></tr>
+<tr class="memitem:ad82788eadf5bbca1b438150fea34c7ba" id="r_ad82788eadf5bbca1b438150fea34c7ba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad82788eadf5bbca1b438150fea34c7ba">cercaAule</a> (KeyEvent event)</td></tr>
+<tr class="memdesc:ad82788eadf5bbca1b438150fea34c7ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il filtro di ricerca delle aule al rilascio/pressione di tasti nel campo di ricerca.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
-<a id="a5d276106404cc339be38fc27450b7079" name="a5d276106404cc339be38fc27450b7079"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d276106404cc339be38fc27450b7079">&#9670;&#160;</a></span>ControllerAula()</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Controller</a> JavaFX per la visualizzazione, ricerca e manutenzione delle aule. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a id="a8ca5166f4aa01d07cb118bfd780692bf" name="a8ca5166f4aa01d07cb118bfd780692bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ca5166f4aa01d07cb118bfd780692bf">&#9670;&#160;</a></span>ControllerAula()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -152,78 +164,19 @@ Membri pubblici</h2></td></tr>
         <tr>
           <td class="memname">Segreteria.UI.Controller.ControllerAula.ControllerAula </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="class_segreteria_1_1_service_1_1_gestione_aula.html">GestioneAula</a></td>          <td class="paramname"><span class="paramname"><em>ga</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype"><a class="el" href="class_segreteria_1_1_service_1_1_gestione_prenotazione.html">GestionePrenotazione</a></td>          <td class="paramname"><span class="paramname"><em>gp</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruttore della classe <a class="el" href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html">ControllerAula</a>. </p>
-<p>Associa il controller ai servizi di gestione delle aule e delle prenotazioni necessari per eseguire le operazioni CRUD e i controlli di integrità referenziale.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>ga != null </dd>
-<dd>
-gp != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>this.gestoreAule == ga &amp;&amp; this.gestorePrenotazioni == gp</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">ga</td><td>Servizio per la gestione delle aule. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">gp</td><td>Servizio per la gestione delle prenotazioni. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Costruisce il controller istanziando i servizi di dominio necessari. </p>
+<p>Inizializza <code>gestoreAule</code>, <code>gestoreDocenti</code> e <code>gestorePrenotazioni</code> collegando le funzioni di lookup per e-mail docente e codice aula.</p>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.gestoreAule</code> != null &amp;&amp; <code>this.gestoreDocenti</code> != null &amp;&amp; <code>this.gestorePrenotazioni</code> != null </dd></dl>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="a27299ee59d2a8a2733c633f8ed6d96f3" name="a27299ee59d2a8a2733c633f8ed6d96f3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27299ee59d2a8a2733c633f8ed6d96f3">&#9670;&#160;</a></span>aggiungiAula()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void Segreteria.UI.Controller.ControllerAula.aggiungiAula </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>piano</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienza</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Valida e aggiunge una nuova aula all'archivio, aggiornando vista e persistenza. </p>
-<p>Delega la validazione a <a class="el" href="class_segreteria_1_1_service_1_1_gestione_aula.html">GestioneAula</a>; in caso di esito positivo salva le modifiche, chiude il form e mostra un messaggio di conferma, altrimenti segnala l'errore sulla vista.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>view != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi e l'aula non esiste già, viene inserita, salvata e mostrata in tabella.</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome dell'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio in cui si trova l'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano dell'edificio. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Numero massimo di posti disponibili. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="ae6725f29cc502e2804c024ec2f40f74c" name="ae6725f29cc502e2804c024ec2f40f74c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae6725f29cc502e2804c024ec2f40f74c">&#9670;&#160;</a></span>annullaOperazione()</h2>
 
@@ -239,9 +192,111 @@ gp != null </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Annulla l'operazione corrente di inserimento o modifica chiudendo il form. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>view != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Il form aperto nella vista viene chiuso senza applicare modifiche all'archivio. </dd></dl>
+<p>Annulla l'inserimento in corso rimuovendo la riga bozza e azzerando i campi temporanei. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>listaAule</code> != null &amp;&amp; <code>tableViewAule</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>rigaNuova</code> != null: la riga bozza è rimossa da <code>listaAule</code>, <code>rigaNuova</code> diventa <code>null</code> e le variabili bozza vengono resettate. </dd></dl>
+
+</div>
+</div>
+<a id="a338ec72c0c3582d0d41484791923a62c" name="a338ec72c0c3582d0d41484791923a62c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a338ec72c0c3582d0d41484791923a62c">&#9670;&#160;</a></span>apriGestioneDocenti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Segreteria.UI.Controller.ControllerAula.apriGestioneDocenti </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Naviga verso la vista Docenti. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>event</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Chiude eventuali operazioni/timer correnti e sostituisce la radice della scena con <code>Docenti.fxml</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento che ha attivato la navigazione. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a17a46a40af8058a5d4b7f28db3797b5a" name="a17a46a40af8058a5d4b7f28db3797b5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17a46a40af8058a5d4b7f28db3797b5a">&#9670;&#160;</a></span>apriGestioneHome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Segreteria.UI.Controller.ControllerAula.apriGestioneHome </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Naviga verso la vista Home. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>event</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Chiude eventuali operazioni/timer correnti e sostituisce la radice della scena con <code>Home.fxml</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento che ha attivato la navigazione. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a962f51c231a94187e1e55cc8eb5859e1" name="a962f51c231a94187e1e55cc8eb5859e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a962f51c231a94187e1e55cc8eb5859e1">&#9670;&#160;</a></span>apriGestionePrenotazioni()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Segreteria.UI.Controller.ControllerAula.apriGestionePrenotazioni </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Naviga verso la vista Prenotazioni. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>event</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Chiude eventuali operazioni/timer correnti e sostituisce la radice della scena con <code>Prenotazioni.fxml</code>.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento che ha attivato la navigazione. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5fe4994b8f71dfda5101a982e2d3c925" name="a5fe4994b8f71dfda5101a982e2d3c925"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fe4994b8f71dfda5101a982e2d3c925">&#9670;&#160;</a></span>avviaInserimentoAula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Segreteria.UI.Controller.ControllerAula.avviaInserimentoAula </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepara e avvia l'inserimento inline di una nuova aula in testa alla tabella. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>listaAule</code> != null &amp;&amp; <code>tableViewAule</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se non era già attiva una bozza, crea <code>rigaNuova</code> in posizione 0 di <code>listaAule</code> e imposta la modifica sulla colonna <code>colEdificio</code>. </dd></dl>
 
 </div>
 </div>
@@ -260,14 +315,14 @@ gp != null </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Carica tutte le aule presenti in archivio e aggiorna la tabella della vista. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>view != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>La tabella in ViewAula riflette l'elenco completo delle aule correnti. </dd></dl>
+<p>Reimposta la bozza di inserimento e ricarica tutte le aule nella tabella. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>gestoreAule</code> != null &amp;&amp; <code>listaAule</code> != null &amp;&amp; <code>tableViewAule</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>rigaNuova</code> == null, i campi bozza sono azzerati e <code>listaAule</code> contiene le aule restituite da <code>gestoreAule.getTutti()</code>. </dd></dl>
 
 </div>
 </div>
-<a id="a9e3fd0d5743ab8c124ad071622bab2e9" name="a9e3fd0d5743ab8c124ad071622bab2e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e3fd0d5743ab8c124ad071622bab2e9">&#9670;&#160;</a></span>cercaAule()</h2>
+<a id="ad82788eadf5bbca1b438150fea34c7ba" name="ad82788eadf5bbca1b438150fea34c7ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad82788eadf5bbca1b438150fea34c7ba">&#9670;&#160;</a></span>cercaAule()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -275,20 +330,18 @@ gp != null </dd></dl>
         <tr>
           <td class="memname">void Segreteria.UI.Controller.ControllerAula.cercaAule </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>testo</em></span></td><td>)</td>
+          <td class="paramtype">KeyEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Filtra le aule in base al testo fornito e aggiorna la vista con i risultati. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>view != null </dd>
-<dd>
-testo != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>La tabella in ViewAula mostra solo le aule corrispondenti al criterio di ricerca.</dd></dl>
+<p>Aggiorna il filtro di ricerca delle aule al rilascio/pressione di tasti nel campo di ricerca. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>listaFiltrata</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Applica il filtro corrispondente al testo corrente in <code>searchField</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">testo</td><td>Criterio di ricerca testuale (codice, nome o capienza minima). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento di tastiera sul campo di ricerca. </td></tr>
   </table>
   </dd>
 </dl>
@@ -310,12 +363,11 @@ testo != null </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina un'aula dall'archivio previa conferma dell'utente. </p>
-<p>Verifica eventuali prenotazioni associate tramite <a class="el" href="class_segreteria_1_1_service_1_1_gestione_prenotazione.html">GestionePrenotazione</a>, richiede conferma tramite ViewAula e, in caso affermativo, rimuove in cascata le prenotazioni collegate e l'aula stessa, salvando le modifiche.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>view != null </dd>
+<p>Chiede conferma ed elimina l'aula indicata insieme alle prenotazioni associate. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>gestoreAule</code> != null &amp;&amp; <code>gestorePrenotazioni</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se l'utente conferma e <code>gestoreAule.rimuovi(codice)</code> restituisce <code>true:</code> vengono rimosse in cascata le prenotazioni dell'aula e la vista viene ricaricata. </dd>
 <dd>
-codice != null &amp;&amp; !codice.trim().isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se confermata, l'aula e le relative prenotazioni sono rimosse dall'archivio e la vista è aggiornata.</dd></dl>
+Se l'utente annulla o il codice è vuoto/non trovato: lo stato resta invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice identificativo dell'aula da eliminare. </td></tr>
@@ -343,6 +395,17 @@ codice != null &amp;&amp; !codice.trim().isEmpty() </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Inizializza la vista tabellare, il filtro di ricerca, l'editing inline e l'orologio. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>tableViewAule</code>, <code>colId</code>, <code>colEdificio</code>, <code>colPiano</code>, <code>colNome</code>, <code>colCapienza</code>, <code>colActions</code> e <code>lblDateTime</code> sono iniettati da <code>FXMLLoader</code>. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Le liste osservabili, il filtro e l'ordinamento della tabella sono collegati; i dati delle aule sono caricati e <code>clockTimeline</code> è avviata.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">location</td><td>URL di localizzazione della risorsa FXML (può essere <code>null</code>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">resources</td><td>Risorse di localizzazione associate (può essere <code>null</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -380,19 +443,18 @@ codice != null &amp;&amp; !codice.trim().isEmpty() </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Modifica i dati di un'aula esistente identificata dal codice. </p>
-<p>Valida i nuovi dati, aggiorna l'aula tramite <a class="el" href="class_segreteria_1_1_service_1_1_gestione_aula.html">GestioneAula</a>, persiste le modifiche e aggiorna la vista; in caso di errore mostra un avviso all'utente.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>view != null </dd>
+<p>Aggiorna un'aula esistente tramite <code>gestoreAule</code> e ricarica la tabella. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code>gestoreAule</code> != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <code>codice</code> è valido e <code>gestoreAule.modifica(...)</code> restituisce <code>true:</code> l'aula è aggiornata e la vista viene ricaricata. </dd>
 <dd>
-codice != null &amp;&amp; !codice.trim().isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi e l'aula esiste, i suoi campi risultano aggiornati in memoria e su file.</dd></dl>
+Se il codice non è valido o i dati violano i vincoli di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a>:</code> viene mostrato un alert e la tabella viene rinfrescata senza applicare modifiche invalide.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice identificativo univoco dell'aula da modificare. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nuovo nome dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice identificativo dell'aula da modificare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nuova denominazione dell'aula. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Nuovo edificio dell'aula. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Nuovo piano dell'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Nuova capienza dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Nuova capienza massima (&gt; 0). </td></tr>
   </table>
   </dd>
 </dl>

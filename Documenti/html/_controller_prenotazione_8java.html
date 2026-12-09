@@ -112,40 +112,80 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_controller_pr
 </div><!--header-->
 <div class="contents">
 
-<p>Controller MVC per la gestione delle prenotazioni delle aule.  
+<p>Controller MVC per la gestione delle prenotazioni nella vista JavaFX.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import Segreteria.Model.Prenotazione;</code><br />
+<div class="textblock"><code>import Segreteria.Model.Aula;</code><br />
+<code>import Segreteria.Model.Docente;</code><br />
+<code>import Segreteria.Model.Prenotazione;</code><br />
 <code>import Segreteria.Service.GestioneAula;</code><br />
 <code>import Segreteria.Service.GestioneDocente;</code><br />
 <code>import Segreteria.Service.GestionePrenotazione;</code><br />
+<code>import java.io.IOException;</code><br />
 <code>import java.net.URL;</code><br />
+<code>import java.time.DayOfWeek;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.time.format.DateTimeParseException;</code><br />
+<code>import java.util.Locale;</code><br />
+<code>import java.util.Optional;</code><br />
 <code>import java.util.ResourceBundle;</code><br />
+<code>import javafx.animation.KeyFrame;</code><br />
+<code>import javafx.animation.Timeline;</code><br />
+<code>import javafx.application.Platform;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.collections.ObservableList;</code><br />
+<code>import javafx.collections.transformation.FilteredList;</code><br />
+<code>import javafx.collections.transformation.SortedList;</code><br />
+<code>import javafx.event.ActionEvent;</code><br />
+<code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
 <code>import javafx.fxml.Initializable;</code><br />
-</div><div class="textblock"><div class="dynheader">
-Grafo delle dipendenze di inclusione per ControllerPrenotazione.java:</div>
-<div class="dyncontent">
-<div class="center"><img src="_controller_prenotazione_8java__incl.png" border="0" usemap="#a_progetto_software_2src_2main_2java_2_segreteria_2_u_i_2_controller_2_controller_prenotazione_8java" loading="lazy" alt=""/></div>
-<!-- MAP 0 -->
-</div>
+<code>import javafx.geometry.Pos;</code><br />
+<code>import javafx.scene.Node;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.CheckBox;</code><br />
+<code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.TableCell;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableView;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.control.cell.TextFieldTableCell;</code><br />
+<code>import javafx.scene.input.KeyCode;</code><br />
+<code>import javafx.scene.input.KeyEvent;</code><br />
+<code>import javafx.util.Callback;</code><br />
+<code>import javafx.util.Duration;</code><br />
+<code>import javafx.util.StringConverter;</code><br />
+<code>import javafx.util.converter.DefaultStringConverter;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:Segreteria_2EUI_2EController_2EControllerPrenotazione" id="r_Segreteria_2EUI_2EController_2EControllerPrenotazione"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_prenotazione.html">Segreteria.UI.Controller.ControllerPrenotazione</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Controller</a> JavaFX per la consultazione, creazione ed eliminazione delle prenotazioni.  <a href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_prenotazione.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>
 <tr class="memitem:Segreteria_2EUI_2EController" id="r_Segreteria_2EUI_2EController"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Segreteria.UI.Controller</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Controller MVC per la gestione delle prenotazioni delle aule. </p>
-<p>Coordina l'interazione tra ViewPrenotazione e i servizi di dominio (GestionePrenotazione, GestioneDocente, GestioneAula) per la visualizzazione, ricerca, creazione, modifica, eliminazione e pulizia delle prenotazioni.</p>
+<div class="textblock"><p>Controller MVC per la gestione delle prenotazioni nella vista JavaFX. </p>
+<p>Coordina la vista <code>Prenotazioni.fxml</code> con i servizi <code>GestionePrenotazione</code>, <code>GestioneDocente</code> e <code>GestioneAula</code> secondo il paradigma Design by Contract: gestisce inizializzazione della tabella, pulizia delle prenotazioni scadute, ricerca testuale, inserimento in testa con bozza editabile e controlli temporali/di disponibilità, eliminazione e navigazione tra viste.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>gestorePrenotazioni != null </dd>
 <dd>
 gestoreDocenti != null </dd>
 <dd>
-gestoreAule != null</dd></dl>
-<dl class="section date"><dt>Data</dt><dd>Dicembre 05, 2026 </dd></dl>
-<dl class="section version"><dt>Versione</dt><dd>1.0 </dd></dl>
+gestoreAule != null </dd>
+<dd>
+rigaNuova == null || (bozzaTipoAttivita != null &amp;&amp; bozzaDenominazione != null &amp;&amp; bozzaData != null &amp;&amp; bozzaOraInizio != null &amp;&amp; bozzaOraFine != null)</dd></dl>
+<dl class="section date"><dt>Data</dt><dd>Dicembre 09, 2026 </dd></dl>
+<dl class="section version"><dt>Versione</dt><dd>1.5 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

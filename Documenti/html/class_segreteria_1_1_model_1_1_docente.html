@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_segreter
   <div class="headertitle"><div class="title">Riferimenti per la classe Segreteria.Model.Docente</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Rappresenta un docente con e-mail univoca, nome e cognome validati.  
+ <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per Segreteria.Model.Docente</div>
 <div class="dyncontent">
@@ -127,23 +130,30 @@ Diagramma di collaborazione per Segreteria.Model.Docente:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:ad8f1b7fdcac84a13fff2dfa6a34386d3" id="r_ad8f1b7fdcac84a13fff2dfa6a34386d3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad8f1b7fdcac84a13fff2dfa6a34386d3">Docente</a> (String email, String nome, String cognome)</td></tr>
-<tr class="memdesc:ad8f1b7fdcac84a13fff2dfa6a34386d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a>.  <br /></td></tr>
+<tr class="memdesc:ad8f1b7fdcac84a13fff2dfa6a34386d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> validando e normalizzando i dati.  <br /></td></tr>
+<tr class="memitem:a19cbc36189ccfa6902805f8cd033c9d4" id="r_a19cbc36189ccfa6902805f8cd033c9d4"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a19cbc36189ccfa6902805f8cd033c9d4">getEmail</a> ()</td></tr>
+<tr class="memdesc:a19cbc36189ccfa6902805f8cd033c9d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'indirizzo e-mail univoco del docente.  <br /></td></tr>
 <tr class="memitem:a11bde457d87b0067d0ca21ec808da20c" id="r_a11bde457d87b0067d0ca21ec808da20c"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a11bde457d87b0067d0ca21ec808da20c">getNome</a> ()</td></tr>
 <tr class="memdesc:a11bde457d87b0067d0ca21ec808da20c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il nome del docente.  <br /></td></tr>
 <tr class="memitem:a290968c0b62aff651592652d6a155791" id="r_a290968c0b62aff651592652d6a155791"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a290968c0b62aff651592652d6a155791">getCognome</a> ()</td></tr>
 <tr class="memdesc:a290968c0b62aff651592652d6a155791"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il cognome del docente.  <br /></td></tr>
-<tr class="memitem:a19cbc36189ccfa6902805f8cd033c9d4" id="r_a19cbc36189ccfa6902805f8cd033c9d4"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a19cbc36189ccfa6902805f8cd033c9d4">getEmail</a> ()</td></tr>
-<tr class="memdesc:a19cbc36189ccfa6902805f8cd033c9d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'indirizzo e-mail del docente.  <br /></td></tr>
 <tr class="memitem:aec370723e4d7d4e31580bdc6e092d427" id="r_aec370723e4d7d4e31580bdc6e092d427"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aec370723e4d7d4e31580bdc6e092d427">setNome</a> (String nome)</td></tr>
-<tr class="memdesc:aec370723e4d7d4e31580bdc6e092d427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta un nuovo nome per il docente.  <br /></td></tr>
+<tr class="memdesc:aec370723e4d7d4e31580bdc6e092d427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il nome del docente previa validazione.  <br /></td></tr>
 <tr class="memitem:a7af20b86931080af5790cbe7a85308e1" id="r_a7af20b86931080af5790cbe7a85308e1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7af20b86931080af5790cbe7a85308e1">setCognome</a> (String cognome)</td></tr>
-<tr class="memdesc:a7af20b86931080af5790cbe7a85308e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta un nuovo cognome per il docente.  <br /></td></tr>
+<tr class="memdesc:a7af20b86931080af5790cbe7a85308e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il cognome del docente previa validazione.  <br /></td></tr>
 <tr class="memitem:ad7ccd1631ea119d0243d857abae2e454" id="r_ad7ccd1631ea119d0243d857abae2e454"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ad7ccd1631ea119d0243d857abae2e454">equals</a> (Object obj)</td></tr>
-<tr class="memdesc:ad7ccd1631ea119d0243d857abae2e454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica l'uguaglianza tra questo docente e un altro oggetto.  <br /></td></tr>
+<tr class="memdesc:ad7ccd1631ea119d0243d857abae2e454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica l'uguaglianza logica tra questo docente e un altro oggetto.  <br /></td></tr>
+<tr class="memitem:a34529c94e17f7c06f8069b26b2debca8" id="r_a34529c94e17f7c06f8069b26b2debca8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a34529c94e17f7c06f8069b26b2debca8">hashCode</a> ()</td></tr>
+<tr class="memdesc:a34529c94e17f7c06f8069b26b2debca8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola il codice hash a partire dall'attributo immutabile <code>email</code>.  <br /></td></tr>
 <tr class="memitem:ad94b13f4ec49e071e823309b734a3a10" id="r_ad94b13f4ec49e071e823309b734a3a10"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad94b13f4ec49e071e823309b734a3a10">compareTo</a> (<a class="el" href="#ad8f1b7fdcac84a13fff2dfa6a34386d3">Docente</a> other)</td></tr>
-<tr class="memdesc:ad94b13f4ec49e071e823309b734a3a10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questo docente con un'altro per definirne l'ordinamento naturale.  <br /></td></tr>
+<tr class="memdesc:ad94b13f4ec49e071e823309b734a3a10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questo docente con un altro secondo l'ordinamento naturale sull'<code>email</code>.  <br /></td></tr>
+<tr class="memitem:a020d2c61fae4b0d68318e4e7224060d0" id="r_a020d2c61fae4b0d68318e4e7224060d0"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a020d2c61fae4b0d68318e4e7224060d0">toString</a> ()</td></tr>
+<tr class="memdesc:a020d2c61fae4b0d68318e4e7224060d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una rappresentazione testuale del docente.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Rappresenta un docente con e-mail univoca, nome e cognome validati. </p>
+<p>Assicura che ogni istanza rispetti i vincoli anagrafici e di formato e-mail fin dalla costruzione e durante l'aggiornamento di <code>nome</code> e <code>cognome</code>. L'uguaglianza (<code>equals</code>), l'hash (<code>hashCode</code>) e l'ordinamento (<code>compareTo</code>) sono definiti sull'attributo immutabile <code>email</code>. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="ad8f1b7fdcac84a13fff2dfa6a34386d3" name="ad8f1b7fdcac84a13fff2dfa6a34386d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad8f1b7fdcac84a13fff2dfa6a34386d3">&#9670;&#160;</a></span>Docente()</h2>
 
@@ -168,19 +178,25 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruttore della classe <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a>. </p>
-<p>Inizializza una nuova istanza di <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> con i valori già validati e standardizzati dal livello di servizio (GestioneDocente).</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>email != null &amp;&amp; !email.isEmpty() (formato valido "caratteri@caratteri.caratteri") </dd>
+<p>Costruisce una nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> validando e normalizzando i dati. </p>
+<p>Ripulisce e normalizza <code>email</code> in minuscolo verificandone il formato tramite <code>EMAIL_REGEX</code>, e valida <code>nome</code> e <code>cognome</code> rimuovendo gli spazi superflui iniziali e finali.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>email != null &amp;&amp; !email.trim().isEmpty() </dd>
 <dd>
-nome != null &amp;&amp; !nome.isEmpty() </dd>
+nome != null &amp;&amp; !nome.trim().isEmpty() </dd>
 <dd>
-cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Tutti gli attributi del docente sono inizializzati con i parametri forniti.</dd></dl>
+cognome != null &amp;&amp; !cognome.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.email</code> è normalizzata in minuscolo e <code>nome</code>, <code>cognome</code> sono non vuoti.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail univoco e immutabile del docente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail univoco del docente. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome del docente. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">cognome</td><td>Cognome del docente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>email</code> è nulla/vuota o non rispetta <code>EMAIL_REGEX</code>, oppure se <code>nome</code> o <code>cognome</code> sono nulli o vuoti/blank. </td></tr>
   </table>
   </dd>
 </dl>
@@ -203,16 +219,22 @@ cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Confronta questo docente con un'altro per definirne l'ordinamento naturale. </p>
-<p>L'ordinamento avviene confrontando lessicograficamente il codice identificativo.</p>
+<p>Confronta questo docente con un altro secondo l'ordinamento naturale sull'<code>email</code>. </p>
+<p>Esegue un confronto lessicografico su <code>this.email</code> e <code>other.email</code>, mantenendo coerenza con <code><a class="el" href="#ad7ccd1631ea119d0243d857abae2e454" title="Verifica l&#39;uguaglianza logica tra questo docente e un altro oggetto.">equals(Object)</a></code>.</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>other != null</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>L'altro <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> con cui effettuare il confronto. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> da confrontare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Un valore negativo, zero o positivo se questo docente precede, è uguale o segue other nell'ordinamento naturale. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Valore negativo, zero o positivo se questo docente precede, coincide o segue <code>other</code> nell'ordinamento per e-mail. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NullPointerException</td><td>Se <code>other</code> è <code>null</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -231,15 +253,15 @@ cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica l'uguaglianza tra questo docente e un altro oggetto. </p>
-<p>Due istanze di <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> sono considerate uguali se e solo se possiedono la stessa email (codice unvoco).</p>
+<p>Verifica l'uguaglianza logica tra questo docente e un altro oggetto. </p>
+<p>Due istanze di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> sono uguali se e solo se <code>obj</code> è non nullo, è un'istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> e condivide la stessa <code>email</code> normalizzata.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto da confrontare con il docente corrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto da confrontare con l'istanza corrente. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se obj è un'istanza di <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> con lo stesso codice univoco, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se <code>obj</code> è un <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> con la stessa <code>email</code>, <code>false</code> altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -259,7 +281,7 @@ cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce il cognome del docente. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il cognome del docente. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Cognome corrente del docente. </dd></dl>
 
 </div>
 </div>
@@ -278,8 +300,8 @@ cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'indirizzo e-mail del docente. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>L'e-mail univoca del docente. </dd></dl>
+<p>Restituisce l'indirizzo e-mail univoco del docente. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>E-mail normalizzata in minuscolo del docente. </dd></dl>
 
 </div>
 </div>
@@ -299,7 +321,28 @@ cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce il nome del docente. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il nome del docente. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Nome corrente del docente. </dd></dl>
+
+</div>
+</div>
+<a id="a34529c94e17f7c06f8069b26b2debca8" name="a34529c94e17f7c06f8069b26b2debca8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34529c94e17f7c06f8069b26b2debca8">&#9670;&#160;</a></span>hashCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Segreteria.Model.Docente.hashCode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcola il codice hash a partire dall'attributo immutabile <code>email</code>. </p>
+<p>Coerente con <code><a class="el" href="#ad7ccd1631ea119d0243d857abae2e454" title="Verifica l&#39;uguaglianza logica tra questo docente e un altro oggetto.">equals(Object)</a></code> per l'utilizzo in strutture dati basate su hash.</p>
+<dl class="section return"><dt>Restituisce</dt><dd>Valore hash associato a <code>email</code>. </dd></dl>
 
 </div>
 </div>
@@ -318,11 +361,18 @@ cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Imposta un nuovo cognome per il docente. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>cognome != null &amp;&amp; !cognome.isEmpty()</dd></dl>
+<p>Aggiorna il cognome del docente previa validazione. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>cognome != null &amp;&amp; !cognome.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.cognome</code> è impostato a <code>cognome.trim()</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">cognome</td><td>Nuovo cognome del docente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>cognome</code> è <code>null</code> o vuoto/blank. </td></tr>
   </table>
   </dd>
 </dl>
@@ -344,14 +394,41 @@ cognome != null &amp;&amp; !cognome.isEmpty() </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Imposta un nuovo nome per il docente. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.isEmpty()</dd></dl>
+<p>Aggiorna il nome del docente previa validazione. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.nome</code> è impostato a <code>nome.trim()</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nuovo nome del docente. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>nome</code> è <code>null</code> o vuoto/blank. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a020d2c61fae4b0d68318e4e7224060d0" name="a020d2c61fae4b0d68318e4e7224060d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a020d2c61fae4b0d68318e4e7224060d0">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String Segreteria.Model.Docente.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce una rappresentazione testuale del docente. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Stringa formattata contenente <code>email</code>, <code>nome</code> e <code>cognome</code>. </dd></dl>
 
 </div>
 </div>

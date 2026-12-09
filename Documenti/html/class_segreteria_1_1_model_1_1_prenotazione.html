@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_segreter
   <div class="headertitle"><div class="title">Riferimenti per la classe Segreteria.Model.Prenotazione</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Rappresenta una prenotazione validata e immutabile di un'aula per un docente.  
+ <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per Segreteria.Model.Prenotazione</div>
 <div class="dyncontent">
@@ -127,39 +130,48 @@ Diagramma di collaborazione per Segreteria.Model.Prenotazione:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:ad76bc7fa63bb2200341c6e95736b8b8f" id="r_ad76bc7fa63bb2200341c6e95736b8b8f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad76bc7fa63bb2200341c6e95736b8b8f">Prenotazione</a> (String tipoAttivita, String denominazione, <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> docente, <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente)</td></tr>
-<tr class="memdesc:ad76bc7fa63bb2200341c6e95736b8b8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a>.  <br /></td></tr>
-<tr class="memitem:ac1327d937b91a190b0b972702872df50" id="r_ac1327d937b91a190b0b972702872df50"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac1327d937b91a190b0b972702872df50">getId</a> ()</td></tr>
-<tr class="memdesc:ac1327d937b91a190b0b972702872df50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo univoco della prenotazione.  <br /></td></tr>
+<tr class="memdesc:ad76bc7fa63bb2200341c6e95736b8b8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> generando automaticamente il codice univoco.  <br /></td></tr>
+<tr class="memitem:a9f813046df681e7f516f32c039ff60e9" id="r_a9f813046df681e7f516f32c039ff60e9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9f813046df681e7f516f32c039ff60e9">Prenotazione</a> (String codice, String tipoAttivita, String denominazione, <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> docente, <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente)</td></tr>
+<tr class="memdesc:a9f813046df681e7f516f32c039ff60e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> con codice identificativo esplicito.  <br /></td></tr>
+<tr class="memitem:aa12673fc2975f0dd7a7b66c7caa68f94" id="r_aa12673fc2975f0dd7a7b66c7caa68f94"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#aa12673fc2975f0dd7a7b66c7caa68f94">getCodice</a> ()</td></tr>
+<tr class="memdesc:aa12673fc2975f0dd7a7b66c7caa68f94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice identificativo univoco della prenotazione.  <br /></td></tr>
 <tr class="memitem:a4f4b2bdb41d7b93d44a5f82d8ba650ec" id="r_a4f4b2bdb41d7b93d44a5f82d8ba650ec"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a4f4b2bdb41d7b93d44a5f82d8ba650ec">getTipoAttivita</a> ()</td></tr>
-<tr class="memdesc:a4f4b2bdb41d7b93d44a5f82d8ba650ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la tipologia di attività della prenotazione.  <br /></td></tr>
+<tr class="memdesc:a4f4b2bdb41d7b93d44a5f82d8ba650ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la tipologia dell'attività prenotata.  <br /></td></tr>
 <tr class="memitem:a7851f93d6d9e8c7721d97672c6781a93" id="r_a7851f93d6d9e8c7721d97672c6781a93"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a7851f93d6d9e8c7721d97672c6781a93">getDenominazione</a> ()</td></tr>
 <tr class="memdesc:a7851f93d6d9e8c7721d97672c6781a93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la denominazione dell'attività prenotata.  <br /></td></tr>
 <tr class="memitem:ae35264f87fe678a0aba2ad5569c050f9" id="r_ae35264f87fe678a0aba2ad5569c050f9"><td class="memItemLeft"><a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae35264f87fe678a0aba2ad5569c050f9">getDocente</a> ()</td></tr>
-<tr class="memdesc:ae35264f87fe678a0aba2ad5569c050f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il docente associato alla prenotazione.  <br /></td></tr>
+<tr class="memdesc:ae35264f87fe678a0aba2ad5569c050f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il docente titolare della prenotazione.  <br /></td></tr>
 <tr class="memitem:a42642949148a29dc265ace07359b20c2" id="r_a42642949148a29dc265ace07359b20c2"><td class="memItemLeft"><a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a42642949148a29dc265ace07359b20c2">getAula</a> ()</td></tr>
-<tr class="memdesc:a42642949148a29dc265ace07359b20c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'aula associata alla prenotazione.  <br /></td></tr>
+<tr class="memdesc:a42642949148a29dc265ace07359b20c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'aula assegnata alla prenotazione.  <br /></td></tr>
 <tr class="memitem:af0d796e51590433f3e90aa6b4d5f2867" id="r_af0d796e51590433f3e90aa6b4d5f2867"><td class="memItemLeft">LocalDate&#160;</td><td class="memItemRight"><a class="el" href="#af0d796e51590433f3e90aa6b4d5f2867">getData</a> ()</td></tr>
-<tr class="memdesc:af0d796e51590433f3e90aa6b4d5f2867"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data della prenotazione.  <br /></td></tr>
+<tr class="memdesc:af0d796e51590433f3e90aa6b4d5f2867"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data della prenotazione (o data di inizio se ricorrente).  <br /></td></tr>
 <tr class="memitem:a34846867a68961d3d340c4d33b85fa24" id="r_a34846867a68961d3d340c4d33b85fa24"><td class="memItemLeft">LocalTime&#160;</td><td class="memItemRight"><a class="el" href="#a34846867a68961d3d340c4d33b85fa24">getOraInizio</a> ()</td></tr>
-<tr class="memdesc:a34846867a68961d3d340c4d33b85fa24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'orario di inizio della prenotazione.  <br /></td></tr>
+<tr class="memdesc:a34846867a68961d3d340c4d33b85fa24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'orario di inizio della fascia prenotata.  <br /></td></tr>
 <tr class="memitem:a4f8ccb102c75c0304fc9e6fefff2f023" id="r_a4f8ccb102c75c0304fc9e6fefff2f023"><td class="memItemLeft">LocalTime&#160;</td><td class="memItemRight"><a class="el" href="#a4f8ccb102c75c0304fc9e6fefff2f023">getOraFine</a> ()</td></tr>
-<tr class="memdesc:a4f8ccb102c75c0304fc9e6fefff2f023"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'orario di fine della prenotazione.  <br /></td></tr>
+<tr class="memdesc:a4f8ccb102c75c0304fc9e6fefff2f023"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'orario di fine della fascia prenotata.  <br /></td></tr>
 <tr class="memitem:a555816b396aae3f5262f1cc35aa98768" id="r_a555816b396aae3f5262f1cc35aa98768"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a555816b396aae3f5262f1cc35aa98768">isRicorrente</a> ()</td></tr>
-<tr class="memdesc:a555816b396aae3f5262f1cc35aa98768"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se la prenotazione è ricorrente.  <br /></td></tr>
-<tr class="memitem:a5c3107a99ee1747d7f48f1af4db846d4" id="r_a5c3107a99ee1747d7f48f1af4db846d4"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a5c3107a99ee1747d7f48f1af4db846d4">isScaduta</a> (LocalTime adesso)</td></tr>
-<tr class="memdesc:a5c3107a99ee1747d7f48f1af4db846d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione è già terminata rispetto all'istante indicato.  <br /></td></tr>
-<tr class="memitem:a799b47c3f4aabdd8aa41b8b2ea718f63" id="r_a799b47c3f4aabdd8aa41b8b2ea718f63"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a799b47c3f4aabdd8aa41b8b2ea718f63">isInCorso</a> (LocalTime adesso)</td></tr>
-<tr class="memdesc:a799b47c3f4aabdd8aa41b8b2ea718f63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione è attualmente in corso rispetto all'istante indicato.  <br /></td></tr>
+<tr class="memdesc:a555816b396aae3f5262f1cc35aa98768"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se la prenotazione ha ricorrenza settimanale.  <br /></td></tr>
+<tr class="memitem:a3ca7d9edd4dddeedc778cd978c9d916d" id="r_a3ca7d9edd4dddeedc778cd978c9d916d"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a3ca7d9edd4dddeedc778cd978c9d916d">isScaduta</a> (LocalDateTime adesso)</td></tr>
+<tr class="memdesc:a3ca7d9edd4dddeedc778cd978c9d916d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione singola risulta scaduta rispetto all'istante indicato.  <br /></td></tr>
+<tr class="memitem:a44769ab1a0ac33e810f303ab6f193976" id="r_a44769ab1a0ac33e810f303ab6f193976"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a44769ab1a0ac33e810f303ab6f193976">isInCorso</a> (LocalDateTime adesso)</td></tr>
+<tr class="memdesc:a44769ab1a0ac33e810f303ab6f193976"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione è attivamente in corso nell'istante indicato.  <br /></td></tr>
 <tr class="memitem:ab8f92ba20d8d8cd47c9e7c07552ff845" id="r_ab8f92ba20d8d8cd47c9e7c07552ff845"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ab8f92ba20d8d8cd47c9e7c07552ff845">siSovrappone</a> (LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente)</td></tr>
-<tr class="memdesc:ab8f92ba20d8d8cd47c9e7c07552ff845"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se questa prenotazione si sovrappone temporalmente a una fascia data.  <br /></td></tr>
+<tr class="memdesc:ab8f92ba20d8d8cd47c9e7c07552ff845"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se questa prenotazione si sovrappone temporalmente a una fascia richiesta.  <br /></td></tr>
 <tr class="memitem:afe9aae306c88eb471cee73dc261462de" id="r_afe9aae306c88eb471cee73dc261462de"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#afe9aae306c88eb471cee73dc261462de">equals</a> (Object obj)</td></tr>
-<tr class="memdesc:afe9aae306c88eb471cee73dc261462de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica l'uguaglianza tra questa prenotazione e un altro oggetto.  <br /></td></tr>
+<tr class="memdesc:afe9aae306c88eb471cee73dc261462de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica l'uguaglianza logica tra questa prenotazione e un altro oggetto.  <br /></td></tr>
+<tr class="memitem:a1f7f3526926fb9d89623188248afc07f" id="r_a1f7f3526926fb9d89623188248afc07f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1f7f3526926fb9d89623188248afc07f">hashCode</a> ()</td></tr>
+<tr class="memdesc:a1f7f3526926fb9d89623188248afc07f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola il codice hash a partire dall'attributo immutabile <code>codice</code>.  <br /></td></tr>
 <tr class="memitem:afb8404c0cafd64059b40fa97b12e2d99" id="r_afb8404c0cafd64059b40fa97b12e2d99"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#afb8404c0cafd64059b40fa97b12e2d99">compareTo</a> (<a class="el" href="#ad76bc7fa63bb2200341c6e95736b8b8f">Prenotazione</a> other)</td></tr>
-<tr class="memdesc:afb8404c0cafd64059b40fa97b12e2d99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questa prenotazione con un'altra per definirne l'ordinamento naturale.  <br /></td></tr>
+<tr class="memdesc:afb8404c0cafd64059b40fa97b12e2d99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questa prenotazione con un'altra secondo l'ordinamento cronologico.  <br /></td></tr>
+<tr class="memitem:a6ee725d3fcbcd68a86ca7f36669f0853" id="r_a6ee725d3fcbcd68a86ca7f36669f0853"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a6ee725d3fcbcd68a86ca7f36669f0853">toString</a> ()</td></tr>
+<tr class="memdesc:a6ee725d3fcbcd68a86ca7f36669f0853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una rappresentazione testuale sintetica della prenotazione.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Rappresenta una prenotazione validata e immutabile di un'aula per un docente. </p>
+<p>Tutti gli attributi sono inizializzati alla costruzione e validati per garantire coerenza temporale e referenziale. L'uguaglianza (<code>equals</code>) e l'hash (<code>hashCode</code>) si basano sul <code>codice</code> normalizzato in maiuscolo, mentre l'ordinamento naturale (<code>compareTo</code>) ordina per <code>data</code>, <code>oraInizio</code>, <code>oraFine</code> e infine <code>codice</code>. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="ad76bc7fa63bb2200341c6e95736b8b8f" name="ad76bc7fa63bb2200341c6e95736b8b8f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad76bc7fa63bb2200341c6e95736b8b8f">&#9670;&#160;</a></span>Prenotazione()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad76bc7fa63bb2200341c6e95736b8b8f">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -207,11 +219,11 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruttore della classe <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a>. </p>
-<p>Inizializza una nuova istanza di <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a> con i valori già validati e standardizzati dal livello di servizio (GestionePrenotazione) o caricati da persistenza.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>tipoAttivita != null &amp;&amp; !tipoAttivita.isEmpty() </dd>
+<p>Costruisce una nuova <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> generando automaticamente il codice univoco. </p>
+<p>Genera un codice tramite <code>generaCodice()</code> e delega validazione e inizializzazione al costruttore con codice esplicito.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>tipoAttivita != null &amp;&amp; !tipoAttivita.trim().isEmpty() </dd>
 <dd>
-denominazione != null &amp;&amp; !denominazione.isEmpty() </dd>
+denominazione != null &amp;&amp; !denominazione.trim().isEmpty() </dd>
 <dd>
 docente != null </dd>
 <dd>
@@ -220,17 +232,116 @@ aula != null </dd>
 data != null </dd>
 <dd>
 oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFine) </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Tutti gli attributi della prenotazione sono inizializzati con i parametri forniti.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Viene creata una <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> valida e immutabile con codice <code>PRE-XXXXXXXX</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">tipoAttivita</td><td>Tipologia dell'attività (es. lezione, esame, seminario). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">denominazione</td><td>Nome o descrizione dell'attività prenotata. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> titolare della prenotazione. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> assegnata alla prenotazione. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione (o data di inizio se ricorrente). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipoAttivita</td><td>Tipologia dell'attività prenotata. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">denominazione</td><td>Denominazione o descrizione dell'attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a> associato alla prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a> assegnata alla prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione o data iniziale se ricorrente. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio della fascia prenotata. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine della fascia prenotata. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>true se la prenotazione si ripete settimanalmente, false altrimenti. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td><code>true</code> per ricorrenza settimanale, <code>false</code> per prenotazione singola. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se uno dei parametri è nullo, vuoto o non ordinato temporalmente. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9f813046df681e7f516f32c039ff60e9" name="a9f813046df681e7f516f32c039ff60e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f813046df681e7f516f32c039ff60e9">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Segreteria.Model.Prenotazione.Prenotazione </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>tipoAttivita</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>ricorrente</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Costruisce una nuova <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> con codice identificativo esplicito. </p>
+<p>Verifica che <code>docente</code>, <code>aula</code> e <code>data</code> non siano nulli, valida l'intervallo <code></code>[oraInizio, oraFine) e ripulisce i campi testuali normalizzando <code>codice</code> in maiuscolo.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>codice != null &amp;&amp; !codice.trim().isEmpty() </dd>
+<dd>
+tipoAttivita != null &amp;&amp; !tipoAttivita.trim().isEmpty() </dd>
+<dd>
+denominazione != null &amp;&amp; !denominazione.trim().isEmpty() </dd>
+<dd>
+docente != null </dd>
+<dd>
+aula != null </dd>
+<dd>
+data != null </dd>
+<dd>
+oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFine) </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Tutti i campi sono validati e inizializzati secondo gli invarianti di classe.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice univoco della prenotazione (normalizzato in maiuscolo). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipoAttivita</td><td>Tipologia dell'attività prenotata. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">denominazione</td><td>Denominazione o descrizione dell'attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a> associato alla prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a> assegnata alla prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione o data iniziale se ricorrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio della fascia prenotata. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine della fascia prenotata. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td><code>true</code> per ricorrenza settimanale, <code>false</code> per prenotazione singola. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se uno dei parametri viola le precondizioni. </td></tr>
   </table>
   </dd>
 </dl>
@@ -253,17 +364,23 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Confronta questa prenotazione con un'altra per definirne l'ordinamento naturale. </p>
-<p>L'ordinamento avviene cronologicamente per data, poi per ora di inizio, ora di fine e infine per id (per coerenza con equals).</p>
+<p>Confronta questa prenotazione con un'altra secondo l'ordinamento cronologico. </p>
+<p>Confronta in sequenza <code>data</code>, <code>oraInizio</code>, <code>oraFine</code> e infine <code>codice</code> per garantire coerenza totale con <code><a class="el" href="#afe9aae306c88eb471cee73dc261462de" title="Verifica l&#39;uguaglianza logica tra questa prenotazione e un altro oggetto.">equals(Object)</a></code>.</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>other != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato di entrambi gli oggetti rimane invariato.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Lo stato di entrambe le istanze rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>L'altra prenotazione con cui effettuare il confronto. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> da confrontare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Un valore negativo, zero o positivo se questa prenotazione precede, è uguale o segue other nell'ordinamento naturale. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Valore negativo, zero o positivo se questa prenotazione precede, coincide o segue <code>other</code> nell'ordinamento naturale. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NullPointerException</td><td>Se <code>other</code> è <code>null</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -282,15 +399,15 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Verifica l'uguaglianza tra questa prenotazione e un altro oggetto. </p>
-<p>Due istanze di <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a> sono considerate uguali se e solo se possiedono lo stesso identificativo univoco (id).</p>
+<p>Verifica l'uguaglianza logica tra questa prenotazione e un altro oggetto. </p>
+<p>Due istanze di <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> sono uguali se e solo se <code>obj</code> è non nullo, è un'istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> e possiede lo stesso <code>codice</code>.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto da confrontare con la prenotazione corrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto con cui confrontare l'istanza corrente. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se obj è un'istanza di <a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html">Prenotazione</a> con lo stesso id, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se <code>obj</code> è una <code><a class="el" href="class_segreteria_1_1_model_1_1_prenotazione.html" title="Rappresenta una prenotazione validata e immutabile di un&#39;aula per un docente.">Prenotazione</a></code> con lo stesso <code>codice</code>, <code>false</code> altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -309,8 +426,28 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'aula associata alla prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>L'istanza di <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> riservata dalla prenotazione. </dd></dl>
+<p>Restituisce l'aula assegnata alla prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> associata. </dd></dl>
+
+</div>
+</div>
+<a id="aa12673fc2975f0dd7a7b66c7caa68f94" name="aa12673fc2975f0dd7a7b66c7caa68f94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa12673fc2975f0dd7a7b66c7caa68f94">&#9670;&#160;</a></span>getCodice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String Segreteria.Model.Prenotazione.getCodice </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce il codice identificativo univoco della prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Codice normalizzato in maiuscolo. </dd></dl>
 
 </div>
 </div>
@@ -329,8 +466,8 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce la data della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>La data della prenotazione. </dd></dl>
+<p>Restituisce la data della prenotazione (o data di inizio se ricorrente). </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Data di riferimento della prenotazione. </dd></dl>
 
 </div>
 </div>
@@ -350,7 +487,7 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
 </div><div class="memdoc">
 
 <p>Restituisce la denominazione dell'attività prenotata. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>La denominazione dell'attività. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Denominazione dell'attività. </dd></dl>
 
 </div>
 </div>
@@ -369,28 +506,8 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce il docente associato alla prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>L'istanza di <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> titolare della prenotazione. </dd></dl>
-
-</div>
-</div>
-<a id="ac1327d937b91a190b0b972702872df50" name="ac1327d937b91a190b0b972702872df50"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac1327d937b91a190b0b972702872df50">&#9670;&#160;</a></span>getId()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int Segreteria.Model.Prenotazione.getId </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Restituisce l'identificativo univoco della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>L'ID numerico della prenotazione. </dd></dl>
+<p>Restituisce il docente titolare della prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code> associata. </dd></dl>
 
 </div>
 </div>
@@ -409,8 +526,8 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'orario di fine della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>L'ora di fine. </dd></dl>
+<p>Restituisce l'orario di fine della fascia prenotata. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Ora di fine. </dd></dl>
 
 </div>
 </div>
@@ -429,8 +546,8 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'orario di inizio della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>L'ora di inizio. </dd></dl>
+<p>Restituisce l'orario di inizio della fascia prenotata. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Ora di inizio. </dd></dl>
 
 </div>
 </div>
@@ -449,13 +566,34 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce la tipologia di attività della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il tipo di attività. </dd></dl>
+<p>Restituisce la tipologia dell'attività prenotata. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Tipo di attività. </dd></dl>
 
 </div>
 </div>
-<a id="a799b47c3f4aabdd8aa41b8b2ea718f63" name="a799b47c3f4aabdd8aa41b8b2ea718f63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a799b47c3f4aabdd8aa41b8b2ea718f63">&#9670;&#160;</a></span>isInCorso()</h2>
+<a id="a1f7f3526926fb9d89623188248afc07f" name="a1f7f3526926fb9d89623188248afc07f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f7f3526926fb9d89623188248afc07f">&#9670;&#160;</a></span>hashCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Segreteria.Model.Prenotazione.hashCode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcola il codice hash a partire dall'attributo immutabile <code>codice</code>. </p>
+<p>Coerente con <code><a class="el" href="#afe9aae306c88eb471cee73dc261462de" title="Verifica l&#39;uguaglianza logica tra questa prenotazione e un altro oggetto.">equals(Object)</a></code> per l'uso in collezioni basate su hash.</p>
+<dl class="section return"><dt>Restituisce</dt><dd>Valore hash basato su <code>codice</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a44769ab1a0ac33e810f303ab6f193976" name="a44769ab1a0ac33e810f303ab6f193976"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44769ab1a0ac33e810f303ab6f193976">&#9670;&#160;</a></span>isInCorso()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -463,22 +601,28 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
         <tr>
           <td class="memname">boolean Segreteria.Model.Prenotazione.isInCorso </td>
           <td>(</td>
-          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>adesso</em></span></td><td>)</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>adesso</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se la prenotazione è attualmente in corso rispetto all'istante indicato. </p>
-<p>Controlla se la data (o il giorno della settimana per le prenotazioni ricorrenti) corrisponde a quella corrente e se l'orario ricade nell'intervallo [oraInizio, oraFine).</p>
+<p>Verifica se la prenotazione è attivamente in corso nell'istante indicato. </p>
+<p>Controlla prima che il giorno di <code>adesso</code> corrisponda alla prenotazione (data esatta per le singole; giorno della settimana uguale o successivo a <code>this.data</code> per le ricorrenti) e poi che l'ora rientri nell'intervallo semiaperto <code></code>[oraInizio, oraFine).</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>adesso != null</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">adesso</td><td>Istante temporale di riferimento per la verifica. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adesso</td><td>Istante temporale di riferimento. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se la prenotazione è attiva nell'istante specificato, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la prenotazione è attiva nell'istante <code>adesso</code>, <code>false</code> altrimenti. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>adesso</code> è <code>null</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -497,13 +641,13 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Indica se la prenotazione è ricorrente. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>true se la prenotazione è ricorrente, false se è singola. </dd></dl>
+<p>Indica se la prenotazione ha ricorrenza settimanale. </p>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la prenotazione è ricorrente, <code>false</code> se è singola. </dd></dl>
 
 </div>
 </div>
-<a id="a5c3107a99ee1747d7f48f1af4db846d4" name="a5c3107a99ee1747d7f48f1af4db846d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c3107a99ee1747d7f48f1af4db846d4">&#9670;&#160;</a></span>isScaduta()</h2>
+<a id="a3ca7d9edd4dddeedc778cd978c9d916d" name="a3ca7d9edd4dddeedc778cd978c9d916d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ca7d9edd4dddeedc778cd978c9d916d">&#9670;&#160;</a></span>isScaduta()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -511,22 +655,28 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
         <tr>
           <td class="memname">boolean Segreteria.Model.Prenotazione.isScaduta </td>
           <td>(</td>
-          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>adesso</em></span></td><td>)</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>adesso</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se la prenotazione è già terminata rispetto all'istante indicato. </p>
-<p>Una prenotazione singola è considerata scaduta quando l'istante corrente supera la sua data e ora di fine; una prenotazione ricorrente non scade automaticamente.</p>
+<p>Verifica se la prenotazione singola risulta scaduta rispetto all'istante indicato. </p>
+<p>Le prenotazioni ricorrenti non scadono mai automaticamente (restituiscono <code>false</code>). Una prenotazione non ricorrente è scaduta quando <code>adesso</code> è strettamente successivo a <code>LocalDateTime.of</code>(this.data, this.oraFine).</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>adesso != null</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">adesso</td><td>Istante temporale di riferimento per la verifica. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adesso</td><td>Istante temporale di riferimento. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se la prenotazione è scaduta, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la prenotazione non ricorrente è terminata prima di <code>adesso</code>, <code>false</code> altrimenti. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>adesso</code> è <code>null</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -559,8 +709,8 @@ oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFi
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se questa prenotazione si sovrappone temporalmente a una fascia data. </p>
-<p>Valuta sia la sovrapposizione delle date (tenendo conto della ricorrenza settimanale di una o entrambe le fasce) sia l'intersezione degli intervalli orari [oraInizio, oraFine) e [inizio, fine).</p>
+<p>Verifica se questa prenotazione si sovrappone temporalmente a una fascia richiesta. </p>
+<p>Valuta la sovrapposizione delle date tenendo conto della ricorrenza settimanale (tra due serie ricorrenti sullo stesso giorno della settimana, tra una serie ricorrente e una data singola successiva o uguale sullo stesso giorno della settimana, oppure tra due date singole uguali) e verifica l'intersezione oraria <code>this.oraInizio</code> &lt; fine &amp;&amp; inizio &lt; this.oraFine.</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>data != null </dd>
 <dd>
 inizio != null &amp;&amp; fine != null &amp;&amp; inizio.isBefore(fine)</dd></dl>
@@ -569,11 +719,37 @@ inizio != null &amp;&amp; fine != null &amp;&amp; inizio.isBefore(fine)</dd></dl
     <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della fascia da confrontare. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">inizio</td><td>Orario di inizio della fascia da confrontare. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">fine</td><td>Orario di fine della fascia da confrontare. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>true se la fascia da confrontare è ricorrente, false altrimenti. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td><code>true</code> se la fascia da confrontare è ricorrente, <code>false</code> altrimenti. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se esiste una sovrapposizione temporale, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se esiste sovrapposizione di data e orario, <code>false</code> altrimenti. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>data</code> è <code>null</code> o se <code></code>[inizio, fine) non è valido. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6ee725d3fcbcd68a86ca7f36669f0853" name="a6ee725d3fcbcd68a86ca7f36669f0853"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ee725d3fcbcd68a86ca7f36669f0853">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String Segreteria.Model.Prenotazione.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce una rappresentazione testuale sintetica della prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Stringa contenente <code>codice</code>, <code>tipoAttivita</code>, <code>denominazione</code>, e-mail del docente, codice dell'aula, <code>data</code>, <code>oraInizio</code>, <code>oraFine</code> e stato <code>ricorrente</code>. </dd></dl>
 
 </div>
 </div>

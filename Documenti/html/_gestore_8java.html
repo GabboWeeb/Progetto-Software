@@ -125,6 +125,7 @@ Grafo delle dipendenze di inclusione per Gestore.java:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:Segreteria_2EService_2EGestore_3C_20K_2C_20T_20_3E" id="r_Segreteria_2EService_2EGestore_3C_20K_2C_20T_20_3E"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html">Segreteria.Service.Gestore&lt; K, T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contratto base per i servizi di archiviazione in memoria e persistenza.  <a href="interface_segreteria_1_1_service_1_1_gestore.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>
@@ -132,11 +133,11 @@ Package</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Interfaccia generica per i servizi di gestione delle entità di dominio. </p>
-<p>Definisce il contratto comune per le operazioni CRUD di base (lettura, ricerca, inserimento, rimozione) e per la sincronizzazione con lo strato di persistenza (salvataggio e caricamento).</p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">&lt;K&gt;</td><td>Tipo della chiave identificativa dell'entità (es. String, Integer). </td></tr>
-    <tr><td class="paramname">&lt;T&gt;</td><td>Tipo dell'entità gestita (es. Aula, Docente, Prenotazione).</td></tr>
+<p>Definisce il contratto base per la gestione in memoria e la sincronizzazione con il repository per le entità di tipo <code>T</code> identificate da una chiave di tipo <code>K</code>, secondo il paradigma Design by Contract.</p>
+<dl class="tparams"><dt>Parametri dei template</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">K</td><td>Tipo della chiave identificativa dell'entità (es. <code>String</code>). </td></tr>
+    <tr><td class="paramname">T</td><td>Tipo dell'entità gestita (es. <code>Aula</code>, <code>Docente</code>, <code>Prenotazione</code>).</td></tr>
   </table>
   </dd>
 </dl>

@@ -112,16 +112,49 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_controller_au
 </div><!--header-->
 <div class="contents">
 
-<p>Controller MVC per la gestione delle aule.  
+<p>Controller MVC per la gestione delle aule universitarie nella vista JavaFX.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import javafx.fxml.FXML;</code><br />
-<code>import java.net.URL;</code><br />
-<code>import java.util.ResourceBundle;</code><br />
-<code>import javafx.fxml.Initializable;</code><br />
-<code>import Segreteria.Model.Aula;</code><br />
+<div class="textblock"><code>import Segreteria.Model.Aula;</code><br />
 <code>import Segreteria.Service.GestioneAula;</code><br />
+<code>import Segreteria.Service.GestioneDocente;</code><br />
 <code>import Segreteria.Service.GestionePrenotazione;</code><br />
-<code>import java.util.List;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.net.URL;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.util.Locale;</code><br />
+<code>import java.util.Optional;</code><br />
+<code>import java.util.ResourceBundle;</code><br />
+<code>import javafx.animation.KeyFrame;</code><br />
+<code>import javafx.animation.Timeline;</code><br />
+<code>import javafx.application.Platform;</code><br />
+<code>import javafx.beans.property.SimpleObjectProperty;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.collections.ObservableList;</code><br />
+<code>import javafx.collections.transformation.FilteredList;</code><br />
+<code>import javafx.collections.transformation.SortedList;</code><br />
+<code>import javafx.event.ActionEvent;</code><br />
+<code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.fxml.Initializable;</code><br />
+<code>import javafx.geometry.Pos;</code><br />
+<code>import javafx.scene.Node;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.TableCell;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableView;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.input.KeyCode;</code><br />
+<code>import javafx.scene.input.KeyEvent;</code><br />
+<code>import javafx.util.Duration;</code><br />
+<code>import javafx.util.StringConverter;</code><br />
+<code>import javafx.util.converter.DefaultStringConverter;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Grafo delle dipendenze di inclusione per ControllerAula.java:</div>
 <div class="dyncontent">
@@ -132,19 +165,24 @@ Grafo delle dipendenze di inclusione per ControllerAula.java:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:Segreteria_2EUI_2EController_2EControllerAula" id="r_Segreteria_2EUI_2EController_2EControllerAula"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html">Segreteria.UI.Controller.ControllerAula</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Controller</a> JavaFX per la visualizzazione, ricerca e manutenzione delle aule.  <a href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>
 <tr class="memitem:Segreteria_2EUI_2EController" id="r_Segreteria_2EUI_2EController"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Segreteria.UI.Controller</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Controller MVC per la gestione delle aule. </p>
-<p>Coordina le interazioni tra la vista ViewAula e i servizi GestioneAula e GestionePrenotazione, gestendo caricamento, ricerca, inserimento, modifica ed eliminazione (con controllo delle prenotazioni associate) delle aule universitarie.</p>
+<div class="textblock"><p>Controller MVC per la gestione delle aule universitarie nella vista JavaFX. </p>
+<p>Coordina l'interfaccia utente <code>Aule.fxml</code> con i servizi <code>GestioneAula</code>, <code>GestioneDocente</code> e <code>GestionePrenotazione</code> secondo il paradigma Design by Contract: gestisce inizializzazione della tabella, orologio live, ricerca con filtro su campi e capienza minima, inserimento in testa con bozza editabile, modifica inline delle righe esistenti ed eliminazione con rimozione in cascata delle prenotazioni associate.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>gestoreAule != null </dd>
 <dd>
-gestorePrenotazioni != null</dd></dl>
-<dl class="section date"><dt>Data</dt><dd>Dicembre 05, 2026 </dd></dl>
-<dl class="section version"><dt>Versione</dt><dd>1.0 </dd></dl>
+gestoreDocenti != null </dd>
+<dd>
+gestorePrenotazioni != null </dd>
+<dd>
+rigaNuova == null || (bozzaNome != null &amp;&amp; bozzaEdificio != null &amp;&amp; bozzaPiano != null &amp;&amp; bozzaCapienza &gt;= 0)</dd></dl>
+<dl class="section date"><dt>Data</dt><dd>Dicembre 09, 2026 </dd></dl>
+<dl class="section version"><dt>Versione</dt><dd>1.7 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

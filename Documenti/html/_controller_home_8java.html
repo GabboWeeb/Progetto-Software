@@ -112,14 +112,51 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_controller_ho
 </div><!--header-->
 <div class="contents">
 
-<p>Controller MVC per la schermata principale (Home) dell'applicazione.  
+<p>Controller MVC per la schermata principale (Home) della dashboard JavaFX.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import Segreteria.Service.GestioneAula;</code><br />
+<div class="textblock"><code>import Segreteria.Model.Aula;</code><br />
+<code>import Segreteria.Model.Prenotazione;</code><br />
+<code>import Segreteria.Service.GestioneAula;</code><br />
 <code>import Segreteria.Service.GestioneDocente;</code><br />
 <code>import Segreteria.Service.GestionePrenotazione;</code><br />
+<code>import java.io.IOException;</code><br />
 <code>import java.net.URL;</code><br />
+<code>import java.time.DayOfWeek;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.util.Collections;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Locale;</code><br />
 <code>import java.util.ResourceBundle;</code><br />
+<code>import java.util.Set;</code><br />
+<code>import java.util.stream.Collectors;</code><br />
+<code>import javafx.animation.KeyFrame;</code><br />
+<code>import javafx.animation.Timeline;</code><br />
+<code>import javafx.application.Platform;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.collections.ObservableList;</code><br />
+<code>import javafx.collections.transformation.FilteredList;</code><br />
+<code>import javafx.collections.transformation.SortedList;</code><br />
+<code>import javafx.event.ActionEvent;</code><br />
+<code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
 <code>import javafx.fxml.Initializable;</code><br />
+<code>import javafx.geometry.Pos;</code><br />
+<code>import javafx.scene.Node;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.TableCell;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableView;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.input.KeyEvent;</code><br />
+<code>import javafx.util.Duration;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Grafo delle dipendenze di inclusione per ControllerHome.java:</div>
 <div class="dyncontent">
@@ -130,21 +167,24 @@ Grafo delle dipendenze di inclusione per ControllerHome.java:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:Segreteria_2EUI_2EController_2EControllerHome" id="r_Segreteria_2EUI_2EController_2EControllerHome"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_home.html">Segreteria.UI.Controller.ControllerHome</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Controller</a> JavaFX per la dashboard principale e il monitoraggio delle prenotazioni attive.  <a href="class_segreteria_1_1_u_i_1_1_controller_1_1_controller_home.html#details">Continua...</a><br /></td></tr>
+<tr class="memitem:Segreteria_2EUI_2EController_2EControllerHome_2EAzionePostCaricamentoController" id="r_Segreteria_2EUI_2EController_2EControllerHome_2EAzionePostCaricamentoController"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_u_i_1_1_controller_1_1_controller_home_1_1_azione_post_caricamento_controller.html">Segreteria.UI.Controller.ControllerHome.AzionePostCaricamentoController</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback invocata sul controller di destinazione dopo il caricamento della vista FXML.  <a href="interface_segreteria_1_1_u_i_1_1_controller_1_1_controller_home_1_1_azione_post_caricamento_controller.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>
 <tr class="memitem:Segreteria_2EUI_2EController" id="r_Segreteria_2EUI_2EController"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespace_segreteria_1_1_u_i_1_1_controller.html">Segreteria.UI.Controller</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Controller MVC per la schermata principale (Home) dell'applicazione. </p>
-<p>Coordina l'avvio dell'interfaccia grafica tramite ViewHome, gestisce la pulizia delle prenotazioni scadute, il caricamento e la ricerca delle prenotazioni attualmente in corso, e la navigazione verso le sezioni e i form di gestione di docenti, aule e prenotazioni.</p>
+<div class="textblock"><p>Controller MVC per la schermata principale (Home) della dashboard JavaFX. </p>
+<p>Coordina la vista <code>Home.fxml</code> con i servizi <code>GestioneDocente</code>, <code>GestioneAula</code> e <code>GestionePrenotazione</code> secondo il paradigma Design by Contract: gestisce la pulizia delle prenotazioni scadute, il caricamento e la sincronizzazione periodica delle prenotazioni attualmente in corso, il filtro di ricerca, l'aggiornamento dei contatori statistici nella dashboard e la navigazione verso le altre viste o l'inserimento rapido di nuove entità.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>gestoreDocenti != null </dd>
 <dd>
 gestoreAule != null </dd>
 <dd>
 gestorePrenotazioni != null</dd></dl>
 <dl class="section date"><dt>Data</dt><dd>Dicembre 05, 2026 </dd></dl>
-<dl class="section version"><dt>Versione</dt><dd>1.0 </dd></dl>
+<dl class="section version"><dt>Versione</dt><dd>1.6 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

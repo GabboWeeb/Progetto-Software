@@ -112,12 +112,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestione_doce
 </div><!--header-->
 <div class="contents">
 
-<p>Servizio per la gestione dei docenti.  
+<p>Servizio di dominio per la gestione dei docenti universitari.  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import Segreteria.Model.Docente;</code><br />
 <code>import Segreteria.Repository.Repository;</code><br />
+<code>import Segreteria.Repository.RepositoryFactory;</code><br />
+<code>import java.util.ArrayList;</code><br />
 <code>import java.util.List;</code><br />
+<code>import java.util.Locale;</code><br />
 <code>import java.util.Map;</code><br />
+<code>import java.util.TreeMap;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Grafo delle dipendenze di inclusione per GestioneDocente.java:</div>
 <div class="dyncontent">
@@ -128,19 +132,22 @@ Grafo delle dipendenze di inclusione per GestioneDocente.java:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:Segreteria_2EService_2EGestioneDocente" id="r_Segreteria_2EService_2EGestioneDocente"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_segreteria_1_1_service_1_1_gestione_docente.html">Segreteria.Service.GestioneDocente</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementa <code><a class="el" href="interface_segreteria_1_1_service_1_1_gestore_modificabile.html" title="Estende Gestore aggiungendo il supporto all&#39;aggiornamento di entità esistenti.">GestoreModificabile</a></code> per le entità <code><a class="el" href="class_segreteria_1_1_model_1_1_docente.html" title="Rappresenta un docente con e-mail univoca, nome e cognome validati.">Docente</a></code>.  <a href="class_segreteria_1_1_service_1_1_gestione_docente.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>
 <tr class="memitem:Segreteria_2EService" id="r_Segreteria_2EService"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespace_segreteria_1_1_service.html">Segreteria.Service</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Servizio per la gestione dei docenti. </p>
-<p>Implementa la logica di business relativa ai docenti: mantenimento dell'archivio in memoria, validazione e standardizzazione dei dati anagrafici e dell'indirizzo email, ricerche per cognome o email, e coordinamento della persistenza tramite il repository configurato.</p>
+<div class="textblock"><p>Servizio di dominio per la gestione dei docenti universitari. </p>
+<p>Coordina la logica applicativa sulle istanze di <code>Docente</code> secondo il paradigma Design by Contract: mantiene l'archivio ordinato in memoria tramite <code>TreeMap</code> indicizzato per e-mail normalizzata in minuscolo, standardizza i campi anagrafici (<code>nome</code> e <code>cognome</code>), verifica l'unicità dell'indirizzo e-mail e sincronizza lo stato con il <code>Repository</code> dedicato.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>docenti != null </dd>
 <dd>
-repository != null</dd></dl>
-<dl class="section date"><dt>Data</dt><dd>Dicembre 05, 2026 </dd></dl>
-<dl class="section version"><dt>Versione</dt><dd>1.0 </dd></dl>
+repository != null </dd>
+<dd>
+Tutte le chiavi in <code>docenti</code> corrispondono a <code>docente.getEmail()</code>.trim().toLowerCase().</dd></dl>
+<dl class="section date"><dt>Data</dt><dd>Dicembre 07, 2026 </dd></dl>
+<dl class="section version"><dt>Versione</dt><dd>1.1 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

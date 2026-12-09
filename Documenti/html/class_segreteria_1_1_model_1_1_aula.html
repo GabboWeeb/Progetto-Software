@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_segreter
   <div class="headertitle"><div class="title">Riferimenti per la classe Segreteria.Model.Aula</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Rappresenta un'aula fisica con codice univoco e capienza positiva.  
+ <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per Segreteria.Model.Aula</div>
 <div class="dyncontent">
@@ -126,34 +129,100 @@ Diagramma di collaborazione per Segreteria.Model.Aula:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
+<tr class="memitem:a45039ae37f0a11e384015403786cb43e" id="r_a45039ae37f0a11e384015403786cb43e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a45039ae37f0a11e384015403786cb43e">Aula</a> (String nome, String edificio, String piano, int capienza)</td></tr>
+<tr class="memdesc:a45039ae37f0a11e384015403786cb43e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> generando automaticamente il codice univoco.  <br /></td></tr>
 <tr class="memitem:aff19f02fccce24a3826f3919da3ef9d2" id="r_aff19f02fccce24a3826f3919da3ef9d2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aff19f02fccce24a3826f3919da3ef9d2">Aula</a> (String codice, String nome, String edificio, String piano, int capienza)</td></tr>
-<tr class="memdesc:aff19f02fccce24a3826f3919da3ef9d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a>.  <br /></td></tr>
+<tr class="memdesc:aff19f02fccce24a3826f3919da3ef9d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> con codice identificativo esplicito.  <br /></td></tr>
 <tr class="memitem:ad47c4b9c5d016ec8d3de252220b74509" id="r_ad47c4b9c5d016ec8d3de252220b74509"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ad47c4b9c5d016ec8d3de252220b74509">getCodice</a> ()</td></tr>
-<tr class="memdesc:ad47c4b9c5d016ec8d3de252220b74509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice identificativo dell'aula.  <br /></td></tr>
+<tr class="memdesc:ad47c4b9c5d016ec8d3de252220b74509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice identificativo univoco dell'aula.  <br /></td></tr>
 <tr class="memitem:a25bdf8f9a5d707f03c10bba04b400527" id="r_a25bdf8f9a5d707f03c10bba04b400527"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a25bdf8f9a5d707f03c10bba04b400527">getNome</a> ()</td></tr>
-<tr class="memdesc:a25bdf8f9a5d707f03c10bba04b400527"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il nome dell'aula.  <br /></td></tr>
+<tr class="memdesc:a25bdf8f9a5d707f03c10bba04b400527"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la denominazione dell'aula.  <br /></td></tr>
 <tr class="memitem:ad05ea09b1c380c931d1a932dbad9032d" id="r_ad05ea09b1c380c931d1a932dbad9032d"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ad05ea09b1c380c931d1a932dbad9032d">getEdificio</a> ()</td></tr>
 <tr class="memdesc:ad05ea09b1c380c931d1a932dbad9032d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'edificio in cui si trova l'aula.  <br /></td></tr>
 <tr class="memitem:ab3e1d769381d3bdbe5e17b529d73e418" id="r_ab3e1d769381d3bdbe5e17b529d73e418"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ab3e1d769381d3bdbe5e17b529d73e418">getPiano</a> ()</td></tr>
-<tr class="memdesc:ab3e1d769381d3bdbe5e17b529d73e418"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il piano in cui si trova l'aula.  <br /></td></tr>
+<tr class="memdesc:ab3e1d769381d3bdbe5e17b529d73e418"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il piano in cui è situata l'aula.  <br /></td></tr>
 <tr class="memitem:a926abd2098a3fa0c57e275c059f4cadd" id="r_a926abd2098a3fa0c57e275c059f4cadd"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a926abd2098a3fa0c57e275c059f4cadd">getCapienza</a> ()</td></tr>
 <tr class="memdesc:a926abd2098a3fa0c57e275c059f4cadd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la capienza massima dell'aula.  <br /></td></tr>
 <tr class="memitem:a0343efd691873931346b89bc1b56237b" id="r_a0343efd691873931346b89bc1b56237b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0343efd691873931346b89bc1b56237b">setNome</a> (String nome)</td></tr>
-<tr class="memdesc:a0343efd691873931346b89bc1b56237b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta un nuovo nome per l'aula.  <br /></td></tr>
+<tr class="memdesc:a0343efd691873931346b89bc1b56237b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la denominazione dell'aula previa validazione.  <br /></td></tr>
 <tr class="memitem:aa53f2fffbc6ec17ef4fc0451747375d0" id="r_aa53f2fffbc6ec17ef4fc0451747375d0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa53f2fffbc6ec17ef4fc0451747375d0">setEdificio</a> (String edificio)</td></tr>
-<tr class="memdesc:aa53f2fffbc6ec17ef4fc0451747375d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta un nuovo edificio per l'aula.  <br /></td></tr>
+<tr class="memdesc:aa53f2fffbc6ec17ef4fc0451747375d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna l'edificio dell'aula previa validazione.  <br /></td></tr>
 <tr class="memitem:ad80d3c2fe52d433f856074fbcdf57d2e" id="r_ad80d3c2fe52d433f856074fbcdf57d2e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad80d3c2fe52d433f856074fbcdf57d2e">setPiano</a> (String piano)</td></tr>
-<tr class="memdesc:ad80d3c2fe52d433f856074fbcdf57d2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta un nuovo piano per l'aula.  <br /></td></tr>
+<tr class="memdesc:ad80d3c2fe52d433f856074fbcdf57d2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il piano dell'aula previa validazione.  <br /></td></tr>
 <tr class="memitem:a8cf63f4a5822c0fb2f3794a77d088d49" id="r_a8cf63f4a5822c0fb2f3794a77d088d49"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8cf63f4a5822c0fb2f3794a77d088d49">setCapienza</a> (int capienza)</td></tr>
-<tr class="memdesc:a8cf63f4a5822c0fb2f3794a77d088d49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta una nuova capienza per l'aula.  <br /></td></tr>
+<tr class="memdesc:a8cf63f4a5822c0fb2f3794a77d088d49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la capienza massima dell'aula previa validazione.  <br /></td></tr>
 <tr class="memitem:ad8fc4554308c16c2a4ab7d89751d327a" id="r_ad8fc4554308c16c2a4ab7d89751d327a"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ad8fc4554308c16c2a4ab7d89751d327a">equals</a> (Object obj)</td></tr>
-<tr class="memdesc:ad8fc4554308c16c2a4ab7d89751d327a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica l'uguaglianza tra questa aula e un altro oggetto.  <br /></td></tr>
-<tr class="memitem:abd3952ddd4d27db56b18dfeb82928f45" id="r_abd3952ddd4d27db56b18dfeb82928f45"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#abd3952ddd4d27db56b18dfeb82928f45">compareTo</a> (<a class="el" href="#aff19f02fccce24a3826f3919da3ef9d2">Aula</a> other)</td></tr>
-<tr class="memdesc:abd3952ddd4d27db56b18dfeb82928f45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questa aula con un'altra per definirne l'ordinamento naturale.  <br /></td></tr>
+<tr class="memdesc:ad8fc4554308c16c2a4ab7d89751d327a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questa istanza con un altro oggetto per verificarne l'uguaglianza logica.  <br /></td></tr>
+<tr class="memitem:a2fb7cbd923a108bc159e9a6413876d4a" id="r_a2fb7cbd923a108bc159e9a6413876d4a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2fb7cbd923a108bc159e9a6413876d4a">hashCode</a> ()</td></tr>
+<tr class="memdesc:a2fb7cbd923a108bc159e9a6413876d4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice hash calcolato sul campo immutabile <code>codice</code>.  <br /></td></tr>
+<tr class="memitem:abd3952ddd4d27db56b18dfeb82928f45" id="r_abd3952ddd4d27db56b18dfeb82928f45"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#abd3952ddd4d27db56b18dfeb82928f45">compareTo</a> (<a class="el" href="#a45039ae37f0a11e384015403786cb43e">Aula</a> other)</td></tr>
+<tr class="memdesc:abd3952ddd4d27db56b18dfeb82928f45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questa aula con un'altra secondo l'ordinamento naturale sul <code>codice</code>.  <br /></td></tr>
+<tr class="memitem:ab9d6ce58875de78ea726e5c950805ab6" id="r_ab9d6ce58875de78ea726e5c950805ab6"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ab9d6ce58875de78ea726e5c950805ab6">toString</a> ()</td></tr>
+<tr class="memdesc:ab9d6ce58875de78ea726e5c950805ab6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una rappresentazione testuale leggibile dell'istanza.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Rappresenta un'aula fisica con codice univoco e capienza positiva. </p>
+<p>Garantisce che ogni istanza rispetti i vincoli di dominio fin dalla costruzione e durante le successive modifiche tramite setter. L'uguaglianza (<code>equals</code>), l'hash (<code>hashCode</code>) e l'ordinamento (<code>compareTo</code>) sono basati esclusivamente su <code>codice</code> normalizzato in maiuscolo. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a id="a45039ae37f0a11e384015403786cb43e" name="a45039ae37f0a11e384015403786cb43e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45039ae37f0a11e384015403786cb43e">&#9670;&#160;</a></span>Aula() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Segreteria.Model.Aula.Aula </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>piano</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienza</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Costruisce una nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> generando automaticamente il codice univoco. </p>
+<p>Genera un codice tramite <code>generaCodice()</code> e delega l'inizializzazione e la validazione di tutti i campi al costruttore <code><a class="el" href="#aff19f02fccce24a3826f3919da3ef9d2" title="Costruisce una nuova istanza di Aula con codice identificativo esplicito.">Aula(String, String, String, String, int)</a></code>.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.trim().isEmpty() </dd>
+<dd>
+edificio != null &amp;&amp; !edificio.trim().isEmpty() </dd>
+<dd>
+piano != null &amp;&amp; !piano.trim().isEmpty() </dd>
+<dd>
+capienza &gt; 0 </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Viene creata un'istanza valida di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> con codice <code>AUL-XXXXXXXX</code> e campi ripuliti.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Denominazione dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio di appartenenza dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano in cui è ubicata l'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Capienza massima dell'aula (deve essere maggiore di zero). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>nome</code>, <code>edificio</code> o <code>piano</code> sono <code>null</code> o vuoti, oppure se <code>capienza</code> è minore o uguale a zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aff19f02fccce24a3826f3919da3ef9d2" name="aff19f02fccce24a3826f3919da3ef9d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff19f02fccce24a3826f3919da3ef9d2">&#9670;&#160;</a></span>Aula()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aff19f02fccce24a3826f3919da3ef9d2">&#9670;&#160;</a></span>Aula() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -186,25 +255,31 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruttore della classe <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a>. </p>
-<p>Inizializza una nuova istanza di <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> con i valori già validati e standardizzati dal livello di servizio (GestioneAula).</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>codice != null &amp;&amp; !codice.isEmpty() </dd>
+<p>Costruisce una nuova istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> con codice identificativo esplicito. </p>
+<p>Valida e ripulisce dagli spazi perimetrali tutti i campi testuali, converte <code>codice</code> in maiuscolo e verifica che <code>capienza</code> sia strettamente positiva. Indicato per il caricamento da repository o per assegnare un codice noto.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>codice != null &amp;&amp; !codice.trim().isEmpty() </dd>
 <dd>
-nome != null &amp;&amp; !nome.isEmpty() </dd>
+nome != null &amp;&amp; !nome.trim().isEmpty() </dd>
 <dd>
-edificio != null &amp;&amp; !edificio.isEmpty() </dd>
+edificio != null &amp;&amp; !edificio.trim().isEmpty() </dd>
 <dd>
-piano != null &amp;&amp; !piano.isEmpty() </dd>
+piano != null &amp;&amp; !piano.trim().isEmpty() </dd>
 <dd>
 capienza &gt; 0 </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Tutti gli attributi dell'aula sono inizializzati con i parametri forniti.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Tutti gli attributi sono inizializzati nel rispetto degli invarianti di classe.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice identificativo univoco e immutabile dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice identificativo dell'aula (normalizzato in maiuscolo). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Denominazione dell'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio in cui è situata l'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano dell'edificio in cui si trova l'aula. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Numero massimo di posti disponibili nell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio di appartenenza dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano in cui è ubicata l'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Capienza massima dell'aula (deve essere maggiore di zero). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se uno dei campi testuali è <code>null</code> o vuoto/blank, oppure se <code>capienza</code> è minore o uguale a zero. </td></tr>
   </table>
   </dd>
 </dl>
@@ -221,22 +296,28 @@ capienza &gt; 0 </dd></dl>
         <tr>
           <td class="memname">int Segreteria.Model.Aula.compareTo </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#aff19f02fccce24a3826f3919da3ef9d2">Aula</a></td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a45039ae37f0a11e384015403786cb43e">Aula</a></td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Confronta questa aula con un'altra per definirne l'ordinamento naturale. </p>
-<p>L'ordinamento avviene confrontando in maniera lessicografica il codice identificativo (o il nome, in base alla specifica di visualizzazione).</p>
+<p>Confronta questa aula con un'altra secondo l'ordinamento naturale sul <code>codice</code>. </p>
+<p>Esegue un confronto lessicografico standard tra <code>this.codice</code> e <code>other.codice</code>, risultando coerente con <code><a class="el" href="#ad8fc4554308c16c2a4ab7d89751d327a" title="Confronta questa istanza con un altro oggetto per verificarne l&#39;uguaglianza logica.">equals(Object)</a></code>.</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>other != null</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>L'altra aula con cui effettuare il confronto. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>Istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> da confrontare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Un valore negativo, zero o positivo se questa aula precede, è uguale o segue other nell'ordinamento naturale. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Valore negativo, zero o positivo se questa aula precede, coincide o segue <code>other</code> nell'ordinamento per codice. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NullPointerException</td><td>Se <code>other</code> è <code>null</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -255,15 +336,15 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica l'uguaglianza tra questa aula e un altro oggetto. </p>
-<p>Due istanze di <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> sono considerate uguali se e solo se possiedono lo stesso codice identificativo (case-insensitive o esatto in base alla standardizzazione).</p>
+<p>Confronta questa istanza con un altro oggetto per verificarne l'uguaglianza logica. </p>
+<p>Due oggetti <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> sono uguali se e solo se <code>obj</code> è non nullo, è un'istanza di <code><a class="el" href="class_segreteria_1_1_model_1_1_aula.html" title="Rappresenta un&#39;aula fisica con codice univoco e capienza positiva.">Aula</a></code> e ha lo stesso <code>codice</code>.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto da confrontare con l'aula corrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto con cui confrontare l'istanza corrente. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se obj è un'istanza di <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> con lo stesso codice, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se <code>obj</code> rappresenta un'aula con lo stesso <code>codice</code>, <code>false</code> altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -283,7 +364,7 @@ capienza &gt; 0 </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce la capienza massima dell'aula. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il numero di posti disponibili. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Numero massimo di posti disponibili (&gt; 0). </dd></dl>
 
 </div>
 </div>
@@ -302,8 +383,8 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce il codice identificativo dell'aula. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il codice univoco dell'aula. </dd></dl>
+<p>Restituisce il codice identificativo univoco dell'aula. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Codice normalizzato in maiuscolo dell'aula. </dd></dl>
 
 </div>
 </div>
@@ -323,7 +404,7 @@ capienza &gt; 0 </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce l'edificio in cui si trova l'aula. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il nome o codice dell'edificio. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Edificio corrente dell'aula. </dd></dl>
 
 </div>
 </div>
@@ -342,8 +423,8 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce il nome dell'aula. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il nome dell'aula. </dd></dl>
+<p>Restituisce la denominazione dell'aula. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Nome corrente dell'aula. </dd></dl>
 
 </div>
 </div>
@@ -362,8 +443,29 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce il piano in cui si trova l'aula. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Il piano dell'aula. </dd></dl>
+<p>Restituisce il piano in cui è situata l'aula. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Piano corrente dell'aula. </dd></dl>
+
+</div>
+</div>
+<a id="a2fb7cbd923a108bc159e9a6413876d4a" name="a2fb7cbd923a108bc159e9a6413876d4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fb7cbd923a108bc159e9a6413876d4a">&#9670;&#160;</a></span>hashCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Segreteria.Model.Aula.hashCode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce il codice hash calcolato sul campo immutabile <code>codice</code>. </p>
+<p>Coerente con <code><a class="el" href="#ad8fc4554308c16c2a4ab7d89751d327a" title="Confronta questa istanza con un altro oggetto per verificarne l&#39;uguaglianza logica.">equals(Object)</a></code> per l'uso in collezioni basate su hash (come <code>HashMap</code> o <code>HashSet</code>).</p>
+<dl class="section return"><dt>Restituisce</dt><dd>Valore hash associato a <code>codice</code>. </dd></dl>
 
 </div>
 </div>
@@ -382,11 +484,18 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Imposta una nuova capienza per l'aula. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>capienza &gt; 0</dd></dl>
+<p>Aggiorna la capienza massima dell'aula previa validazione. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>capienza &gt; 0 </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.capienza</code> è aggiornata con <code>capienza</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Nuova capienza massima dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Nuova capienza massima (deve essere maggiore di zero). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>capienza</code> è minore o uguale a zero. </td></tr>
   </table>
   </dd>
 </dl>
@@ -408,11 +517,18 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Imposta un nuovo edificio per l'aula. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>edificio != null &amp;&amp; !edificio.isEmpty()</dd></dl>
+<p>Aggiorna l'edificio dell'aula previa validazione. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>edificio != null &amp;&amp; !edificio.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.edificio</code> è aggiornato con <code>edificio.trim()</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Nuovo edificio dell'aula. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>edificio</code> è <code>null</code> o vuoto/blank. </td></tr>
   </table>
   </dd>
 </dl>
@@ -434,11 +550,18 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Imposta un nuovo nome per l'aula. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.isEmpty()</dd></dl>
+<p>Aggiorna la denominazione dell'aula previa validazione. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>nome != null &amp;&amp; !nome.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.nome</code> è aggiornato con <code>nome.trim()</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nuovo nome dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nuova denominazione dell'aula. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>nome</code> è <code>null</code> o vuoto/blank. </td></tr>
   </table>
   </dd>
 </dl>
@@ -460,14 +583,41 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Imposta un nuovo piano per l'aula. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>piano != null &amp;&amp; !piano.isEmpty()</dd></dl>
+<p>Aggiorna il piano dell'aula previa validazione. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>piano != null &amp;&amp; !piano.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><code>this.piano</code> è aggiornato con <code>piano.trim()</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Nuovo piano dell'aula. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se <code>piano</code> è <code>null</code> o vuoto/blank. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab9d6ce58875de78ea726e5c950805ab6" name="ab9d6ce58875de78ea726e5c950805ab6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9d6ce58875de78ea726e5c950805ab6">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String Segreteria.Model.Aula.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce una rappresentazione testuale leggibile dell'istanza. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Stringa formattata contenente <code>codice</code>, <code>nome</code>, <code>edificio</code>, <code>piano</code> e <code>capienza</code>. </dd></dl>
 
 </div>
 </div>

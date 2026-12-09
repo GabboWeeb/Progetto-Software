@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interface_segr
   <div class="headertitle"><div class="title">Template per l'interfaccia Segreteria.Service.GestoreModificabile&lt; K, T &gt;</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Estende <code><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html" title="Contratto base per i servizi di archiviazione in memoria e persistenza.">Gestore</a></code> aggiungendo il supporto all'aggiornamento di entità esistenti.  
+ <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per Segreteria.Service.GestoreModificabile&lt; K, T &gt;</div>
 <div class="dyncontent">
@@ -129,20 +132,27 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:ad0aa9ed469b722b842b4c2a2996fa690" id="r_ad0aa9ed469b722b842b4c2a2996fa690"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ad0aa9ed469b722b842b4c2a2996fa690">modifica</a> (T elemento)</td></tr>
 <tr class="memdesc:ad0aa9ed469b722b842b4c2a2996fa690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'entità già presente nell'archivio.  <br /></td></tr>
 <tr class="inherit_header pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td colspan="2">Membri pubblici ereditati da <a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html">Segreteria.Service.Gestore&lt; K, T &gt;</a></td></tr>
-<tr class="memitem:ad665f2bf2c23b825e50495aac9b2f238 pub_methods_interface_segreteria_1_1_service_1_1_gestore" id="r_ad665f2bf2c23b825e50495aac9b2f238"><td class="memItemLeft">List&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html#ad665f2bf2c23b825e50495aac9b2f238">getTutti</a> ()</td></tr>
-<tr class="memdesc:ad665f2bf2c23b825e50495aac9b2f238 pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo delle entità gestite.  <br /></td></tr>
-<tr class="memitem:ac4f321ff6ea7bd0b68a997f693945e05 pub_methods_interface_segreteria_1_1_service_1_1_gestore" id="r_ac4f321ff6ea7bd0b68a997f693945e05"><td class="memItemLeft">List&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html#ac4f321ff6ea7bd0b68a997f693945e05">cerca</a> (String testo)</td></tr>
-<tr class="memdesc:ac4f321ff6ea7bd0b68a997f693945e05 pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le entità corrispondenti al criterio testuale fornito.  <br /></td></tr>
 <tr class="memitem:a808676f2e11d80a7b639858fd048a3b8 pub_methods_interface_segreteria_1_1_service_1_1_gestore" id="r_a808676f2e11d80a7b639858fd048a3b8"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html#a808676f2e11d80a7b639858fd048a3b8">aggiungi</a> (T elemento)</td></tr>
-<tr class="memdesc:a808676f2e11d80a7b639858fd048a3b8 pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiunge una nuova entità all'archivio.  <br /></td></tr>
+<tr class="memdesc:a808676f2e11d80a7b639858fd048a3b8 pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce una nuova entità nell'archivio se non già presente.  <br /></td></tr>
 <tr class="memitem:ada7959f07b2c0b1f6634f7eb916b9454 pub_methods_interface_segreteria_1_1_service_1_1_gestore" id="r_ada7959f07b2c0b1f6634f7eb916b9454"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html#ada7959f07b2c0b1f6634f7eb916b9454">rimuovi</a> (K id)</td></tr>
-<tr class="memdesc:ada7959f07b2c0b1f6634f7eb916b9454 pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove dall'archivio l'entità identificata dalla chiave fornita.  <br /></td></tr>
+<tr class="memdesc:ada7959f07b2c0b1f6634f7eb916b9454 pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove dall'archivio l'entità associata alla chiave indicata.  <br /></td></tr>
+<tr class="memitem:ad665f2bf2c23b825e50495aac9b2f238 pub_methods_interface_segreteria_1_1_service_1_1_gestore" id="r_ad665f2bf2c23b825e50495aac9b2f238"><td class="memItemLeft">List&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html#ad665f2bf2c23b825e50495aac9b2f238">getTutti</a> ()</td></tr>
+<tr class="memdesc:ad665f2bf2c23b825e50495aac9b2f238 pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce tutte le entità attualmente presenti nell'archivio.  <br /></td></tr>
 <tr class="memitem:a291e836805a5de54889aba35175c33eb pub_methods_interface_segreteria_1_1_service_1_1_gestore" id="r_a291e836805a5de54889aba35175c33eb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html#a291e836805a5de54889aba35175c33eb">salva</a> ()</td></tr>
-<tr class="memdesc:a291e836805a5de54889aba35175c33eb pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persiste lo stato corrente dell'archivio sul repository associato.  <br /></td></tr>
+<tr class="memdesc:a291e836805a5de54889aba35175c33eb pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persiste sul repository lo stato corrente dell'archivio in memoria.  <br /></td></tr>
 <tr class="memitem:a539e77b880a96904376379e3705e8d3e pub_methods_interface_segreteria_1_1_service_1_1_gestore" id="r_a539e77b880a96904376379e3705e8d3e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html#a539e77b880a96904376379e3705e8d3e">carica</a> ()</td></tr>
-<tr class="memdesc:a539e77b880a96904376379e3705e8d3e pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica le entità dal repository associato nell'archivio in memoria.  <br /></td></tr>
+<tr class="memdesc:a539e77b880a96904376379e3705e8d3e pub_methods_interface_segreteria_1_1_service_1_1_gestore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica nell'archivio in memoria le entità salvate sul repository.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Estende <code><a class="el" href="interface_segreteria_1_1_service_1_1_gestore.html" title="Contratto base per i servizi di archiviazione in memoria e persistenza.">Gestore</a></code> aggiungendo il supporto all'aggiornamento di entità esistenti. </p>
+<dl class="tparams"><dt>Parametri dei template</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">K</td><td>Tipo della chiave identificativa. </td></tr>
+    <tr><td class="paramname">T</td><td>Tipo dell'entità di dominio modificabile. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
 <a id="ad0aa9ed469b722b842b4c2a2996fa690" name="ad0aa9ed469b722b842b4c2a2996fa690"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad0aa9ed469b722b842b4c2a2996fa690">&#9670;&#160;</a></span>modifica()</h2>
 
@@ -159,16 +169,19 @@ Membri pubblici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Aggiorna i dati di un'entità già presente nell'archivio. </p>
-<p>Sostituisce l'entità esistente corrispondente all'identificativo di elemento con la nuova istanza fornita, mantenendo invariata la dimensione complessiva dell'archivio.</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>elemento != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se l'operazione ha successo, l'archivio contiene i dati aggiornati di elemento e il numero totale di entità rimane invariato.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se l'entità identificata da <code>elemento</code> è presente nell'archivio: i suoi attributi mutabili risultano aggiornati, la dimensione dell'archivio rimane invariata, lo stato persistente è allineato e il metodo restituisce <code>true</code>. </dd>
+<dd>
+Se l'entità non è presente nell'archivio: l'archivio e la persistenza rimangono invariati e il metodo restituisce <code>false</code>.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">elemento</td><td>Entità contenente i dati aggiornati da sostituire in archivio. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">elemento</td><td>Entità contenente l'identificativo esistente e i nuovi valori. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se l'entità è stata trovata e aggiornata con successo, false se non era presente. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se l'entità è stata trovata e aggiornata, <code>false</code> se assente. </dd></dl>
+
+<p>Implementato in <a class="el" href="class_segreteria_1_1_service_1_1_gestore_modificabile_test_1_1_gestore_modificabile_impl.html#ad2215cf05b7007826918daa7990b5d88">Segreteria.Service.GestoreModificabileTest.GestoreModificabileImpl</a>.</p>
 
 </div>
 </div>
