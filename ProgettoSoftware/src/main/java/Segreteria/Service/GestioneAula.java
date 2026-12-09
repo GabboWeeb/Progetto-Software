@@ -141,14 +141,23 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
 
     @Override
     public boolean modifica(Aula elemento) {
-        if (elemento == null || !aule.containsKey(elemento.getCodice())) {
-            return false;
-        }
+        if (elemento == null) 
+        return false;
 
-        standardizza(elemento);
-        aule.replace(elemento.getCodice(), elemento);
-        salva();
-        return true;
+    Aula esistente = aule.get(elemento.getCodice());
+
+    if (esistente == null) 
+        return false;
+
+    standardizza(elemento);
+
+    esistente.setNome(elemento.getNome());
+    esistente.setEdificio(elemento.getEdificio());
+    esistente.setPiano(elemento.getPiano());
+    esistente.setCapienza(elemento.getCapienza());
+
+    salva();
+    return true;
     }
 
     @Override
