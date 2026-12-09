@@ -414,13 +414,7 @@ public class ControllerAula implements Initializable {
                   + "Verranno eliminate anche " + prenotazioniAssociate + " prenotazioni associate."
                 : "Vuoi davvero eliminare l'aula con codice \"" + codice + "\"?";
 
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma eliminazione");
-        conferma.setHeaderText(null);
-        conferma.setContentText(messaggio);
-
-        Optional<ButtonType> esito = conferma.showAndWait();
-        if (esito.isPresent() && esito.get() == ButtonType.OK) {
+        if (mostraAlert(Alert.AlertType.CONFIRMATION, "Conferma eliminazione", messaggio)) {
             try {
                 if (gestoreAule.rimuovi(codice)) {
                     gestorePrenotazioni.rimuoviPerAula(codice);
@@ -900,7 +894,7 @@ public class ControllerAula implements Initializable {
      * @param[in] titolo Titolo della finestra di dialogo.
      * @param[in] messaggio Testo descrittivo del messaggio.
      */
-    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+    private boolean mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
         alert.setHeaderText(null);
@@ -936,6 +930,9 @@ public class ControllerAula implements Initializable {
             alert.initOwner(tableViewAule.getScene().getWindow());
         }
 
-        alert.showAndWait();
+        Optional<ButtonType> esito = alert.showAndWait();
+        return tipo == Alert.AlertType.CONFIRMATION
+                && esito.isPresent()
+                && esito.get() == ButtonType.OK;
     }
 }

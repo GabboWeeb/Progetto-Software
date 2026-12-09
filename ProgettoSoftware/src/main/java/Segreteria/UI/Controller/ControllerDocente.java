@@ -508,13 +508,7 @@ public class ControllerDocente implements Initializable {
                   + "Verranno eliminate anche " + prenotazioniAssociate + " prenotazioni associate."
                 : "Vuoi davvero eliminare il docente con e-mail \"" + email + "\"?";
 
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma eliminazione");
-        conferma.setHeaderText(null);
-        conferma.setContentText(messaggio);
-
-        Optional<ButtonType> esito = conferma.showAndWait();
-        if (esito.isPresent() && esito.get() == ButtonType.OK) {
+        if (mostraAlert(Alert.AlertType.CONFIRMATION, "Conferma eliminazione", messaggio)) {
             try {
                 if (gestoreDocenti.rimuovi(email)) {
                     gestorePrenotazioni.rimuoviPerDocente(email);
@@ -775,7 +769,7 @@ public class ControllerDocente implements Initializable {
      * @param[in] titolo Titolo della finestra di dialogo.
      * @param[in] messaggio Testo descrittivo del messaggio.
      */
-    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+    private boolean mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
         alert.setHeaderText(null);
@@ -784,21 +778,19 @@ public class ControllerDocente implements Initializable {
         DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getStyleClass().add("segreteria-alert");
 
-        if (tipo != null) {
-            switch (tipo) {
-                case ERROR:
-                    dialogPane.getStyleClass().add("alert-error");
-                    break;
-                case WARNING:
-                    dialogPane.getStyleClass().add("alert-warning");
-                    break;
-                case CONFIRMATION:
-                    dialogPane.getStyleClass().add("alert-confirmation");
-                    break;
-                default:
-                    dialogPane.getStyleClass().add("alert-information");
-                    break;
-            }
+        switch (tipo) {
+            case ERROR:
+                dialogPane.getStyleClass().add("alert-error");
+                break;
+            case WARNING:
+                dialogPane.getStyleClass().add("alert-warning");
+                break;
+            case CONFIRMATION:
+                dialogPane.getStyleClass().add("alert-confirmation");
+                break;
+            default:
+                dialogPane.getStyleClass().add("alert-information");
+                break;
         }
 
         URL cssUrl = getClass().getResource("/style.css");
@@ -811,6 +803,9 @@ public class ControllerDocente implements Initializable {
             alert.initOwner(tableViewDocenti.getScene().getWindow());
         }
 
-        alert.showAndWait();
+        Optional<ButtonType> esito = alert.showAndWait();
+        return tipo == Alert.AlertType.CONFIRMATION
+                && esito.isPresent()
+                && esito.get() == ButtonType.OK;
     }
 }

@@ -745,13 +745,9 @@ public class ControllerPrenotazione implements Initializable {
             return;
         }
 
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma eliminazione");
-        conferma.setHeaderText(null);
-        conferma.setContentText("Vuoi davvero eliminare la prenotazione \"" + codice + "\"?");
+        String messaggio = "Vuoi davvero eliminare la prenotazione \"" + codice + "\"?";
 
-        Optional<ButtonType> esito = conferma.showAndWait();
-        if (esito.isPresent() && esito.get() == ButtonType.OK) {
+        if (mostraAlert(Alert.AlertType.CONFIRMATION, "Conferma eliminazione", messaggio)) {
             try {
                 if (gestorePrenotazioni.rimuovi(codice)) {
                     caricaPrenotazioni();
@@ -1035,7 +1031,7 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] titolo Titolo della finestra di dialogo.
      * @param[in] messaggio Testo del messaggio.
      */
-    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+    private boolean mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
         alert.setHeaderText(null);
@@ -1071,8 +1067,11 @@ public class ControllerPrenotazione implements Initializable {
             alert.initOwner(tableViewPrenotazioni.getScene().getWindow());
         }
 
-        alert.showAndWait();
-    }
+        Optional<ButtonType> esito = alert.showAndWait();
+        return tipo == Alert.AlertType.CONFIRMATION
+                && esito.isPresent()
+                && esito.get() == ButtonType.OK;
+    }   
 
     /**
      * @brief Converte una stringa oraria (anche con punto come separatore) in @c LocalTime.
