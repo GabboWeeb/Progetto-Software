@@ -1,13 +1,14 @@
 /**
  * @file FileDocenti.java
- * @brief Implementazione su file del repository per la persistenza dei docenti.
+ * @brief Implementazione su file binario del repository per la persistenza dei docenti.
  *
- * @details Gestisce il caricamento e il salvataggio della lista di oggetti Docente
- * su un file di testo locale (es. formato CSV), convertendo ogni istanza in
- * una riga testuale e viceversa.
+ * @details Gestisce il caricamento e il salvataggio della lista di oggetti @c Docente
+ * su un file binario locale (@c Docenti.bin) tramite serializzazione Java
+ * (@c ObjectOutputStream / @c ObjectInputStream).
  *
  * @invariant percorsoFile != null && !percorsoFile.isEmpty()
  *
+ * @author Segreteria
  * @date Dicembre 05, 2026
  * @version 1.0
  */
@@ -29,36 +30,50 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * @class FileDocenti
+ * @brief Repository basato su file binario serializzato per le istanze di @c Docente.
+ *
+ * @details Legge e scrive l'intera collezione di @c Docente sul percorso
+ * @c src/main/resources/Docenti.bin utilizzando flussi bufferizzati di
+ * serializzazione oggetti Java, registrando eventuali errori tramite @c Logger.
+ */
 public class FileDocenti implements Repository<Docente> {
 
+    /**
+     * @brief Nome del file binario utilizzato per la persistenza dei docenti.
+     */
     private static final String NOME_FILE = "Docenti.bin";
+
+    /**
+     * @brief Percorso relativo completo del file di persistenza su disco.
+     */
     private final String percorsoFile;
 
     /**
-     * @brief Costruttore della classe FileAule
+     * @brief Costruisce il repository per i docenti impostando il percorso di @c Docenti.bin.
      *
-     * @details Inizializza il repository associandolo al percorso del file
-     * utilizzato per la persistenza dei dati delle aule.
+     * @details Risolve il percorso relativo @c src/main/resources/Docenti.bin tramite @c Paths.get.
      *
-     * @pre percorsoFile != null && !percorsoFile.isEmpty()
-     *
+     * @post @c this.percorsoFile è valorizzato con il percorso di @c Docenti.bin e non è vuoto.
      */
     public FileDocenti() {
         this.percorsoFile = Paths.get("src", "main", "resources", NOME_FILE).toString();
     }
 
     /**
-     * @brief Carica tutti i docenti salvati dal file di persistenza.
+     * @brief Carica tutte le istanze di @c Docente dal file binario @c Docenti.bin.
      *
-     * @details Legge il file riga per riga e deserializza ciascuna riga valida
-     * in un'istanza di Docente. Se il file non esiste o è vuoto, restituisce una
-     * lista vuota.
+     * @details Se il file non esiste o ha dimensione nulla restituisce una nuova
+     * @c ArrayList vuota. Altrimenti deserializza la lista tramite @c ObjectInputStream
+     * con buffering; in caso di @c IOException o @c ClassNotFoundException registra
+     * l'errore sul logger di @c FileDocenti e restituisce il valore corrente di @c docenti
+     * (@c null se non letta).
      *
-     * @post Lo stato del repository e il contenuto del file rimangono invariati.
+     * @post Il contenuto del file su disco non viene modificato.
      *
-     * @throws RuntimeException (o IOException, se dichiarata in Repository)
-     *         in caso di errore di lettura del file.
-     * @return Lista dei docenti caricati dal file.
+     * @return Lista dei docenti deserializzati dal file, oppure una lista vuota se il file
+     *         è assente o vuoto.
      */
     @Override
     public List<Docente> caricaTutti() {
@@ -72,27 +87,25 @@ public class FileDocenti implements Repository<Docente> {
         try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
             docenti = (List<Docente>) ois.readObject();
         } catch (IOException ex) {
-            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
         } catch (ClassNotFoundException ex) {
-            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
         }
         
         return docenti;
     }
 
     /**
-     * @brief Salva l'intera lista di docenti sul file di persistenza.
+     * @brief Salva l'intera lista di docenti sul file binario @c Docenti.bin.
      *
-     * @details Sovrascrive il contenuto del file serializzando ogni docente
-     * della lista fornita in una riga testuale.
+     * @details Serializza la lista @c docenti tramite @c ObjectOutputStream con
+     * buffering sul percorso @c percorsoFile, sovrascrivendo il file esistente.
+     * Eventuali @c IOException vengono registrate tramite il logger di @c FileDocenti.
      *
      * @pre docenti != null
-     * @post Il file al percorso percorsoFile contiene la rappresentazione
-     *       serializzata di tutti i docenti presenti nella lista.
+     * @post Il file in @c percorsoFile contiene la lista serializzata di @c Docente (se la scrittura riesce).
      *
-     * @param[in] docenti Lista dei docenti da salvare su file.
-     * @throws RuntimeException (o IOException, se dichiarata in Repository)
-     *         in caso di errore di scrittura del file.
+     * @param[in] docenti Lista dei docenti da serializzare e salvare su file.
      */
     @Override
     public void salvaTutti(List<Docente> docenti) {

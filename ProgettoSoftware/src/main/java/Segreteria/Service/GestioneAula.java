@@ -1,14 +1,16 @@
 /**
  * @file GestioneAula.java
- * @brief Servizio per la gestione delle aule universitarie.
+ * @brief Servizio di dominio per la gestione delle aule universitarie.
  *
- * @details Implementa la logica di business relativa alle aule: mantenimento
- * dell'archivio in memoria, standardizzazione dei campi testuali mutabili,
- * verifica dell'unicità del codice in archivio, ricerche e coordinamento della
- * persistenza tramite il repository configurato.
+ * @details Coordina la logica applicativa sulle istanze di @c Aula secondo il
+ * paradigma Design by Contract: mantiene l'archivio ordinato in memoria tramite
+ * @c TreeMap indicizzato per codice, standardizza i campi testuali mutabili,
+ * verifica la presenza/unicità delle aule e sincronizza lo stato con il
+ * @c Repository dedicato.
  *
  * @invariant aule != null
  * @invariant repository != null
+ * @invariant Tutte le chiavi in @c aule corrispondono a @c aula.getCodice() in maiuscolo.
  *
  * @date Dicembre 07, 2026
  * @version 1.1
@@ -24,20 +26,35 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
+/**
+ * @class GestioneAula
+ * @brief Implementa @c GestoreModificabile per le entità @c Aula.
+ *
+ * @details Garantisce che ogni operazione rispetti gli invarianti del servizio
+ * e quelli del modello @c Aula, delegando al repository la persistenza su file.
+ */
 public class GestioneAula implements GestoreModificabile<String, Aula> {
 
+    /**
+     * @brief Archivio in memoria delle aule, ordinato per codice identificativo.
+     */
     private final Map<String, Aula> aule;
+
+    /**
+     * @brief Repository incaricato del caricamento e del salvataggio persistente delle aule.
+     */
     private final Repository<Aula> repository;
 
     // --- Costruttori ---
 
     /**
-     * @brief Costruttore della classe GestioneAula.
+     * @brief Costruisce il servizio di gestione aule e carica i dati persistenti.
      *
-     * @details Inizializza la struttura dati in memoria per le aule, associa
-     * il repository configurato e carica eventuali dati già salvati su file.
+     * @details Crea il repository tramite @c RepositoryFactory.creaRepositoryAule(),
+     * inizializza la mappa @c aule e invoca @c carica().
      *
      * @post this.repository != null && this.aule != null
+     * @post @c this.aule contiene le aule valide caricate dal repository.
      */
     public GestioneAula() {
         this.repository = RepositoryFactory.creaRepositoryAule();
@@ -45,24 +62,27 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         carica();
     }
 
+    // --- Inserimento / Validazione ---
+
     /**
-     * @brief Crea una nuova istanza di Aula delegando la validazione al Model e standardizzandone i campi.
+     * @brief Valida i parametri e costruisce una nuova @c Aula con campi testuali standardizzati.
      *
-     * @details Istanzia Aula (che valida tutti i parametri e genera il codice
-     * univoco) e converte in maiuscolo i campi testuali mutabili (nome, edificio, piano).
+     * @details Delega a @c Aula la validazione formale e la generazione del codice,
+     * quindi converte in maiuscolo @c nome, @c edificio e @c piano tramite @c standardizza.
      *
      * @pre nome != null && !nome.trim().isEmpty()
      * @pre edificio != null && !edificio.trim().isEmpty()
      * @pre piano != null && !piano.trim().isEmpty()
      * @pre capienza > 0
-     * @post Lo stato dell'archivio in memoria rimane invariato.
+     * @post Restituisce un'istanza valida di @c Aula con campi testuali in maiuscolo.
+     * @post Lo stato di @c this.aule e del repository rimane invariato.
      *
-     * @param[in] nome:     Denominazione dell'aula.
-     * @param[in] edificio: Edificio in cui si trova l'aula.
-     * @param[in] piano:    Piano in cui è situata l'aula.
-     * @param[in] capienza: Numero massimo di posti disponibili.
-     * @return Una nuova istanza di Aula con i campi validati e standardizzati.
-     * @throws IllegalArgumentException se uno o più parametri violano i vincoli di Aula.
+     * @param[in] nome Denominazione dell'aula.
+     * @param[in] edificio Edificio di appartenenza dell'aula.
+     * @param[in] piano Piano dell'edificio in cui si trova l'aula.
+     * @param[in] capienza Capienza massima dell'aula (> 0).
+     * @return Nuova istanza di @c Aula validata e standardizzata.
+     * @throws IllegalArgumentException Se uno dei parametri viola i vincoli di @c Aula.
      */
     public Aula validaEStandardizza(String nome, String edificio, String piano, int capienza) {
         Aula aula = new Aula(nome, edificio, piano, capienza);
@@ -72,6 +92,23 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
 
     // --- Metodi di Interfaccia (GestoreModificabile) ---
 
+    /**
+     * @brief Inserisce una nuova aula nell'archivio e persiste lo stato aggiornato.
+     *
+     * @details Verifica che @c elemento non sia nullo e che il suo codice non sia
+     * già presente in @c aule; in tal caso standardizza i campi, inserisce l'aula
+     * e invoca @c salva().
+     *
+     * @pre @c aule e @c repository rispettano l'invariante di classe.
+     * @post Se @c elemento != null e @c !aule.containsKey(elemento.getCodice()):
+     *       l'aula è presente in @c aule con campi standardizzati, @c salva() è invocata
+     *       e il metodo restituisce @c true.
+     * @post Se @c elemento == null o il codice è già presente: l'archivio non viene
+     *       modificato e il metodo restituisce @c false.
+     *
+     * @param[in] elemento Istanza di @c Aula da aggiungere.
+     * @return @c true se l'inserimento è andato a buon fine, @c false altrimenti.
+     */
     @Override
     public boolean aggiungi(Aula elemento) {
         if (elemento == null || aule.containsKey(elemento.getCodice())) {
@@ -83,7 +120,24 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         salva();
         return true;
     }
-    
+
+    /**
+     * @brief Aggiorna i dati mutabili di un'aula già presente in archivio e salva.
+     *
+     * @details Individua l'aula tramite @c elemento.getCodice(); se trovata,
+     * standardizza i campi di @c elemento, aggiorna @c nome, @c edificio, @c piano
+     * e @c capienza sull'istanza registrata e invoca @c salva().
+     *
+     * @pre @c aule e @c repository rispettano l'invariante di classe.
+     * @post Se @c elemento != null ed esiste un'aula con lo stesso codice: i campi
+     *       mutabili dell'aula registrata sono aggiornati e standardizzati, @c salva()
+     *       è invocata e il metodo restituisce @c true.
+     * @post Se @c elemento == null o il codice non esiste: lo stato resta invariato
+     *       e il metodo restituisce @c false.
+     *
+     * @param[in] elemento Istanza di @c Aula contenente il codice esistente e i nuovi valori.
+     * @return @c true se la modifica è stata applicata, @c false altrimenti.
+     */
     @Override
     public boolean modifica(Aula elemento) {
         if (elemento == null) {
@@ -106,6 +160,20 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         return true;
     }
 
+    /**
+     * @brief Rimuove dall'archivio l'aula identificata dal codice indicato e persiste.
+     *
+     * @details Normalizza @c id con @c trim().toUpperCase(); se l'aula è presente
+     * in @c aule, la rimuove e invoca @c salva().
+     *
+     * @pre @c aule e @c repository rispettano l'invariante di classe.
+     * @post Se @c id è non nullo/non vuoto e corrisponde a un'aula presente: l'aula
+     *       è rimossa da @c aule, @c salva() è invocata e il metodo restituisce @c true.
+     * @post In caso contrario: @c aule rimane invariata e il metodo restituisce @c false.
+     *
+     * @param[in] id Codice identificativo dell'aula da rimuovere.
+     * @return @c true se l'aula è stata rimossa, @c false altrimenti.
+     */
     @Override
     public boolean rimuovi(String id) {
         if (id == null || id.trim().isEmpty()) {
@@ -121,16 +189,42 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         return true;
     }
 
+    /**
+     * @brief Restituisce una copia in lista di tutte le aule presenti in memoria.
+     *
+     * @pre @c aule != null.
+     * @post Restituisce una nuova @c ArrayList contenente le aule attuali senza
+     *       alterare @c this.aule né il repository.
+     *
+     * @return Lista delle aule attualmente presenti in archivio.
+     */
     @Override
     public List<Aula> getTutti() {
         return new ArrayList<>(aule.values());
     }
 
+    /**
+     * @brief Persiste sul repository tutte le aule attualmente presenti in memoria.
+     *
+     * @pre @c repository != null && @c aule != null.
+     * @post @c repository.salvaTutti(...) è invocata con una lista delle aule correnti;
+     *       @c this.aule rimane invariata.
+     */
     @Override
     public void salva() {
         repository.salvaTutti(new ArrayList<>(aule.values()));
     }
 
+    /**
+     * @brief Ricarica in memoria l'archivio delle aule dal repository.
+     *
+     * @details Svuota @c aule e reinserisce gli elementi non nulli restituiti da
+     * @c repository.caricaTutti().
+     *
+     * @pre @c repository != null && @c aule != null.
+     * @post @c this.aule contiene le aule valide caricate dal repository (o è vuota
+     *       se @c caricaTutti() restituisce @c null o una lista vuota).
+     */
     @Override
     public void carica() {
         aule.clear();
@@ -147,12 +241,13 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
     // --- Metodi di Supporto e Ricerca ---
 
     /**
-     * @brief Standardizza in maiuscolo i campi testuali mutabili di un'aula senza alterarne il codice.
+     * @brief Standardizza in maiuscolo @c nome, @c edificio e @c piano dell'aula.
      *
      * @pre aula != null
-     * @post nome, edificio e piano dell'aula sono convertiti in maiuscolo; il codice resta invariato.
+     * @post I campi mutabili @c nome, @c edificio e @c piano di @c aula sono in
+     *       maiuscolo; il codice identificativo rimane immutato.
      *
-     * @param[in] aula: Istanza di Aula da standardizzare.
+     * @param[in] aula Istanza di @c Aula da standardizzare.
      */
     private void standardizza(Aula aula) {
         aula.setNome(aula.getNome().toUpperCase());
@@ -161,10 +256,13 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
     }
 
     /**
-     * @brief Verifica se esiste già un'aula registrata con il codice specificato.
+     * @brief Verifica se esiste un'aula registrata con il codice specificato.
      *
-     * @param[in] codice: Codice identificativo dell'aula da controllare.
-     * @return true se il codice è presente in archivio, false altrimenti.
+     * @pre @c aule != null.
+     * @post Lo stato di @c aule e del repository non viene modificato.
+     *
+     * @param[in] codice Codice dell'aula da cercare (case-insensitive, con trim).
+     * @return @c true se il codice è presente in @c aule, @c false se nullo/vuoto o assente.
      */
     public boolean esisteCodice(String codice) {
         if (codice == null || codice.trim().isEmpty()) {
@@ -173,6 +271,16 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         return aule.containsKey(codice.trim().toUpperCase());
     }
 
+    /**
+     * @brief Recupera l'aula associata al codice specificato.
+     *
+     * @pre @c aule != null.
+     * @post Lo stato di @c aule e del repository non viene modificato.
+     *
+     * @param[in] codice Codice dell'aula da recuperare (case-insensitive, con trim).
+     * @return L'istanza di @c Aula corrispondente al codice, oppure @c null se non trovata
+     *         o se @c codice è nullo/vuoto.
+     */
     public Aula getPerCodice(String codice) {
         if (codice == null || codice.trim().isEmpty()) {
             return null;

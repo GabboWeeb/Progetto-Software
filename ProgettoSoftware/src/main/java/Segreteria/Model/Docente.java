@@ -1,15 +1,18 @@
 /**
  * @file Docente.java
- * @brief Definizione della classe di modello Docente.
+ * @brief Modello di dominio che rappresenta un docente universitario.
  *
- * @details Rappresenta un docente universitario gestito dalla segreteria,
- * identificato univocamente da un indirizzo e-mail immutabile e caratterizzato
- * da nome e cognome.
+ * @details Definisce l'entità @c Docente gestita dal sistema di segreteria,
+ * identificata in modo univoco e immutabile dall'indirizzo e-mail normalizzato
+ * in minuscolo (@c email) e caratterizzata dai campi mutabili @c nome e
+ * @c cognome. Implementa @c Comparable per l'ordinamento naturale sull'e-mail
+ * e @c Serializable per il salvataggio su repository.
  *
- * @invariant email != null && !email.trim().isEmpty()
+ * @invariant email != null && !email.trim().isEmpty() && email.matches(EMAIL_REGEX)
  * @invariant nome != null && !nome.trim().isEmpty()
  * @invariant cognome != null && !cognome.trim().isEmpty()
  *
+ * @author Segreteria
  * @date Dicembre 07, 2026
  * @version 1.1
  */
@@ -18,33 +21,65 @@ package Segreteria.Model;
 import java.io.Serializable;
 import java.util.Objects;
 
+/**
+ * @class Docente
+ * @brief Rappresenta un docente con e-mail univoca, nome e cognome validati.
+ *
+ * @details Assicura che ogni istanza rispetti i vincoli anagrafici e di formato
+ * e-mail fin dalla costruzione e durante l'aggiornamento di @c nome e @c cognome.
+ * L'uguaglianza (@c equals), l'hash (@c hashCode) e l'ordinamento (@c compareTo)
+ * sono definiti sull'attributo immutabile @c email.
+ */
 public class Docente implements Comparable<Docente>, Serializable {
 
+    /**
+     * @brief Identificatore di versione per la serializzazione Java.
+     *
+     * @details Va aggiornato se la struttura serializzabile della classe subisce
+     * modifiche non compatibili con i file già salvati.
+     */
     private static final long serialVersionUID = 1L;
-    /* Sigillo di Compatibilità: assicura alla JVM che la struttura di Docente
-       sia ancora compatibile con i dati salvati su file. */
 
+    /**
+     * @brief Espressione regolare per verificare il formato base dell'indirizzo e-mail.
+     *
+     * @details Richiede una parte locale senza spazi o `@`, il separatore `@` e un
+     * dominio contenente almeno un punto `.` senza spazi o `@`.
+     */
     private static final String EMAIL_REGEX = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$";
 
+    /**
+     * @brief Indirizzo e-mail univoco e immutabile del docente, normalizzato in minuscolo.
+     */
     private final String email;
+
+    /**
+     * @brief Nome proprio del docente.
+     */
     private String nome;
+
+    /**
+     * @brief Cognome del docente.
+     */
     private String cognome;
 
     /**
-     * @brief Costruttore della classe Docente.
+     * @brief Costruisce una nuova istanza di @c Docente validando e normalizzando i dati.
      *
-     * @details Inizializza una nuova istanza di Docente validando i parametri
-     * forniti e normalizzando l'indirizzo e-mail in minuscolo.
+     * @details Ripulisce e normalizza @c email in minuscolo verificandone il formato
+     * tramite @c EMAIL_REGEX, e valida @c nome e @c cognome rimuovendo gli spazi
+     * superflui iniziali e finali.
      *
-     * @pre email != null && !email.trim().isEmpty() (formato valido "caratteri@caratteri.caratteri")
+     * @pre email != null && !email.trim().isEmpty()
      * @pre nome != null && !nome.trim().isEmpty()
      * @pre cognome != null && !cognome.trim().isEmpty()
-     * @post Tutti gli attributi del docente sono validati e inizializzati.
+     * @post @c this.email è normalizzata in minuscolo e @c nome, @c cognome sono non vuoti.
      *
-     * @param[in] email:   Indirizzo e-mail univoco e immutabile del docente.
-     * @param[in] nome:    Nome del docente.
-     * @param[in] cognome: Cognome del docente.
-     * @throws IllegalArgumentException se uno dei parametri viola le precondizioni.
+     * @param[in] email Indirizzo e-mail univoco del docente.
+     * @param[in] nome Nome del docente.
+     * @param[in] cognome Cognome del docente.
+     * @throws IllegalArgumentException Se @c email è nulla/vuota o non rispetta @c EMAIL_REGEX,
+     *                                  oppure se @c nome o @c cognome sono nulli o vuoti/blank.
      */
     public Docente(String email, String nome, String cognome) {
         this.email = validaEmail(email);
@@ -53,12 +88,12 @@ public class Docente implements Comparable<Docente>, Serializable {
     }
 
     /**
-     * @brief Valida una stringa verificando che non sia nulla o composta da soli spazi.
+     * @brief Valida una stringa obbligatoria rimuovendo gli spazi bianchi perimetrali.
      *
-     * @param[in] valore: Valore da validare.
-     * @param[in] campo:  Nome del campo per comporre il messaggio di errore.
-     * @return La stringa ripulita dagli spazi superflui iniziali e finali.
-     * @throws IllegalArgumentException se valore è nullo o vuoto.
+     * @param[in] valore Stringa da controllare.
+     * @param[in] campo Nome del campo coinvolto, incluso nel messaggio di errore.
+     * @return Stringa ripulita con @c trim().
+     * @throws IllegalArgumentException Se @c valore è @c null oppure vuoto dopo @c trim().
      */
     private static String validaTesto(String valore, String campo) {
         if (valore == null || valore.trim().isEmpty()) {
@@ -68,11 +103,14 @@ public class Docente implements Comparable<Docente>, Serializable {
     }
 
     /**
-     * @brief Valida e normalizza l'indirizzo e-mail del docente.
+     * @brief Valida e normalizza l'indirizzo e-mail del docente in minuscolo.
      *
-     * @param[in] email: Indirizzo e-mail da validare.
-     * @return L'indirizzo e-mail ripulito dagli spazi e convertito in minuscolo.
-     * @throws IllegalArgumentException se l'e-mail è nulla, vuota o non rispetta il formato atteso.
+     * @details Invoca @c validaTesto(email, "email"), converte il risultato in minuscolo
+     * e verifica la corrispondenza con @c EMAIL_REGEX.
+     *
+     * @param[in] email Indirizzo e-mail da validare.
+     * @return Indirizzo e-mail ripulito e in minuscolo.
+     * @throws IllegalArgumentException Se @c email è nulla/vuota oppure non ha un formato valido.
      */
     private static String validaEmail(String email) {
         String pulita = validaTesto(email, "email").toLowerCase();
@@ -87,8 +125,9 @@ public class Docente implements Comparable<Docente>, Serializable {
     }
 
     /**
-     * @brief Restituisce l'indirizzo e-mail del docente.
-     * @return L'e-mail univoca del docente.
+     * @brief Restituisce l'indirizzo e-mail univoco del docente.
+     *
+     * @return E-mail normalizzata in minuscolo del docente.
      */
     public String getEmail() {
         return email;
@@ -96,7 +135,8 @@ public class Docente implements Comparable<Docente>, Serializable {
 
     /**
      * @brief Restituisce il nome del docente.
-     * @return Il nome del docente.
+     *
+     * @return Nome corrente del docente.
      */
     public String getNome() {
         return nome;
@@ -104,46 +144,51 @@ public class Docente implements Comparable<Docente>, Serializable {
 
     /**
      * @brief Restituisce il cognome del docente.
-     * @return Il cognome del docente.
+     *
+     * @return Cognome corrente del docente.
      */
     public String getCognome() {
         return cognome;
     }
 
     /**
-     * @brief Imposta un nuovo nome per il docente.
+     * @brief Aggiorna il nome del docente previa validazione.
      *
      * @pre nome != null && !nome.trim().isEmpty()
-     * @param[in] nome: Nuovo nome del docente.
-     * @throws IllegalArgumentException se nome è nullo o vuoto.
+     * @post @c this.nome è impostato a @c nome.trim().
+     *
+     * @param[in] nome Nuovo nome del docente.
+     * @throws IllegalArgumentException Se @c nome è @c null o vuoto/blank.
      */
     public void setNome(String nome) {
         this.nome = validaTesto(nome, "nome");
     }
 
     /**
-     * @brief Imposta un nuovo cognome per il docente.
+     * @brief Aggiorna il cognome del docente previa validazione.
      *
      * @pre cognome != null && !cognome.trim().isEmpty()
-     * @param[in] cognome: Nuovo cognome del docente.
-     * @throws IllegalArgumentException se cognome è nullo o vuoto.
+     * @post @c this.cognome è impostato a @c cognome.trim().
+     *
+     * @param[in] cognome Nuovo cognome del docente.
+     * @throws IllegalArgumentException Se @c cognome è @c null o vuoto/blank.
      */
     public void setCognome(String cognome) {
         this.cognome = validaTesto(cognome, "cognome");
     }
 
     /**
-     * @brief Verifica l'uguaglianza tra questo docente e un altro oggetto.
+     * @brief Verifica l'uguaglianza logica tra questo docente e un altro oggetto.
      *
-     * @details Due istanze di Docente sono considerate uguali se e solo se
-     * possiedono la stessa e-mail normalizzata.
+     * @details Due istanze di @c Docente sono uguali se e solo se @c obj è non nullo,
+     * è un'istanza di @c Docente e condivide la stessa @c email normalizzata.
      *
-     * @param[in] obj: Oggetto da confrontare con il docente corrente.
-     * @return true se obj è un'istanza di Docente con la stessa e-mail, false altrimenti.
+     * @param[in] obj Oggetto da confrontare con l'istanza corrente.
+     * @return @c true se @c obj è un @c Docente con la stessa @c email, @c false altrimenti.
      */
     @Override
     public boolean equals(Object obj) {
-        if(obj == null) {
+        if (obj == null) {
             return false;
         }
         if (this == obj) {
@@ -157,9 +202,11 @@ public class Docente implements Comparable<Docente>, Serializable {
     }
 
     /**
-     * @brief Calcola il codice hash del docente coerentemente con equals().
+     * @brief Calcola il codice hash a partire dall'attributo immutabile @c email.
      *
-     * @return Il valore hash basato sull'indirizzo e-mail.
+     * @details Coerente con @c equals(Object) per l'utilizzo in strutture dati basate su hash.
+     *
+     * @return Valore hash associato a @c email.
      */
     @Override
     public int hashCode() {
@@ -167,16 +214,17 @@ public class Docente implements Comparable<Docente>, Serializable {
     }
 
     /**
-     * @brief Confronta questo docente con un altro per definirne l'ordinamento naturale.
+     * @brief Confronta questo docente con un altro secondo l'ordinamento naturale sull'@c email.
      *
-     * @details L'ordinamento avviene in modo lessicografico sull'indirizzo e-mail,
-     * risultando coerente con equals().
+     * @details Esegue un confronto lessicografico su @c this.email e @c other.email,
+     * mantenendo coerenza con @c equals(Object).
      *
      * @pre other != null
-     * @param[in] other: L'altro docente con cui effettuare il confronto.
-     * @return Valore negativo, zero o positivo se questo docente precede,
-     *         è uguale o segue other nell'ordinamento naturale.
-     * @throws NullPointerException se other è nullo.
+     *
+     * @param[in] other Istanza di @c Docente da confrontare.
+     * @return Valore negativo, zero o positivo se questo docente precede, coincide o segue
+     *         @c other nell'ordinamento per e-mail.
+     * @throws NullPointerException Se @c other è @c null.
      */
     @Override
     public int compareTo(Docente other) {
@@ -189,7 +237,7 @@ public class Docente implements Comparable<Docente>, Serializable {
     /**
      * @brief Restituisce una rappresentazione testuale del docente.
      *
-     * @return Stringa contenente i dati principali del docente.
+     * @return Stringa formattata contenente @c email, @c nome e @c cognome.
      */
     @Override
     public String toString() {

@@ -1,14 +1,18 @@
 /**
  * @file ControllerPrenotazione.java
- * @brief Controller MVC per la gestione delle prenotazioni.
+ * @brief Controller MVC per la gestione delle prenotazioni nella vista JavaFX.
  *
- * @details Coordina le interazioni tra la vista Prenotazioni e i servizi
- * GestionePrenotazione, GestioneDocente e GestioneAula, gestendo caricamento,
- * pulizia delle prenotazioni scadute, ricerca, inserimento in testa ed eliminazione.
+ * @details Coordina la vista @c Prenotazioni.fxml con i servizi
+ * @c GestionePrenotazione, @c GestioneDocente e @c GestioneAula secondo il
+ * paradigma Design by Contract: gestisce inizializzazione della tabella,
+ * pulizia delle prenotazioni scadute, ricerca testuale, inserimento in testa
+ * con bozza editabile e controlli temporali/di disponibilità, eliminazione
+ * e navigazione tra viste.
  *
  * @invariant gestorePrenotazioni != null
  * @invariant gestoreDocenti != null
  * @invariant gestoreAule != null
+ * @invariant rigaNuova == null || (bozzaTipoAttivita != null && bozzaDenominazione != null && bozzaData != null && bozzaOraInizio != null && bozzaOraFine != null)
  *
  * @date Dicembre 09, 2026
  * @version 1.5
@@ -66,6 +70,10 @@ import javafx.util.Duration;
 import javafx.util.StringConverter;
 import javafx.util.converter.DefaultStringConverter;
 
+/**
+ * @class ControllerPrenotazione
+ * @brief Controller JavaFX per la consultazione, creazione ed eliminazione delle prenotazioni.
+ */
 public class ControllerPrenotazione implements Initializable {
 
     private static final LocalTime ORA_APERTURA = LocalTime.of(8, 30);
@@ -131,6 +139,14 @@ public class ControllerPrenotazione implements Initializable {
 
     // --- Costruttore ---
 
+    /**
+     * @brief Costruisce il controller istanziando i servizi di dominio necessari.
+     *
+     * @details Inizializza @c gestoreDocenti, @c gestoreAule e @c gestorePrenotazioni
+     * collegando le funzioni di lookup per e-mail docente e codice aula.
+     *
+     * @post @c this.gestoreDocenti != null && @c this.gestoreAule != null && @c this.gestorePrenotazioni != null
+     */
     public ControllerPrenotazione() {
         this.gestoreDocenti = new GestioneDocente();
         this.gestoreAule = new GestioneAula();
@@ -142,6 +158,18 @@ public class ControllerPrenotazione implements Initializable {
 
     // --- Inizializzazione e Caricamento ---
 
+    /**
+     * @brief Inizializza tabella, selettori per riga bozza, filtro, scadute e orologio.
+     *
+     * @pre @c tableViewPrenotazioni, le relative colonne e @c lblDateTime sono iniettati
+     *      da @c FXMLLoader.
+     * @post Le liste osservabili, il filtro, l'ordinamento e i cell factory sono configurati;
+     *       i docenti e le aule sono caricati, le prenotazioni scadute sono rimosse, le
+     *       prenotazioni attive sono caricate e @c clockTimeline è avviata.
+     *
+     * @param[in] location URL di localizzazione della risorsa FXML (può essere @c null).
+     * @param[in] resources Risorse di localizzazione associate (può essere @c null).
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         listaPrenotazioni = FXCollections.observableArrayList();
@@ -489,6 +517,13 @@ public class ControllerPrenotazione implements Initializable {
         clockTimeline.play();
     }
 
+    /**
+     * @brief Reimposta la bozza di inserimento e ricarica tutte le prenotazioni nella tabella.
+     *
+     * @pre @c gestorePrenotazioni != null && @c listaPrenotazioni != null && @c tableViewPrenotazioni != null
+     * @post @c rigaNuova == null, i campi bozza sono azzerati e @c listaPrenotazioni contiene
+     *       le prenotazioni restituite da @c gestorePrenotazioni.getTutti().
+     */
     public void caricaPrenotazioni() {
         resetBozza();
         listaPrenotazioni.setAll(gestorePrenotazioni.getTutti());
@@ -497,11 +532,29 @@ public class ControllerPrenotazione implements Initializable {
 
     // --- Operazioni CRUD ---
 
+    /**
+     * @brief Gestisce l'evento del pulsante di aggiunta avviando l'inserimento di una prenotazione.
+     *
+     * @pre @c event != null (o invocazione da controllo FXML)
+     * @post Avvia la procedura di inserimento in testa tramite @c avviaInserimentoPrenotazione().
+     *
+     * @param[in] event Evento d'azione generato dal pulsante di aggiunta.
+     */
     @FXML
     void aggiungiPrenotazione(ActionEvent event) {
         avviaInserimentoPrenotazione();
     }
 
+    /**
+     * @brief Prepara e avvia l'inserimento inline di una nuova prenotazione in testa alla tabella.
+     *
+     * @pre @c gestoreDocenti != null && @c gestoreAule != null && @c listaPrenotazioni != null
+     * @post Se @c rigaNuova è già presente: porta il focus di modifica su @c colTipoAttivita.
+     * @post Se mancano docenti o aule registrate: mostra un avviso senza creare la riga bozza.
+     * @post Altrimenti: aggiorna gli elenchi, inizializza i valori predefiniti della bozza,
+     *       inserisce @c rigaNuova in posizione 0 di @c listaPrenotazioni e avvia la modifica
+     *       su @c colTipoAttivita.
+     */
     public void avviaInserimentoPrenotazione() {
         tableViewPrenotazioni.edit(-1, null);
         tableViewPrenotazioni.getSortOrder().clear();
@@ -554,6 +607,21 @@ public class ControllerPrenotazione implements Initializable {
         selezionaEModificaPrenotazione(rigaNuova, colTipoAttivita);
     }
 
+    /**
+     * @brief Valida vincoli temporali, disponibilità e dati della bozza, quindi salva la prenotazione.
+     *
+     * @details Verifica completezza dei campi, data non passata ed esclusione della domenica,
+     * ordine degli orari e fascia consentita @c [08:30, 18:30], non scadenza per prenotazioni
+     * singole, disponibilità di docente e aula e inserimento tramite @c gestorePrenotazioni.
+     *
+     * @pre @c gestorePrenotazioni != null
+     * @post Se @c rigaNuova == null: nessuna modifica allo stato.
+     * @post Se tutte le validazioni e le verifiche di disponibilità superano i controlli e
+     *       @c gestorePrenotazioni.aggiungi(...) restituisce @c true: la prenotazione è
+     *       registrata, la bozza è resettata e la tabella è ricaricata.
+     * @post Se un vincolo o una disponibilità non è soddisfatta: mostra un messaggio esplicativo
+     *       e lascia invariato l'archivio delle prenotazioni.
+     */
     private void confermaNuovaPrenotazione() {
         if (rigaNuova == null) {
             return;
@@ -661,6 +729,16 @@ public class ControllerPrenotazione implements Initializable {
         }
     }
 
+    /**
+     * @brief Chiede conferma ed elimina la prenotazione identificata da @c codice.
+     *
+     * @pre @c gestorePrenotazioni != null
+     * @post Se @c codice è non vuoto, l'utente conferma e @c gestorePrenotazioni.rimuovi(codice)
+     *       restituisce @c true: la prenotazione è rimossa e la tabella viene ricaricata.
+     * @post Se l'utente annulla o il codice è vuoto/non presente: lo stato resta invariato.
+     *
+     * @param[in] codice Codice identificativo della prenotazione da rimuovere.
+     */
     public void eliminaPrenotazione(String codice) {
         if (codice == null || codice.trim().isEmpty()) {
             return;
@@ -686,6 +764,13 @@ public class ControllerPrenotazione implements Initializable {
         }
     }
 
+    /**
+     * @brief Annulla l'inserimento in corso rimuovendo la riga bozza e azzerando i campi temporanei.
+     *
+     * @pre @c listaPrenotazioni != null && @c tableViewPrenotazioni != null
+     * @post Se @c rigaNuova != null: la riga bozza è rimossa da @c listaPrenotazioni, @c rigaNuova
+     *       diventa @c null e tutti i campi bozza sono ripristinati ai valori iniziali.
+     */
     public void annullaOperazione() {
         if (rigaNuova != null) {
             tableViewPrenotazioni.edit(-1, null);
@@ -697,21 +782,56 @@ public class ControllerPrenotazione implements Initializable {
 
     // --- Navigazione e Ricerca ---
 
+    /**
+     * @brief Naviga verso la vista Home.
+     *
+     * @pre @c event != null
+     * @post Annulla l'eventuale bozza, arresta @c clockTimeline e sostituisce la radice della scena con @c Home.fxml.
+     *
+     * @param[in] event Evento che ha attivato la navigazione.
+     */
     @FXML
     private void apriGestioneHome(ActionEvent event) {
         cambiaVista(event, "/Segreteria/UI/View/Home.fxml", "Gestione Home");
     }
 
+    /**
+     * @brief Naviga verso la vista Aule.
+     *
+     * @pre @c event != null
+     * @post Annulla l'eventuale bozza, arresta @c clockTimeline e sostituisce la radice della scena con @c Aule.fxml.
+     *
+     * @param[in] event Evento che ha attivato la navigazione.
+     */
     @FXML
     private void apriGestioneAule(ActionEvent event) {
         cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule");
     }
 
+    /**
+     * @brief Naviga verso la vista Docenti.
+     *
+     * @pre @c event != null
+     * @post Annulla l'eventuale bozza, arresta @c clockTimeline e sostituisce la radice della scena con @c Docenti.fxml.
+     *
+     * @param[in] event Evento che ha attivato la navigazione.
+     */
     @FXML
     private void apriGestioneDocenti(ActionEvent event) {
         cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti");
     }
 
+    /**
+     * @brief Carica il file FXML indicato e imposta la nuova radice sulla scena corrente.
+     *
+     * @pre @c event != null && @c fxmlPath != null && !fxmlPath.isEmpty()
+     * @post Annulla l'eventuale bozza e arresta @c clockTimeline; se la risorsa FXML viene
+     *       trovata e caricata, aggiorna la scena, altrimenti mostra un alert esplicativo.
+     *
+     * @param[in] event Evento d'azione associato a un @c Node della @c Scene.
+     * @param[in] fxmlPath Percorso nel classpath della risorsa FXML di destinazione.
+     * @param[in] nomeVista Nome leggibile della vista per i messaggi di errore.
+     */
     private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista) {
         try {
             annullaOperazione();
@@ -733,11 +853,28 @@ public class ControllerPrenotazione implements Initializable {
         }
     }
 
+    /**
+     * @brief Aggiorna il filtro di ricerca delle prenotazioni su evento di tastiera nel campo di ricerca.
+     *
+     * @pre @c listaFiltrata != null
+     * @post Applica il filtro corrispondente al testo corrente in @c searchField.
+     *
+     * @param[in] event Evento di tastiera sul campo di ricerca.
+     */
     @FXML
     private void cercaPrenotazioni(KeyEvent event) {
         applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
     }
 
+    /**
+     * @brief Filtra @c listaFiltrata per codice, attività, denominazione, docente, aula o data.
+     *
+     * @pre @c listaFiltrata != null
+     * @post La riga bozza (@c rigaNuova), se presente, resta visibile; le altre righe
+     *       rispettano il criterio di ricerca case-insensitive.
+     *
+     * @param[in] testo Testo di ricerca inserito dall'utente (può essere @c null).
+     */
     private void applicaFiltroRicerca(String testo) {
         String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
 
@@ -757,6 +894,16 @@ public class ControllerPrenotazione implements Initializable {
 
     // --- Editing Inline e Helper ---
 
+    /**
+     * @brief Seleziona la riga bozza nella tabella e avvia l'editing sulla colonna specificata.
+     *
+     * @pre @c tableViewPrenotazioni != null
+     * @post Se @c prenotazione == rigaNuova ed è presente in tabella, seleziona la riga, scorre
+     *       fino ad essa e avvia l'editing su @c col.
+     *
+     * @param[in] prenotazione Istanza della riga bozza da selezionare.
+     * @param[in] col Colonna su cui attivare la modifica.
+     */
     private void selezionaEModificaPrenotazione(Prenotazione prenotazione, TableColumn<Prenotazione, ?> col) {
         Platform.runLater(() -> {
             if (prenotazione == null || prenotazione != rigaNuova) {
@@ -789,6 +936,16 @@ public class ControllerPrenotazione implements Initializable {
         });
     }
 
+    /**
+     * @brief Salva nella bozza corrente il testo digitato per la colonna testuale indicata.
+     *
+     * @pre @c col != null
+     * @post Aggiorna @c bozzaTipoAttivita, @c bozzaDenominazione, @c bozzaData,
+     *       @c bozzaOraInizio o @c bozzaOraFine con @c testo.
+     *
+     * @param[in] col Colonna testuale modificata sulla riga bozza.
+     * @param[in] testo Valore testuale da memorizzare.
+     */
     private void salvaBozzaTesto(TableColumn<Prenotazione, String> col, String testo) {
         if (col == colTipoAttivita) bozzaTipoAttivita = testo;
         else if (col == colDenominazione) bozzaDenominazione = testo;
@@ -797,6 +954,12 @@ public class ControllerPrenotazione implements Initializable {
         else if (col == colOraFine) bozzaOraFine = testo;
     }
 
+    /**
+     * @brief Azzera il riferimento alla riga bozza e ripristina tutti i campi temporanei.
+     *
+     * @post @c rigaNuova == null, stringhe bozza vuote, @c bozzaDocente == null,
+     *       @c bozzaAula == null e @c bozzaRicorrente == false.
+     */
     private void resetBozza() {
         rigaNuova = null;
         bozzaTipoAttivita = "";
@@ -809,24 +972,68 @@ public class ControllerPrenotazione implements Initializable {
         bozzaRicorrente = false;
     }
 
+    /**
+     * @brief Ripulisce una stringa dagli spazi iniziali e finali, restituendo stringa vuota se @c null.
+     *
+     * @post Restituisce una stringa non nulla.
+     *
+     * @param[in] valore Stringa da ripulire.
+     * @return Stringa trimmata oppure @c "" se @c valore è @c null.
+     */
     private String pulisci(String valore) {
         return valore != null ? valore.trim() : "";
     }
 
+    /**
+     * @brief Formatta i dati di un @c Docente per la visualizzazione nella tabella o nelle combo.
+     *
+     * @post Restituisce @c "" se @c d == null, altrimenti @c "Cognome Nome (email)".
+     *
+     * @param[in] d Docente da formattare.
+     * @return Rappresentazione testuale del docente.
+     */
     private String formattaDocente(Docente d) {
         if (d == null) return "";
         return d.getCognome() + " " + d.getNome() + " (" + d.getEmail() + ")";
     }
 
+    /**
+     * @brief Restituisce il codice di un'@c Aula per la visualizzazione nella tabella o nelle combo.
+     *
+     * @post Restituisce @c "" se @c a == null, altrimenti @c a.getCodice().
+     *
+     * @param[in] a Aula da formattare.
+     * @return Codice dell'aula oppure stringa vuota.
+     */
     private String formattaAula(Aula a) {
         if (a == null) return "";
         return a.getCodice();
     }
 
+    /**
+     * @brief Verifica se @c campo contiene la sottostringa @c filtro ignorando maiuscole/minuscole.
+     *
+     * @pre @c filtro != null
+     * @post Restituisce @c false se @c campo è @c null, altrimenti l'esito del confronto case-insensitive.
+     *
+     * @param[in] campo Valore testuale dell'entità.
+     * @param[in] filtro Sottostringa normalizzata in minuscolo.
+     * @return @c true se @c campo contiene @c filtro, @c false altrimenti.
+     */
     private boolean contiene(String campo, String filtro) {
         return campo != null && campo.toLowerCase(Locale.ROOT).contains(filtro);
     }
 
+    /**
+     * @brief Mostra una finestra di dialogo modale JavaFX con il messaggio indicato.
+     *
+     * @pre @c tipo != null
+     * @post Visualizza l'alert e attende la chiusura da parte dell'utente.
+     *
+     * @param[in] tipo Tipologia dell'alert JavaFX.
+     * @param[in] titolo Titolo della finestra di dialogo.
+     * @param[in] messaggio Testo del messaggio.
+     */
     private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
@@ -835,6 +1042,16 @@ public class ControllerPrenotazione implements Initializable {
         alert.showAndWait();
     }
 
+    /**
+     * @brief Converte una stringa oraria (anche con punto come separatore) in @c LocalTime.
+     *
+     * @pre testo != null && !testo.trim().isEmpty()
+     * @post Restituisce il @c LocalTime corrispondente secondo @c FORMATO_ORA (@c H:mm).
+     *
+     * @param[in] testo Stringa rappresentante l'orario (es. @c "09:00" o @c "9.30").
+     * @return Istanza di @c LocalTime parsata.
+     * @throws DateTimeParseException Se @c testo non rispetta il formato orario atteso.
+     */
     private LocalTime parseOra(String testo) {
         String normalizzato = testo.trim().replace('.', ':');
         return LocalTime.parse(normalizzato, FORMATO_ORA);

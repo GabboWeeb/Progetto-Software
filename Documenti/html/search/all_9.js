@@ -1,16 +1,8 @@
 var searchData=
 [
-  ['repository_0',['Repository',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
-  ['repository_2ejava_1',['Repository.java',['../_repository_8java.html',1,'']]],
-  ['repository_3c_20aula_20_3e_2',['Repository&lt; Aula &gt;',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
-  ['repository_3c_20docente_20_3e_3',['Repository&lt; Docente &gt;',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
-  ['repository_3c_20prenotazione_20_3e_4',['Repository&lt; Prenotazione &gt;',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
-  ['repository_3c_20segreteria_3a_3amodel_3a_3aaula_20_3e_5',['Repository&lt; Segreteria::Model::Aula &gt;',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
-  ['repository_3c_20segreteria_3a_3amodel_3a_3adocente_20_3e_6',['Repository&lt; Segreteria::Model::Docente &gt;',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
-  ['repository_3c_20segreteria_3a_3amodel_3a_3aprenotazione_20_3e_7',['Repository&lt; Segreteria::Model::Prenotazione &gt;',['../interface_segreteria_1_1_repository_1_1_repository.html',1,'Segreteria::Repository']]],
-  ['repositoryfactory_8',['RepositoryFactory',['../class_segreteria_1_1_repository_1_1_repository_factory.html',1,'Segreteria::Repository']]],
-  ['repositoryfactory_2ejava_9',['RepositoryFactory.java',['../_repository_factory_8java.html',1,'']]],
-  ['rimuovi_10',['rimuovi',['../class_segreteria_1_1_service_1_1_gestione_aula.html#acc7d9285d7f9014255309961fa18efe4',1,'Segreteria.Service.GestioneAula.rimuovi()'],['../class_segreteria_1_1_service_1_1_gestione_docente.html#a80c95f07c5bd4cb9f11cff0df56c94c3',1,'Segreteria.Service.GestioneDocente.rimuovi()'],['../class_segreteria_1_1_service_1_1_gestione_prenotazione.html#a02ad8d002e44b53796858a8937405673',1,'Segreteria.Service.GestionePrenotazione.rimuovi()'],['../interface_segreteria_1_1_service_1_1_gestore.html#ada7959f07b2c0b1f6634f7eb916b9454',1,'Segreteria.Service.Gestore.rimuovi()']]],
-  ['rimuoviperaula_11',['rimuoviPerAula',['../class_segreteria_1_1_service_1_1_gestione_prenotazione.html#aa0dc5ff485088532598e27e7084ed820',1,'Segreteria::Service::GestionePrenotazione']]],
-  ['rimuoviperdocente_12',['rimuoviPerDocente',['../class_segreteria_1_1_service_1_1_gestione_prenotazione.html#a731f6e6643b6bec19ae7b2be83579a46',1,'Segreteria::Service::GestionePrenotazione']]]
+  ['prenotazione_0',['Prenotazione',['../class_segreteria_1_1_model_1_1_prenotazione.html',1,'Segreteria.Model.Prenotazione'],['../class_segreteria_1_1_model_1_1_prenotazione.html#ad76bc7fa63bb2200341c6e95736b8b8f',1,'Segreteria.Model.Prenotazione.Prenotazione(String tipoAttivita, String denominazione, Docente docente, Aula aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente)'],['../class_segreteria_1_1_model_1_1_prenotazione.html#a9f813046df681e7f516f32c039ff60e9',1,'Segreteria.Model.Prenotazione.Prenotazione(String codice, String tipoAttivita, String denominazione, Docente docente, Aula aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente)']]],
+  ['prenotazione_2ejava_1',['Prenotazione.java',['../_prenotazione_8java.html',1,'']]],
+  ['prenotazionetest_2',['PrenotazioneTest',['../class_segreteria_1_1_model_1_1_prenotazione_test.html',1,'Segreteria.Model.PrenotazioneTest'],['../class_segreteria_1_1_model_1_1_prenotazione_test.html#a99024d1f976541975a407384328338f8',1,'Segreteria.Model.PrenotazioneTest.PrenotazioneTest()']]],
+  ['prenotazionetest_2ejava_3',['PrenotazioneTest.java',['../_prenotazione_test_8java.html',1,'']]],
+  ['pulisciprenotazioniscadute_4',['pulisciPrenotazioniScadute',['../class_segreteria_1_1_service_1_1_gestione_prenotazione.html#ad136eb4fbffd31861a280827dc528db8',1,'Segreteria::Service::GestionePrenotazione']]]
 ];

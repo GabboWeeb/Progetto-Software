@@ -1,9 +1,7 @@
 var searchData=
 [
-  ['main_0',['Main',['../class_segreteria_1_1_main_1_1_main.html',1,'Segreteria::Main']]],
-  ['main_1',['main',['../class_segreteria_1_1_main_1_1_main.html#a796dd0ff1fb98dc37622292de404af19',1,'Segreteria::Main::Main']]],
-  ['main_2ejava_2',['Main.java',['../_main_8java.html',1,'']]],
-  ['modifica_3',['modifica',['../class_segreteria_1_1_service_1_1_gestione_aula.html#a240bb3e6fca6abbb20a96667a65f9db3',1,'Segreteria.Service.GestioneAula.modifica()'],['../class_segreteria_1_1_service_1_1_gestione_docente.html#a7716a7665a5b871e1cb8e67f959fbf68',1,'Segreteria.Service.GestioneDocente.modifica()'],['../interface_segreteria_1_1_service_1_1_gestore_modificabile.html#ad0aa9ed469b722b842b4c2a2996fa690',1,'Segreteria.Service.GestoreModificabile.modifica()']]],
-  ['modificaaula_4',['modificaAula',['../class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#a2aec3b7e60e0298e9fbea26e29a67654',1,'Segreteria::UI::Controller::ControllerAula']]],
-  ['modificadocente_5',['modificaDocente',['../class_segreteria_1_1_u_i_1_1_controller_1_1_controller_docente.html#a92ecd2359bb2afae8567bc58b5492b62',1,'Segreteria::UI::Controller::ControllerDocente']]]
+  ['initialize_0',['initialize',['../class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#ab6142c7fd807c30cb3a81eccc0dfbc2a',1,'Segreteria.UI.Controller.ControllerAula.initialize()'],['../class_segreteria_1_1_u_i_1_1_controller_1_1_controller_docente.html#abdc1ff214cdbbbd9e4f084bc76c238bd',1,'Segreteria.UI.Controller.ControllerDocente.initialize()'],['../class_segreteria_1_1_u_i_1_1_controller_1_1_controller_home.html#ae036d4b85a903674eddf1f4148b5d0d8',1,'Segreteria.UI.Controller.ControllerHome.initialize()'],['../class_segreteria_1_1_u_i_1_1_controller_1_1_controller_prenotazione.html#acbba1aa2f883373eea13c1349f6533ee',1,'Segreteria.UI.Controller.ControllerPrenotazione.initialize()']]],
+  ['isincorso_1',['isInCorso',['../class_segreteria_1_1_model_1_1_prenotazione.html#a44769ab1a0ac33e810f303ab6f193976',1,'Segreteria::Model::Prenotazione']]],
+  ['isricorrente_2',['isRicorrente',['../class_segreteria_1_1_model_1_1_prenotazione.html#a555816b396aae3f5262f1cc35aa98768',1,'Segreteria::Model::Prenotazione']]],
+  ['isscaduta_3',['isScaduta',['../class_segreteria_1_1_model_1_1_prenotazione.html#a3ca7d9edd4dddeedc778cd978c9d916d',1,'Segreteria::Model::Prenotazione']]]
 ];

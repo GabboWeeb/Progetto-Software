@@ -1,15 +1,18 @@
 /**
  * @file ControllerAula.java
- * @brief Controller MVC per la gestione delle aule.
+ * @brief Controller MVC per la gestione delle aule universitarie nella vista JavaFX.
  *
- * @details Coordina le interazioni tra la vista Aule e i servizi
- * GestioneAula, GestioneDocente e GestionePrenotazione, gestendo caricamento,
- * ricerca, inserimento in testa, modifica inline ed eliminazione (con rimozione
- * in cascata delle prenotazioni associate).
+ * @details Coordina l'interfaccia utente @c Aule.fxml con i servizi @c GestioneAula,
+ * @c GestioneDocente e @c GestionePrenotazione secondo il paradigma Design by
+ * Contract: gestisce inizializzazione della tabella, orologio live, ricerca con
+ * filtro su campi e capienza minima, inserimento in testa con bozza editabile,
+ * modifica inline delle righe esistenti ed eliminazione con rimozione in cascata
+ * delle prenotazioni associate.
  *
  * @invariant gestoreAule != null
  * @invariant gestoreDocenti != null
  * @invariant gestorePrenotazioni != null
+ * @invariant rigaNuova == null || (bozzaNome != null && bozzaEdificio != null && bozzaPiano != null && bozzaCapienza >= 0)
  *
  * @date Dicembre 09, 2026
  * @version 1.7
@@ -58,6 +61,10 @@ import javafx.util.Duration;
 import javafx.util.StringConverter;
 import javafx.util.converter.DefaultStringConverter;
 
+/**
+ * @class ControllerAula
+ * @brief Controller JavaFX per la visualizzazione, ricerca e manutenzione delle aule.
+ */
 public class ControllerAula implements Initializable {
 
     private final GestioneAula gestoreAule;
@@ -105,6 +112,14 @@ public class ControllerAula implements Initializable {
 
     // --- Costruttore ---
 
+    /**
+     * @brief Costruisce il controller istanziando i servizi di dominio necessari.
+     *
+     * @details Inizializza @c gestoreAule, @c gestoreDocenti e @c gestorePrenotazioni
+     * collegando le funzioni di lookup per e-mail docente e codice aula.
+     *
+     * @post @c this.gestoreAule != null && @c this.gestoreDocenti != null && @c this.gestorePrenotazioni != null
+     */
     public ControllerAula() {
         this.gestoreAule = new GestioneAula();
         this.gestoreDocenti = new GestioneDocente();
@@ -116,6 +131,17 @@ public class ControllerAula implements Initializable {
 
     // --- Inizializzazione e Caricamento ---
 
+    /**
+     * @brief Inizializza la vista tabellare, il filtro di ricerca, l'editing inline e l'orologio.
+     *
+     * @pre @c tableViewAule, @c colId, @c colEdificio, @c colPiano, @c colNome, @c colCapienza,
+     *      @c colActions e @c lblDateTime sono iniettati da @c FXMLLoader.
+     * @post Le liste osservabili, il filtro e l'ordinamento della tabella sono collegati;
+     *       i dati delle aule sono caricati e @c clockTimeline è avviata.
+     *
+     * @param[in] location URL di localizzazione della risorsa FXML (può essere @c null).
+     * @param[in] resources Risorse di localizzazione associate (può essere @c null).
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         listaAule = FXCollections.observableArrayList();
@@ -227,6 +253,13 @@ public class ControllerAula implements Initializable {
         clockTimeline.play();
     }
 
+    /**
+     * @brief Reimposta la bozza di inserimento e ricarica tutte le aule nella tabella.
+     *
+     * @pre @c gestoreAule != null && @c listaAule != null && @c tableViewAule != null
+     * @post @c rigaNuova == null, i campi bozza sono azzerati e @c listaAule contiene
+     *       le aule restituite da @c gestoreAule.getTutti().
+     */
     public void caricaVista() {
         resetBozza();
         listaAule.setAll(gestoreAule.getTutti());
@@ -235,11 +268,26 @@ public class ControllerAula implements Initializable {
 
     // --- Operazioni CRUD ---
 
+    /**
+     * @brief Gestisce l'evento del pulsante di aggiunta avviando l'inserimento di una nuova aula.
+     *
+     * @pre @c event != null (o invocazione da controllo FXML)
+     * @post Avvia la procedura di inserimento in testa tramite @c avviaInserimentoAula().
+     *
+     * @param[in] event Evento d'azione generato dal pulsante di aggiunta.
+     */
     @FXML
     void aggiungiAula(ActionEvent event) {
         avviaInserimentoAula();
     }
 
+    /**
+     * @brief Prepara e avvia l'inserimento inline di una nuova aula in testa alla tabella.
+     *
+     * @pre @c listaAule != null && @c tableViewAule != null
+     * @post Se non era già attiva una bozza, crea @c rigaNuova in posizione 0 di @c listaAule
+     *       e imposta la modifica sulla colonna @c colEdificio.
+     */
     public void avviaInserimentoAula() {
         tableViewAule.edit(-1, null);
         tableViewAule.getSortOrder().clear();
@@ -258,6 +306,16 @@ public class ControllerAula implements Initializable {
         selezionaEModificaAula(rigaNuova, colEdificio);
     }
 
+    /**
+     * @brief Valida i campi della bozza corrente, registra la nuova aula e aggiorna la vista.
+     *
+     * @pre @c gestoreAule != null
+     * @post Se @c rigaNuova == null: nessuna modifica allo stato.
+     * @post Se tutti i campi della bozza sono validi e @c gestoreAule.aggiungi(...) restituisce
+     *       @c true: la nuova aula è salvata, la bozza è resettata e la vista è ricaricata.
+     * @post Se mancano campi o i dati non sono validi: viene mostrato un avviso e il focus
+     *       resta sul campo da correggere senza aggiungere l'aula.
+     */
     private void confermaNuovaAula() {
         if (rigaNuova == null) {
             return;
@@ -298,6 +356,21 @@ public class ControllerAula implements Initializable {
         }
     }
 
+    /**
+     * @brief Aggiorna un'aula esistente tramite @c gestoreAule e ricarica la tabella.
+     *
+     * @pre @c gestoreAule != null
+     * @post Se @c codice è valido e @c gestoreAule.modifica(...) restituisce @c true:
+     *       l'aula è aggiornata e la vista viene ricaricata.
+     * @post Se il codice non è valido o i dati violano i vincoli di @c Aula: viene mostrato
+     *       un alert e la tabella viene rinfrescata senza applicare modifiche invalide.
+     *
+     * @param[in] codice Codice identificativo dell'aula da modificare.
+     * @param[in] nome Nuova denominazione dell'aula.
+     * @param[in] edificio Nuovo edificio dell'aula.
+     * @param[in] piano Nuovo piano dell'aula.
+     * @param[in] capienza Nuova capienza massima (> 0).
+     */
     public void modificaAula(String codice, String nome, String edificio, String piano, int capienza) {
         if (codice == null || codice.trim().isEmpty()) {
             mostraAlert(Alert.AlertType.WARNING, "Modifica aula", "Codice dell'aula non valido.");
@@ -319,6 +392,16 @@ public class ControllerAula implements Initializable {
         }
     }
 
+    /**
+     * @brief Chiede conferma ed elimina l'aula indicata insieme alle prenotazioni associate.
+     *
+     * @pre @c gestoreAule != null && @c gestorePrenotazioni != null
+     * @post Se l'utente conferma e @c gestoreAule.rimuovi(codice) restituisce @c true:
+     *       vengono rimosse in cascata le prenotazioni dell'aula e la vista viene ricaricata.
+     * @post Se l'utente annulla o il codice è vuoto/non trovato: lo stato resta invariato.
+     *
+     * @param[in] codice Codice identificativo dell'aula da eliminare.
+     */
     public void eliminaAula(String codice) {
         if (codice == null || codice.trim().isEmpty()) {
             return;
@@ -351,6 +434,13 @@ public class ControllerAula implements Initializable {
         }
     }
 
+    /**
+     * @brief Annulla l'inserimento in corso rimuovendo la riga bozza e azzerando i campi temporanei.
+     *
+     * @pre @c listaAule != null && @c tableViewAule != null
+     * @post Se @c rigaNuova != null: la riga bozza è rimossa da @c listaAule, @c rigaNuova
+     *       diventa @c null e le variabili bozza vengono resettate.
+     */
     public void annullaOperazione() {
         if (rigaNuova != null) {
             tableViewAule.edit(-1, null);
@@ -362,21 +452,56 @@ public class ControllerAula implements Initializable {
 
     // --- Navigazione e Ricerca ---
 
+    /**
+     * @brief Naviga verso la vista Home.
+     *
+     * @pre @c event != null
+     * @post Chiude eventuali operazioni/timer correnti e sostituisce la radice della scena con @c Home.fxml.
+     *
+     * @param[in] event Evento che ha attivato la navigazione.
+     */
     @FXML
     public void apriGestioneHome(ActionEvent event) {
         cambiaVista(event, "/Segreteria/UI/View/Home.fxml", "Gestione Home");
     }
 
+    /**
+     * @brief Naviga verso la vista Prenotazioni.
+     *
+     * @pre @c event != null
+     * @post Chiude eventuali operazioni/timer correnti e sostituisce la radice della scena con @c Prenotazioni.fxml.
+     *
+     * @param[in] event Evento che ha attivato la navigazione.
+     */
     @FXML
     public void apriGestionePrenotazioni(ActionEvent event) {
         cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml", "Gestione Prenotazioni");
     }
 
+    /**
+     * @brief Naviga verso la vista Docenti.
+     *
+     * @pre @c event != null
+     * @post Chiude eventuali operazioni/timer correnti e sostituisce la radice della scena con @c Docenti.fxml.
+     *
+     * @param[in] event Evento che ha attivato la navigazione.
+     */
     @FXML
     public void apriGestioneDocenti(ActionEvent event) {
         cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti");
     }
 
+    /**
+     * @brief Sostituisce la radice della scena corrente caricando il file FXML indicato.
+     *
+     * @pre @c event != null && @c fxmlPath != null && !fxmlPath.isEmpty()
+     * @post Annulla l'eventuale bozza, arresta @c clockTimeline e aggiorna la scena; in caso
+     *       di errore di caricamento mostra un alert senza terminare l'applicazione.
+     *
+     * @param[in] event Evento d'azione associato a un @c Node appartenente alla @c Scene.
+     * @param[in] fxmlPath Percorso nel classpath della risorsa FXML di destinazione.
+     * @param[in] nomeVista Etichetta leggibile della vista usata nei messaggi di errore.
+     */
     private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista) {
         try {
             annullaOperazione();
@@ -392,11 +517,28 @@ public class ControllerAula implements Initializable {
         }
     }
 
+    /**
+     * @brief Aggiorna il filtro di ricerca delle aule al rilascio/pressione di tasti nel campo di ricerca.
+     *
+     * @pre @c listaFiltrata != null
+     * @post Applica il filtro corrispondente al testo corrente in @c searchField.
+     *
+     * @param[in] event Evento di tastiera sul campo di ricerca.
+     */
     @FXML
     public void cercaAule(KeyEvent event) {
         applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
     }
 
+    /**
+     * @brief Filtra @c listaFiltrata per codice, nome, edificio, piano o capienza minima.
+     *
+     * @pre @c listaFiltrata != null
+     * @post La riga bozza (@c rigaNuova), se presente, resta visibile; le altre righe
+     *       rispettano il criterio testuale o numerico (capienza >= valore intero > 0).
+     *
+     * @param[in] testo Testo di ricerca inserito dall'utente (può essere @c null).
+     */
     private void applicaFiltroRicerca(String testo) {
         String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
         Integer minima = null;
@@ -421,6 +563,17 @@ public class ControllerAula implements Initializable {
 
     // --- Editing Inline e Helper ---
 
+    /**
+     * @brief Configura una colonna editabile della tabella con controllo di validità e salvataggio inline.
+     *
+     * @pre @c col != null && @c converter != null && @c tableViewAule != null
+     * @post La colonna supporta la modifica tramite @c TextField con gestione di @c INVIO,
+     *       perdita di focus, @c ESC e conversione tramite @c converter.
+     *
+     * @tparam T Tipo del valore della colonna.
+     * @param[in] col Colonna di @c TableView da configurare.
+     * @param[in] converter Convertitore tra valore di dominio @c T e rappresentazione testuale.
+     */
     private <T> void configuraColonna(TableColumn<Aula, T> col, StringConverter<T> converter) {
         col.setEditable(true);
         col.setCellFactory(c -> new TableCell<Aula, T>() {
@@ -570,6 +723,16 @@ public class ControllerAula implements Initializable {
         });
     }
 
+    /**
+     * @brief Seleziona la riga bozza nella tabella e avvia l'editing sulla colonna specificata.
+     *
+     * @pre @c tableViewAule != null
+     * @post Se @c aula == rigaNuova ed è presente in tabella, seleziona la riga, scorre
+     *       fino ad essa e avvia l'editing su @c col.
+     *
+     * @param[in] aula Istanza della riga bozza da selezionare.
+     * @param[in] col Colonna su cui attivare la modifica.
+     */
     private void selezionaEModificaAula(Aula aula, TableColumn<Aula, ?> col) {
         Platform.runLater(() -> {
             if (aula == null || aula != rigaNuova) {
@@ -602,6 +765,16 @@ public class ControllerAula implements Initializable {
         });
     }
 
+    /**
+     * @brief Avanza al campo successivo della riga bozza oppure conferma il salvataggio dopo @c colCapienza.
+     *
+     * @pre @c a != null && @c col != null
+     * @post Passa alla colonna successiva nella sequenza Edificio -> Piano -> Nome -> Capienza,
+     *       oppure pianifica @c confermaNuovaAula() se si era su @c colCapienza.
+     *
+     * @param[in] a Riga bozza in inserimento.
+     * @param[in] col Colonna appena confermata.
+     */
     private void avanzaSuRigaNuova(Aula a, TableColumn<Aula, ?> col) {
         if (col == colEdificio) {
             selezionaEModificaAula(a, colPiano);
@@ -614,6 +787,16 @@ public class ControllerAula implements Initializable {
         }
     }
 
+    /**
+     * @brief Aggiorna il campo corrispondente della bozza con il valore confermato.
+     *
+     * @pre @c col != null
+     * @post Aggiorna @c bozzaNome, @c bozzaEdificio, @c bozzaPiano o @c bozzaCapienza.
+     *
+     * @tparam T Tipo del valore modificato.
+     * @param[in] col Colonna modificata.
+     * @param[in] valore Nuovo valore inserito per la colonna.
+     */
     private <T> void salvaBozza(TableColumn<Aula, T> col, T valore) {
         if (col == colNome) {
             bozzaNome = pulisci((String) valore);
@@ -626,6 +809,17 @@ public class ControllerAula implements Initializable {
         }
     }
 
+    /**
+     * @brief Propaga la modifica di una cella di un'aula già salvata se il valore è cambiato.
+     *
+     * @pre @c a != null && @c col != null
+     * @post Se almeno un campo differisce dal valore attuale di @c a, invoca @c modificaAula(...).
+     *
+     * @tparam T Tipo del valore modificato.
+     * @param[in] a Aula esistente modificata.
+     * @param[in] col Colonna modificata.
+     * @param[in] valore Nuovo valore committato.
+     */
     private <T> void applicaModificaEsistente(Aula a, TableColumn<Aula, T> col, T valore) {
         String nuovoNome = (col == colNome) ? pulisci((String) valore) : a.getNome();
         String nuovoEdificio = (col == colEdificio) ? pulisci((String) valore) : a.getEdificio();
@@ -643,6 +837,12 @@ public class ControllerAula implements Initializable {
         }
     }
 
+    /**
+     * @brief Azzera il riferimento alla riga bozza e tutti i campi temporanei di inserimento.
+     *
+     * @post @c rigaNuova == null && bozzaNome.isEmpty() && bozzaEdificio.isEmpty()
+     *       && bozzaPiano.isEmpty() && bozzaCapienza == 0
+     */
     private void resetBozza() {
         rigaNuova = null;
         bozzaNome = "";
@@ -651,18 +851,54 @@ public class ControllerAula implements Initializable {
         bozzaCapienza = 0;
     }
 
+    /**
+     * @brief Verifica se una riga può essere modificata nello stato corrente della tabella.
+     *
+     * @post Restituisce @c true solo se @c a != null e non è bloccata da una bozza attiva su un'altra riga.
+     *
+     * @param[in] a Riga candidata all'editing.
+     * @return @c true se la cella è modificabile, @c false altrimenti.
+     */
     private boolean isCellaModificabile(Aula a) {
         return a != null && (rigaNuova == null || a == rigaNuova);
     }
 
+    /**
+     * @brief Ripulisce una stringa dagli spazi iniziali e finali, restituendo stringa vuota se @c null.
+     *
+     * @post Restituisce una stringa non nulla.
+     *
+     * @param[in] valore Stringa da ripulire.
+     * @return Stringa trimmata oppure @c "" se @c valore è @c null.
+     */
     private String pulisci(String valore) {
         return valore != null ? valore.trim() : "";
     }
 
+    /**
+     * @brief Verifica se @c campo contiene la sottostringa @c filtro ignorando maiuscole/minuscole.
+     *
+     * @pre @c filtro != null
+     * @post Restituisce @c false se @c campo è @c null, altrimenti l'esito del confronto case-insensitive.
+     *
+     * @param[in] campo Valore testuale dell'entità.
+     * @param[in] filtro Sottostringa già normalizzata in minuscolo.
+     * @return @c true se @c campo contiene @c filtro, @c false altrimenti.
+     */
     private boolean contiene(String campo, String filtro) {
         return campo != null && campo.toLowerCase(Locale.ROOT).contains(filtro);
     }
 
+    /**
+     * @brief Mostra una finestra di dialogo modale con il messaggio indicato.
+     *
+     * @pre @c tipo != null
+     * @post Visualizza l'alert e attende la chiusura da parte dell'utente.
+     *
+     * @param[in] tipo Gravità/tipologia dell'alert JavaFX.
+     * @param[in] titolo Titolo della finestra di dialogo.
+     * @param[in] messaggio Testo descrittivo del messaggio.
+     */
     private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);

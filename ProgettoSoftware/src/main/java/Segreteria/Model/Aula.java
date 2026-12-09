@@ -1,10 +1,12 @@
 /**
  * @file Aula.java
- * @brief Definizione della classe di modello Aula.
+ * @brief Modello di dominio che rappresenta un'aula universitaria.
  *
- * @details Rappresenta un'aula universitaria gestita dalla segreteria,
- * identificata univocamente da un codice immutabile e caratterizzata da
- * nome, edificio, piano e capienza.
+ * @details Definisce l'entità @c Aula gestita dal sistema di segreteria,
+ * identificata in modo univoco e immutabile dal campo @c codice (formato
+ * @c AUL-XXXXXXXX) e caratterizzata dagli attributi mutabili @c nome,
+ * @c edificio, @c piano e @c capienza. Implementa @c Comparable per
+ * l'ordinamento naturale sul codice e @c Serializable per la persistenza.
  *
  * @invariant codice != null && !codice.trim().isEmpty()
  * @invariant nome != null && !nome.trim().isEmpty()
@@ -12,6 +14,7 @@
  * @invariant piano != null && !piano.trim().isEmpty()
  * @invariant capienza > 0
  *
+ * @author Segreteria
  * @date Dicembre 07, 2026
  * @version 1.1
  */
@@ -21,59 +24,94 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * @class Aula
+ * @brief Rappresenta un'aula fisica con codice univoco e capienza positiva.
+ *
+ * @details Garantisce che ogni istanza rispetti i vincoli di dominio fin dalla
+ * costruzione e durante le successive modifiche tramite setter. L'uguaglianza
+ * (@c equals), l'hash (@c hashCode) e l'ordinamento (@c compareTo) sono basati
+ * esclusivamente su @c codice normalizzato in maiuscolo.
+ */
 public class Aula implements Comparable<Aula>, Serializable {
 
+    /**
+     * @brief Identificatore di versione per la serializzazione Java.
+     *
+     * @details Va incrementato qualora vengano apportate modifiche incompatibili
+     * alla struttura serializzabile della classe.
+     */
     private static final long serialVersionUID = 1L;
-    /* Sigillo di Compatibilità: Assicura alla JVM che la struttura dell'Aula 
-       sia ancora compatibile con i dati salvati nel file, 
-       se cambia passi a una versione nuova esempio 2L */
+
+    /**
+     * @brief Codice identificativo univoco e immutabile dell'aula (es. @c AUL-1A2B3C4D).
+     */
     private final String codice;
+
+    /**
+     * @brief Denominazione dell'aula (es. @c P1, @c LAB-INFO).
+     */
     private String nome;
+
+    /**
+     * @brief Edificio o plesso in cui è collocata l'aula.
+     */
     private String edificio;
+
+    /**
+     * @brief Piano dell'edificio in cui si trova l'aula.
+     */
     private String piano;
+
+    /**
+     * @brief Numero massimo di posti a sedere disponibili nell'aula (strettamente maggiore di zero).
+     */
     private int capienza;
 
     /**
-     * @brief Costruttore della classe Aula con generazione automatica del codice.
+     * @brief Costruisce una nuova istanza di @c Aula generando automaticamente il codice univoco.
      *
-     * @details Inizializza una nuova istanza di Aula validando i parametri
-     * forniti e assegnando automaticamente un codice identificativo univoco.
+     * @details Genera un codice tramite @c generaCodice() e delega l'inizializzazione e la
+     * validazione di tutti i campi al costruttore @c Aula(String, String, String, String, int).
      *
      * @pre nome != null && !nome.trim().isEmpty()
      * @pre edificio != null && !edificio.trim().isEmpty()
      * @pre piano != null && !piano.trim().isEmpty()
      * @pre capienza > 0
-     * @post Tutti gli attributi sono inizializzati e il codice univoco è generato.
+     * @post Viene creata un'istanza valida di @c Aula con codice @c AUL-XXXXXXXX e campi ripuliti.
      *
-     * @param[in] nome:     Denominazione dell'aula.
-     * @param[in] edificio: Edificio in cui è situata l'aula.
-     * @param[in] piano:    Piano dell'edificio in cui si trova l'aula.
-     * @param[in] capienza: Numero massimo di posti disponibili nell'aula.
-     * @throws IllegalArgumentException se uno dei parametri viola le precondizioni.
+     * @param[in] nome Denominazione dell'aula.
+     * @param[in] edificio Edificio di appartenenza dell'aula.
+     * @param[in] piano Piano in cui è ubicata l'aula.
+     * @param[in] capienza Capienza massima dell'aula (deve essere maggiore di zero).
+     * @throws IllegalArgumentException Se @c nome, @c edificio o @c piano sono @c null o vuoti,
+     *                                  oppure se @c capienza è minore o uguale a zero.
      */
     public Aula(String nome, String edificio, String piano, int capienza) {
         this(generaCodice(), nome, edificio, piano, capienza);
     }
 
     /**
-     * @brief Costruttore della classe Aula con codice esplicito.
+     * @brief Costruisce una nuova istanza di @c Aula con codice identificativo esplicito.
      *
-     * @details Consente di istanziare un'aula specificandone direttamente il codice
-     * identificativo (utile in fase di caricamento da file o assegnazione da Service).
+     * @details Valida e ripulisce dagli spazi perimetrali tutti i campi testuali, converte
+     * @c codice in maiuscolo e verifica che @c capienza sia strettamente positiva. Indicato
+     * per il caricamento da repository o per assegnare un codice noto.
      *
      * @pre codice != null && !codice.trim().isEmpty()
      * @pre nome != null && !nome.trim().isEmpty()
      * @pre edificio != null && !edificio.trim().isEmpty()
      * @pre piano != null && !piano.trim().isEmpty()
      * @pre capienza > 0
-     * @post Tutti gli attributi sono validati e inizializzati.
+     * @post Tutti gli attributi sono inizializzati nel rispetto degli invarianti di classe.
      *
-     * @param[in] codice:   Codice identificativo univoco dell'aula.
-     * @param[in] nome:     Denominazione dell'aula.
-     * @param[in] edificio: Edificio in cui è situata l'aula.
-     * @param[in] piano:    Piano dell'edificio in cui si trova l'aula.
-     * @param[in] capienza: Numero massimo di posti disponibili nell'aula.
-     * @throws IllegalArgumentException se uno dei parametri viola le precondizioni.
+     * @param[in] codice Codice identificativo dell'aula (normalizzato in maiuscolo).
+     * @param[in] nome Denominazione dell'aula.
+     * @param[in] edificio Edificio di appartenenza dell'aula.
+     * @param[in] piano Piano in cui è ubicata l'aula.
+     * @param[in] capienza Capienza massima dell'aula (deve essere maggiore di zero).
+     * @throws IllegalArgumentException Se uno dei campi testuali è @c null o vuoto/blank,
+     *                                  oppure se @c capienza è minore o uguale a zero.
      */
     public Aula(String codice, String nome, String edificio, String piano, int capienza) {
         this.codice = validaTesto(codice, "codice").toUpperCase();
@@ -84,22 +122,23 @@ public class Aula implements Comparable<Aula>, Serializable {
     }
 
     /**
-     * @brief Genera un codice identificativo univoco indipendente dagli attributi mutabili.
+     * @brief Genera un codice identificativo univoco nel formato @c AUL-XXXXXXXX.
      *
-     * @return Codice univoco nel formato "AUL-XXXXXXXX".
+     * @details Utilizza i primi 8 caratteri esadecimali in maiuscolo di un @c UUID casuale.
+     *
+     * @return Nuova stringa di codice nel formato @c AUL-XXXXXXXX.
      */
     private static String generaCodice() {
         return "AUL-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        /* In questo modo un'aula ha la possibilità di pescare lo stesso codice di un'altra inferiore allo 0,01% fino a 1000 aule registrate */
     }
 
     /**
-     * @brief Valida una stringa verificando che non sia nulla o composta da soli spazi.
+     * @brief Valida una stringa obbligatoria e rimuove gli spazi bianchi iniziali e finali.
      *
-     * @param[in] valore: Valore da validare.
-     * @param[in] campo:  Nome del campo per comporre il messaggio di errore.
-     * @return La stringa ripulita dagli spazi superflui iniziali e finali.
-     * @throws IllegalArgumentException se valore è nullo o vuoto/blank.
+     * @param[in] valore Stringa da verificare.
+     * @param[in] campo Nome del campo coinvolto, usato nel messaggio di eccezione.
+     * @return Stringa ripulita con @c trim().
+     * @throws IllegalArgumentException Se @c valore è @c null oppure vuoto dopo @c trim().
      */
     private static String validaTesto(String valore, String campo) {
         if (valore == null || valore.trim().isEmpty()) {
@@ -109,11 +148,11 @@ public class Aula implements Comparable<Aula>, Serializable {
     }
 
     /**
-     * @brief Valida la capienza dell'aula.
+     * @brief Valida la capienza massima dell'aula.
      *
-     * @param[in] capienza: Numero di posti da validare.
-     * @return La capienza validata.
-     * @throws IllegalArgumentException se capienza <= 0.
+     * @param[in] capienza Numero di posti da controllare.
+     * @return Lo stesso valore di @c capienza se strettamente positivo.
+     * @throws IllegalArgumentException Se @c capienza è minore o uguale a zero.
      */
     private static int validaCapienza(int capienza) {
         if (capienza <= 0) {
@@ -123,16 +162,18 @@ public class Aula implements Comparable<Aula>, Serializable {
     }
 
     /**
-     * @brief Restituisce il codice identificativo dell'aula.
-     * @return Il codice univoco dell'aula.
+     * @brief Restituisce il codice identificativo univoco dell'aula.
+     *
+     * @return Codice normalizzato in maiuscolo dell'aula.
      */
     public String getCodice() {
         return codice;
     }
 
     /**
-     * @brief Restituisce il nome dell'aula.
-     * @return Il nome dell'aula.
+     * @brief Restituisce la denominazione dell'aula.
+     *
+     * @return Nome corrente dell'aula.
      */
     public String getNome() {
         return nome;
@@ -140,15 +181,17 @@ public class Aula implements Comparable<Aula>, Serializable {
 
     /**
      * @brief Restituisce l'edificio in cui si trova l'aula.
-     * @return Il nome dell'edificio.
+     *
+     * @return Edificio corrente dell'aula.
      */
     public String getEdificio() {
         return edificio;
     }
 
     /**
-     * @brief Restituisce il piano in cui si trova l'aula.
-     * @return Il piano dell'aula.
+     * @brief Restituisce il piano in cui è situata l'aula.
+     *
+     * @return Piano corrente dell'aula.
      */
     public String getPiano() {
         return piano;
@@ -156,68 +199,77 @@ public class Aula implements Comparable<Aula>, Serializable {
 
     /**
      * @brief Restituisce la capienza massima dell'aula.
-     * @return Il numero di posti disponibili.
+     *
+     * @return Numero massimo di posti disponibili (> 0).
      */
     public int getCapienza() {
         return capienza;
     }
 
     /**
-     * @brief Imposta un nuovo nome per l'aula.
+     * @brief Aggiorna la denominazione dell'aula previa validazione.
      *
      * @pre nome != null && !nome.trim().isEmpty()
-     * @param[in] nome: Nuovo nome dell'aula.
-     * @throws IllegalArgumentException se nome è nullo o vuoto.
+     * @post @c this.nome è aggiornato con @c nome.trim().
+     *
+     * @param[in] nome Nuova denominazione dell'aula.
+     * @throws IllegalArgumentException Se @c nome è @c null o vuoto/blank.
      */
     public void setNome(String nome) {
         this.nome = validaTesto(nome, "nome");
     }
 
     /**
-     * @brief Imposta un nuovo edificio per l'aula.
+     * @brief Aggiorna l'edificio dell'aula previa validazione.
      *
      * @pre edificio != null && !edificio.trim().isEmpty()
-     * @param[in] edificio: Nuovo edificio dell'aula.
-     * @throws IllegalArgumentException se edificio è nullo o vuoto.
+     * @post @c this.edificio è aggiornato con @c edificio.trim().
+     *
+     * @param[in] edificio Nuovo edificio dell'aula.
+     * @throws IllegalArgumentException Se @c edificio è @c null o vuoto/blank.
      */
     public void setEdificio(String edificio) {
         this.edificio = validaTesto(edificio, "edificio");
     }
 
     /**
-     * @brief Imposta un nuovo piano per l'aula.
+     * @brief Aggiorna il piano dell'aula previa validazione.
      *
      * @pre piano != null && !piano.trim().isEmpty()
-     * @param[in] piano: Nuovo piano dell'aula.
-     * @throws IllegalArgumentException se piano è nullo o vuoto.
+     * @post @c this.piano è aggiornato con @c piano.trim().
+     *
+     * @param[in] piano Nuovo piano dell'aula.
+     * @throws IllegalArgumentException Se @c piano è @c null o vuoto/blank.
      */
     public void setPiano(String piano) {
         this.piano = validaTesto(piano, "piano");
     }
 
     /**
-     * @brief Imposta una nuova capienza per l'aula.
+     * @brief Aggiorna la capienza massima dell'aula previa validazione.
      *
      * @pre capienza > 0
-     * @param[in] capienza: Nuova capienza massima dell'aula.
-     * @throws IllegalArgumentException se capienza <= 0.
+     * @post @c this.capienza è aggiornata con @c capienza.
+     *
+     * @param[in] capienza Nuova capienza massima (deve essere maggiore di zero).
+     * @throws IllegalArgumentException Se @c capienza è minore o uguale a zero.
      */
     public void setCapienza(int capienza) {
         this.capienza = validaCapienza(capienza);
     }
 
     /**
-     * @brief Verifica l'uguaglianza tra questa aula e un altro oggetto.
+     * @brief Confronta questa istanza con un altro oggetto per verificarne l'uguaglianza logica.
      *
-     * @details Due istanze di Aula sono considerate uguali se e solo se
-     * possiedono lo stesso codice identificativo normalizzato.
+     * @details Due oggetti @c Aula sono uguali se e solo se @c obj è non nullo, è un'istanza
+     * di @c Aula e ha lo stesso @c codice.
      *
-     * @param[in] obj: Oggetto da confrontare con l'aula corrente.
-     * @return true se obj è un'istanza di Aula con lo stesso codice, false altrimenti.
+     * @param[in] obj Oggetto con cui confrontare l'istanza corrente.
+     * @return @c true se @c obj rappresenta un'aula con lo stesso @c codice, @c false altrimenti.
      */
     @Override
     public boolean equals(Object obj) {
-        if(obj == null) {
+        if (obj == null) {
             return false;
         }
         if (this == obj) {
@@ -231,9 +283,12 @@ public class Aula implements Comparable<Aula>, Serializable {
     }
 
     /**
-     * @brief Calcola il codice hash dell'aula coerentemente con equals().
+     * @brief Restituisce il codice hash calcolato sul campo immutabile @c codice.
      *
-     * @return Il valore hash basato sul codice identificativo.
+     * @details Coerente con @c equals(Object) per l'uso in collezioni basate su hash
+     * (come @c HashMap o @c HashSet).
+     *
+     * @return Valore hash associato a @c codice.
      */
     @Override
     public int hashCode() {
@@ -241,16 +296,17 @@ public class Aula implements Comparable<Aula>, Serializable {
     }
 
     /**
-     * @brief Confronta questa aula con un'altra per definirne l'ordinamento naturale.
+     * @brief Confronta questa aula con un'altra secondo l'ordinamento naturale sul @c codice.
      *
-     * @details L'ordinamento avviene in modo lessicografico sul codice identificativo,
-     * risultando coerente con equals().
+     * @details Esegue un confronto lessicografico standard tra @c this.codice e @c other.codice,
+     * risultando coerente con @c equals(Object).
      *
      * @pre other != null
-     * @param[in] other: L'altra aula con cui effettuare il confronto.
-     * @return Valore negativo, zero o positivo se questa aula precede,
-     *         è uguale o segue other.
-     * @throws NullPointerException se other è nullo.
+     *
+     * @param[in] other Istanza di @c Aula da confrontare.
+     * @return Valore negativo, zero o positivo se questa aula precede, coincide o segue
+     *         @c other nell'ordinamento per codice.
+     * @throws NullPointerException Se @c other è @c null.
      */
     @Override
     public int compareTo(Aula other) {
@@ -261,9 +317,9 @@ public class Aula implements Comparable<Aula>, Serializable {
     }
 
     /**
-     * @brief Restituisce una rappresentazione testuale dell'aula.
+     * @brief Restituisce una rappresentazione testuale leggibile dell'istanza.
      *
-     * @return Stringa contenente i dati principali dell'aula.
+     * @return Stringa formattata contenente @c codice, @c nome, @c edificio, @c piano e @c capienza.
      */
     @Override
     public String toString() {

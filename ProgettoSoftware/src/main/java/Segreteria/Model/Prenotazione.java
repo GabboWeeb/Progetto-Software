@@ -1,10 +1,13 @@
 /**
  * @file Prenotazione.java
- * @brief Definizione della classe di modello Prenotazione.
+ * @brief Modello immutabile che rappresenta una prenotazione di aula.
  *
- * @details Rappresenta una prenotazione di un'aula da parte di un docente per
- * una specifica attività didattica o accademica, in una determinata data e
- * fascia oraria, eventualmente con ricorrenza settimanale.
+ * @details Definisce l'entità @c Prenotazione gestita dalla segreteria,
+ * identificata in modo univoco da @c codice (formato @c PRE-XXXXXXXX) e
+ * associata a un @c Docente e a un'@c Aula in una determinata @c data e fascia
+ * oraria @c [oraInizio, oraFine), con supporto per la ricorrenza settimanale.
+ * Implementa @c Comparable per l'ordinamento cronologico e @c Serializable
+ * per la persistenza.
  *
  * @invariant codice != null && !codice.trim().isEmpty()
  * @invariant tipoAttivita != null && !tipoAttivita.trim().isEmpty()
@@ -14,6 +17,7 @@
  * @invariant data != null
  * @invariant oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
  *
+ * @author Segreteria
  * @date Dicembre 07, 2026
  * @version 1.1
  */
@@ -26,27 +30,76 @@ import java.time.LocalTime;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * @class Prenotazione
+ * @brief Rappresenta una prenotazione validata e immutabile di un'aula per un docente.
+ *
+ * @details Tutti gli attributi sono inizializzati alla costruzione e validati
+ * per garantire coerenza temporale e referenziale. L'uguaglianza (@c equals) e
+ * l'hash (@c hashCode) si basano sul @c codice normalizzato in maiuscolo,
+ * mentre l'ordinamento naturale (@c compareTo) ordina per @c data, @c oraInizio,
+ * @c oraFine e infine @c codice.
+ */
 public class Prenotazione implements Comparable<Prenotazione>, Serializable {
 
+    /**
+     * @brief Identificatore di versione per la serializzazione Java.
+     *
+     * @details Va aggiornato in caso di modifiche strutturali non compatibili con
+     * i file già salvati.
+     */
     private static final long serialVersionUID = 1L;
-    /* Sigillo di Compatibilità: assicura alla JVM che la struttura di Prenotazione
-       sia ancora compatibile con i dati salvati su file. */
 
+    /**
+     * @brief Codice identificativo univoco e immutabile della prenotazione (es. @c PRE-1A2B3C4D).
+     */
     private final String codice;
+
+    /**
+     * @brief Tipologia dell'attività svolta (es. @c Lezione, @c Esame, @c Seminario).
+     */
     private final String tipoAttivita;
+
+    /**
+     * @brief Nome o titolo descrittivo dell'attività prenotata.
+     */
     private final String denominazione;
+
+    /**
+     * @brief Docente titolare della prenotazione.
+     */
     private final Docente docente;
+
+    /**
+     * @brief Aula assegnata per lo svolgimento dell'attività.
+     */
     private final Aula aula;
+
+    /**
+     * @brief Data della prenotazione singola oppure data di avvio della serie ricorrente.
+     */
     private final LocalDate data;
+
+    /**
+     * @brief Orario di inizio della fascia oraria prenotata (estremo inferiore incluso).
+     */
     private final LocalTime oraInizio;
+
+    /**
+     * @brief Orario di fine della fascia oraria prenotata (estremo superiore escluso).
+     */
     private final LocalTime oraFine;
+
+    /**
+     * @brief Flag di ricorrenza: @c true se la prenotazione si ripete ogni settimana, @c false se singola.
+     */
     private final boolean ricorrente;
 
     /**
-     * @brief Costruttore della classe Prenotazione con generazione automatica del codice.
+     * @brief Costruisce una nuova @c Prenotazione generando automaticamente il codice univoco.
      *
-     * @details Inizializza una nuova istanza di Prenotazione validando i parametri
-     * forniti e assegnando automaticamente un codice identificativo univoco.
+     * @details Genera un codice tramite @c generaCodice() e delega validazione e
+     * inizializzazione al costruttore con codice esplicito.
      *
      * @pre tipoAttivita != null && !tipoAttivita.trim().isEmpty()
      * @pre denominazione != null && !denominazione.trim().isEmpty()
@@ -54,17 +107,17 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @pre aula != null
      * @pre data != null
      * @pre oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
-     * @post Tutti gli attributi sono validati e inizializzati con codice univoco.
+     * @post Viene creata una @c Prenotazione valida e immutabile con codice @c PRE-XXXXXXXX.
      *
-     * @param[in] tipoAttivita:  Tipologia dell'attività (es. lezione, esame, seminario).
-     * @param[in] denominazione: Nome o descrizione dell'attività prenotata.
-     * @param[in] docente:       Docente titolare della prenotazione.
-     * @param[in] aula:          Aula assegnata alla prenotazione.
-     * @param[in] data:          Data della prenotazione (o data di inizio se ricorrente).
-     * @param[in] oraInizio:     Orario di inizio della fascia prenotata.
-     * @param[in] oraFine:       Orario di fine della fascia prenotata.
-     * @param[in] ricorrente:    true se la prenotazione si ripete settimanalmente, false altrimenti.
-     * @throws IllegalArgumentException se uno dei parametri viola le precondizioni.
+     * @param[in] tipoAttivita Tipologia dell'attività prenotata.
+     * @param[in] denominazione Denominazione o descrizione dell'attività.
+     * @param[in] docente Docente associato alla prenotazione.
+     * @param[in] aula Aula assegnata alla prenotazione.
+     * @param[in] data Data della prenotazione o data iniziale se ricorrente.
+     * @param[in] oraInizio Orario di inizio della fascia prenotata.
+     * @param[in] oraFine Orario di fine della fascia prenotata.
+     * @param[in] ricorrente @c true per ricorrenza settimanale, @c false per prenotazione singola.
+     * @throws IllegalArgumentException Se uno dei parametri è nullo, vuoto o non ordinato temporalmente.
      */
     public Prenotazione(String tipoAttivita, String denominazione, Docente docente, Aula aula,
                         LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente) {
@@ -72,10 +125,11 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Costruttore della classe Prenotazione con codice esplicito.
+     * @brief Costruisce una nuova @c Prenotazione con codice identificativo esplicito.
      *
-     * @details Consente di istanziare una prenotazione specificandone direttamente
-     * il codice identificativo (utile in fase di caricamento da file o assegnazione da Service).
+     * @details Verifica che @c docente, @c aula e @c data non siano nulli, valida
+     * l'intervallo @c [oraInizio, oraFine) e ripulisce i campi testuali normalizzando
+     * @c codice in maiuscolo.
      *
      * @pre codice != null && !codice.trim().isEmpty()
      * @pre tipoAttivita != null && !tipoAttivita.trim().isEmpty()
@@ -84,18 +138,18 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @pre aula != null
      * @pre data != null
      * @pre oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
-     * @post Tutti gli attributi sono validati e inizializzati.
+     * @post Tutti i campi sono validati e inizializzati secondo gli invarianti di classe.
      *
-     * @param[in] codice:        Codice identificativo univoco della prenotazione.
-     * @param[in] tipoAttivita:  Tipologia dell'attività (es. lezione, esame, seminario).
-     * @param[in] denominazione: Nome o descrizione dell'attività prenotata.
-     * @param[in] docente:       Docente titolare della prenotazione.
-     * @param[in] aula:          Aula assegnata alla prenotazione.
-     * @param[in] data:          Data della prenotazione (o data di inizio se ricorrente).
-     * @param[in] oraInizio:     Orario di inizio della fascia prenotata.
-     * @param[in] oraFine:       Orario di fine della fascia prenotata.
-     * @param[in] ricorrente:    true se la prenotazione si ripete settimanalmente, false altrimenti.
-     * @throws IllegalArgumentException se uno dei parametri viola le precondizioni.
+     * @param[in] codice Codice univoco della prenotazione (normalizzato in maiuscolo).
+     * @param[in] tipoAttivita Tipologia dell'attività prenotata.
+     * @param[in] denominazione Denominazione o descrizione dell'attività.
+     * @param[in] docente Docente associato alla prenotazione.
+     * @param[in] aula Aula assegnata alla prenotazione.
+     * @param[in] data Data della prenotazione o data iniziale se ricorrente.
+     * @param[in] oraInizio Orario di inizio della fascia prenotata.
+     * @param[in] oraFine Orario di fine della fascia prenotata.
+     * @param[in] ricorrente @c true per ricorrenza settimanale, @c false per prenotazione singola.
+     * @throws IllegalArgumentException Se uno dei parametri viola le precondizioni.
      */
     public Prenotazione(String codice, String tipoAttivita, String denominazione, Docente docente, Aula aula,
                         LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente) {
@@ -122,22 +176,23 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Genera un codice identificativo univoco indipendente dagli attributi della prenotazione.
+     * @brief Genera un codice identificativo univoco nel formato @c PRE-XXXXXXXX.
      *
-     * @return Codice univoco nel formato "PRE-XXXXXXXX".
+     * @details Ricava i primi 8 caratteri esadecimali in maiuscolo da un @c UUID casuale.
+     *
+     * @return Nuovo codice nel formato @c PRE-XXXXXXXX.
      */
     private static String generaCodice() {
         return "PRE-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        /* Probabilità di collisione inferiore allo 0,01% fino a 1.000 prenotazioni registrate */
     }
 
     /**
-     * @brief Valida una stringa verificando che non sia nulla o composta da soli spazi.
+     * @brief Valida una stringa obbligatoria e rimuove gli spazi bianchi perimetrali.
      *
-     * @param[in] valore: Valore da validare.
-     * @param[in] campo:  Nome del campo per comporre il messaggio di errore.
-     * @return La stringa ripulita dagli spazi superflui iniziali e finali.
-     * @throws IllegalArgumentException se valore è nullo o vuoto.
+     * @param[in] valore Stringa da verificare.
+     * @param[in] campo Nome del campo coinvolto nel messaggio di errore.
+     * @return Stringa ripulita tramite @c trim().
+     * @throws IllegalArgumentException Se @c valore è @c null oppure vuoto dopo @c trim().
      */
     private static String validaTesto(String valore, String campo) {
         if (valore == null || valore.trim().isEmpty()) {
@@ -147,11 +202,11 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Valida una fascia oraria verificando che gli estremi siano validi e ordinati.
+     * @brief Valida che @c inizio e @c fine siano non nulli e che @c inizio preceda strettamente @c fine.
      *
-     * @param[in] inizio: Orario di inizio.
-     * @param[in] fine:   Orario di fine.
-     * @throws IllegalArgumentException se inizio o fine sono nulli o se inizio non precede fine.
+     * @param[in] inizio Orario di inizio da controllare.
+     * @param[in] fine Orario di fine da controllare.
+     * @throws IllegalArgumentException Se @c inizio o @c fine sono @c null oppure se @c !inizio.isBefore(fine).
      */
     private static void validaIntervalloOrario(LocalTime inizio, LocalTime fine) {
         if (inizio == null || fine == null) {
@@ -163,16 +218,18 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Restituisce il codice identificativo della prenotazione.
-     * @return Il codice univoco della prenotazione.
+     * @brief Restituisce il codice identificativo univoco della prenotazione.
+     *
+     * @return Codice normalizzato in maiuscolo.
      */
     public String getCodice() {
         return codice;
     }
 
     /**
-     * @brief Restituisce la tipologia di attività della prenotazione.
-     * @return Il tipo di attività.
+     * @brief Restituisce la tipologia dell'attività prenotata.
+     *
+     * @return Tipo di attività.
      */
     public String getTipoAttivita() {
         return tipoAttivita;
@@ -180,71 +237,79 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
 
     /**
      * @brief Restituisce la denominazione dell'attività prenotata.
-     * @return La denominazione dell'attività.
+     *
+     * @return Denominazione dell'attività.
      */
     public String getDenominazione() {
         return denominazione;
     }
 
     /**
-     * @brief Restituisce il docente associato alla prenotazione.
-     * @return L'istanza di Docente titolare della prenotazione.
+     * @brief Restituisce il docente titolare della prenotazione.
+     *
+     * @return Istanza di @c Docente associata.
      */
     public Docente getDocente() {
         return docente;
     }
 
     /**
-     * @brief Restituisce l'aula associata alla prenotazione.
-     * @return L'istanza di Aula riservata dalla prenotazione.
+     * @brief Restituisce l'aula assegnata alla prenotazione.
+     *
+     * @return Istanza di @c Aula associata.
      */
     public Aula getAula() {
         return aula;
     }
 
     /**
-     * @brief Restituisce la data della prenotazione.
-     * @return La data della prenotazione.
+     * @brief Restituisce la data della prenotazione (o data di inizio se ricorrente).
+     *
+     * @return Data di riferimento della prenotazione.
      */
     public LocalDate getData() {
         return data;
     }
 
     /**
-     * @brief Restituisce l'orario di inizio della prenotazione.
-     * @return L'ora di inizio.
+     * @brief Restituisce l'orario di inizio della fascia prenotata.
+     *
+     * @return Ora di inizio.
      */
     public LocalTime getOraInizio() {
         return oraInizio;
     }
 
     /**
-     * @brief Restituisce l'orario di fine della prenotazione.
-     * @return L'ora di fine.
+     * @brief Restituisce l'orario di fine della fascia prenotata.
+     *
+     * @return Ora di fine.
      */
     public LocalTime getOraFine() {
         return oraFine;
     }
 
     /**
-     * @brief Indica se la prenotazione è ricorrente.
-     * @return true se la prenotazione è ricorrente, false se è singola.
+     * @brief Indica se la prenotazione ha ricorrenza settimanale.
+     *
+     * @return @c true se la prenotazione è ricorrente, @c false se è singola.
      */
     public boolean isRicorrente() {
         return ricorrente;
     }
 
     /**
-     * @brief Verifica se la prenotazione è già terminata rispetto all'istante indicato.
+     * @brief Verifica se la prenotazione singola risulta scaduta rispetto all'istante indicato.
      *
-     * @details Una prenotazione singola è considerata scaduta quando l'istante
-     * corrente supera la sua data e ora di fine; una prenotazione ricorrente
-     * non scade automaticamente.
+     * @details Le prenotazioni ricorrenti non scadono mai automaticamente (restituiscono @c false).
+     * Una prenotazione non ricorrente è scaduta quando @c adesso è strettamente successivo a
+     * @c LocalDateTime.of(this.data, this.oraFine).
      *
      * @pre adesso != null
-     * @param[in] adesso: Istante temporale di riferimento per la verifica.
-     * @return true se la prenotazione è scaduta, false altrimenti.
-     * @throws IllegalArgumentException se adesso è nullo.
+     *
+     * @param[in] adesso Istante temporale di riferimento.
+     * @return @c true se la prenotazione non ricorrente è terminata prima di @c adesso, @c false altrimenti.
+     * @throws IllegalArgumentException Se @c adesso è @c null.
      */
     public boolean isScaduta(LocalDateTime adesso) {
         if (adesso == null) {
@@ -258,16 +323,17 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Verifica se la prenotazione è attualmente in corso rispetto all'istante indicato.
+     * @brief Verifica se la prenotazione è attivamente in corso nell'istante indicato.
      *
-     * @details Controlla se la data (o il giorno della settimana per le
-     * prenotazioni ricorrenti) corrisponde a quella corrente e se l'orario
-     * ricade nell'intervallo [oraInizio, oraFine).
+     * @details Controlla prima che il giorno di @c adesso corrisponda alla prenotazione
+     * (data esatta per le singole; giorno della settimana uguale o successivo a @c this.data
+     * per le ricorrenti) e poi che l'ora rientri nell'intervallo semiaperto @c [oraInizio, oraFine).
      *
      * @pre adesso != null
-     * @param[in] adesso: Istante temporale di riferimento per la verifica.
-     * @return true se la prenotazione è attiva nell'istante specificato, false altrimenti.
-     * @throws IllegalArgumentException se adesso è nullo.
+     *
+     * @param[in] adesso Istante temporale di riferimento.
+     * @return @c true se la prenotazione è attiva nell'istante @c adesso, @c false altrimenti.
+     * @throws IllegalArgumentException Se @c adesso è @c null.
      */
     public boolean isInCorso(LocalDateTime adesso) {
         if (adesso == null) {
@@ -292,21 +358,22 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Verifica se questa prenotazione si sovrappone temporalmente a una fascia data.
+     * @brief Verifica se questa prenotazione si sovrappone temporalmente a una fascia richiesta.
      *
-     * @details Valuta sia la sovrapposizione delle date (tenendo conto della
-     * ricorrenza settimanale di una o entrambe le fasce) sia l'intersezione
-     * degli intervalli orari [oraInizio, oraFine) e [inizio, fine).
+     * @details Valuta la sovrapposizione delle date tenendo conto della ricorrenza settimanale
+     * (tra due serie ricorrenti sullo stesso giorno della settimana, tra una serie ricorrente e
+     * una data singola successiva o uguale sullo stesso giorno della settimana, oppure tra due
+     * date singole uguali) e verifica l'intersezione oraria @c this.oraInizio < fine && inizio < this.oraFine.
      *
      * @pre data != null
      * @pre inizio != null && fine != null && inizio.isBefore(fine)
      *
-     * @param[in] data:       Data della fascia da confrontare.
-     * @param[in] inizio:     Orario di inizio della fascia da confrontare.
-     * @param[in] fine:       Orario di fine della fascia da confrontare.
-     * @param[in] ricorrente: true se la fascia da confrontare è ricorrente, false altrimenti.
-     * @return true se esiste una sovrapposizione temporale, false altrimenti.
-     * @throws IllegalArgumentException se data è nulla o se l'intervallo orario non è valido.
+     * @param[in] data Data della fascia da confrontare.
+     * @param[in] inizio Orario di inizio della fascia da confrontare.
+     * @param[in] fine Orario di fine della fascia da confrontare.
+     * @param[in] ricorrente @c true se la fascia da confrontare è ricorrente, @c false altrimenti.
+     * @return @c true se esiste sovrapposizione di data e orario, @c false altrimenti.
+     * @throws IllegalArgumentException Se @c data è @c null o se @c [inizio, fine) non è valido.
      */
     public boolean siSovrappone(LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
         if (data == null) {
@@ -329,17 +396,17 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Verifica l'uguaglianza tra questa prenotazione e un altro oggetto.
+     * @brief Verifica l'uguaglianza logica tra questa prenotazione e un altro oggetto.
      *
-     * @details Due istanze di Prenotazione sono considerate uguali se e solo se
-     * possiedono lo stesso codice identificativo normalizzato.
+     * @details Due istanze di @c Prenotazione sono uguali se e solo se @c obj è non nullo,
+     * è un'istanza di @c Prenotazione e possiede lo stesso @c codice.
      *
-     * @param[in] obj: Oggetto da confrontare con la prenotazione corrente.
-     * @return true se obj è un'istanza di Prenotazione con lo stesso codice, false altrimenti.
+     * @param[in] obj Oggetto con cui confrontare l'istanza corrente.
+     * @return @c true se @c obj è una @c Prenotazione con lo stesso @c codice, @c false altrimenti.
      */
     @Override
     public boolean equals(Object obj) {
-        if(obj == null) {
+        if (obj == null) {
             return false;
         }
         if (this == obj) {
@@ -353,9 +420,11 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Calcola il codice hash della prenotazione coerentemente con equals().
+     * @brief Calcola il codice hash a partire dall'attributo immutabile @c codice.
      *
-     * @return Il valore hash basato sul codice identificativo.
+     * @details Coerente con @c equals(Object) per l'uso in collezioni basate su hash.
+     *
+     * @return Valore hash basato su @c codice.
      */
     @Override
     public int hashCode() {
@@ -363,18 +432,18 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Confronta questa prenotazione con un'altra per definirne l'ordinamento naturale.
+     * @brief Confronta questa prenotazione con un'altra secondo l'ordinamento cronologico.
      *
-     * @details L'ordinamento avviene cronologicamente per data, poi per
-     * ora di inizio, ora di fine e infine per codice (per coerenza con equals).
+     * @details Confronta in sequenza @c data, @c oraInizio, @c oraFine e infine @c codice
+     * per garantire coerenza totale con @c equals(Object).
      *
      * @pre other != null
-     * @post Lo stato di entrambi gli oggetti rimane invariato.
+     * @post Lo stato di entrambe le istanze rimane invariato.
      *
-     * @param[in] other: L'altra prenotazione con cui effettuare il confronto.
-     * @return Un valore negativo, zero o positivo se questa prenotazione precede,
-     *         è uguale o segue other nell'ordinamento naturale.
-     * @throws NullPointerException se other è nullo.
+     * @param[in] other Istanza di @c Prenotazione da confrontare.
+     * @return Valore negativo, zero o positivo se questa prenotazione precede, coincide o segue
+     *         @c other nell'ordinamento naturale.
+     * @throws NullPointerException Se @c other è @c null.
      */
     @Override
     public int compareTo(Prenotazione other) {
@@ -404,9 +473,10 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     }
 
     /**
-     * @brief Restituisce una rappresentazione testuale della prenotazione.
+     * @brief Restituisce una rappresentazione testuale sintetica della prenotazione.
      *
-     * @return Stringa contenente i dati principali della prenotazione.
+     * @return Stringa contenente @c codice, @c tipoAttivita, @c denominazione, e-mail del docente,
+     *         codice dell'aula, @c data, @c oraInizio, @c oraFine e stato @c ricorrente.
      */
     @Override
     public String toString() {

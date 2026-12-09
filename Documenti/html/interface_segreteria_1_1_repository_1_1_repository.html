@@ -111,15 +111,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interface_segr
   <div class="headertitle"><div class="title">Template per l'interfaccia Segreteria.Repository.Repository&lt; T &gt;</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Contratto generico di persistenza per collezioni di entità di tipo <code>T</code>.  
+ <a href="#details">Continua...</a></p>
+<div class="dynheader">
+Diagramma delle classi per Segreteria.Repository.Repository&lt; T &gt;</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_segreteria_1_1_repository_1_1_repository__inherit__graph.png" border="0" usemap="#a_segreteria_8_repository_8_repository_3_01_t_01_4_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<!-- MAP 0 -->
+<center><span class="legend">[<a target="top" href="graph_legend.html">legenda</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:a75679432fa748014666c30bb6d602a20" id="r_a75679432fa748014666c30bb6d602a20"><td class="memItemLeft">List&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a75679432fa748014666c30bb6d602a20">caricaTutti</a> ()</td></tr>
-<tr class="memdesc:a75679432fa748014666c30bb6d602a20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica tutti gli elementi dal supporto di persistenza.  <br /></td></tr>
+<tr class="memdesc:a75679432fa748014666c30bb6d602a20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica tutte le entità presenti sul supporto di persistenza.  <br /></td></tr>
 <tr class="memitem:a64c43736bbd27e8650e791886b4a6897" id="r_a64c43736bbd27e8650e791886b4a6897"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a64c43736bbd27e8650e791886b4a6897">salvaTutti</a> (List&lt; T &gt; elementi)</td></tr>
-<tr class="memdesc:a64c43736bbd27e8650e791886b4a6897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva l'intera lista di elementi sul supporto di persistenza.  <br /></td></tr>
+<tr class="memdesc:a64c43736bbd27e8650e791886b4a6897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva l'intera collezione di entità sul supporto di persistenza.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Contratto generico di persistenza per collezioni di entità di tipo <code>T</code>. </p>
+<dl class="tparams"><dt>Parametri dei template</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Tipo di entità salvata e caricata dal repository. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
 <a id="a75679432fa748014666c30bb6d602a20" name="a75679432fa748014666c30bb6d602a20"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a75679432fa748014666c30bb6d602a20">&#9670;&#160;</a></span>caricaTutti()</h2>
 
@@ -135,16 +152,11 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Carica tutti gli elementi dal supporto di persistenza. </p>
-<p>Recupera tutte le istanze salvate e le restituisce in una lista. Se non sono presenti dati salvati, restituisce una lista vuota.</p>
+<p>Carica tutte le entità presenti sul supporto di persistenza. </p>
 <dl class="section post"><dt>Postcondizione</dt><dd>Lo stato del supporto di persistenza rimane invariato.</dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">RuntimeException</td><td>(o IOException, se dichiarata) in caso di errore durante la lettura dei dati. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista degli elementi caricati. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle entità caricate, oppure una lista vuota se non vi sono dati. </dd></dl>
+
+<p>Implementato in <a class="el" href="class_segreteria_1_1_repository_1_1_repository_test_1_1_repository_impl.html#ae8c01b8c690d84438d26992768b4e2f3">Segreteria.Repository.RepositoryTest.RepositoryImpl</a>.</p>
 
 </div>
 </div>
@@ -163,22 +175,17 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Salva l'intera lista di elementi sul supporto di persistenza. </p>
-<p>Persiste la collezione fornita sostituendo o aggiornando i dati precedentemente memorizzati.</p>
+<p>Salva l'intera collezione di entità sul supporto di persistenza. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd>elementi != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Tutti gli elementi contenuti nella lista sono memorizzati in modo persistente sul supporto configurato.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>I dati persistenti risultano allineati alla lista fornita.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">elementi</td><td>Lista degli elementi da salvare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">elementi</td><td>Lista delle entità da persistere. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">RuntimeException</td><td>(o IOException, se dichiarata) in caso di errore durante la scrittura dei dati. </td></tr>
-  </table>
-  </dd>
-</dl>
+
+<p>Implementato in <a class="el" href="class_segreteria_1_1_repository_1_1_repository_test_1_1_repository_impl.html#a0362c246b58408222b005b20a0c52581">Segreteria.Repository.RepositoryTest.RepositoryImpl</a>.</p>
 
 </div>
 </div>
