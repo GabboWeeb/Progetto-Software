@@ -55,9 +55,9 @@ import javafx.scene.input.KeyEvent;
 
 public class ControllerPrenotazione implements Initializable {
 
-    private GestoreModificabile<String, Prenotazione> gestorePrenotazioni;
-    private GestoreModificabile<String, Docente>gestoreDocente;
-    private GestoreModificabile<String, Docente>gestoreAule;
+    private Gestore<String, Prenotazione> gestorePrenotazioni;
+    private GestoreModificabile<String, Docente> gestoreDocente;
+    private GestoreModificabile<String, Aula> gestoreAule;
 
     private Prenotazione rigaModificabile = null;
     private String bozzaid = "";
@@ -128,11 +128,10 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] ga Servizio per la gestione delle aule.
      */
     
-    public ControllerPrenotazione() {
-        this.gestorePrenotazioni = new GestionePrenotazione(RepositoryFactory.creaRepositoryPrenotazioni(), Clock.systemDefaultZone());
-        this.gestoreDocente= new GestioneDocente();
-        this.gestoreAule= new GestioneAula();
-        
+    public ControllerPrenotazione(GestioneAula gestoreAule, GestioneDocente gestoreDocente) {
+        this.gestorePrenotazioni = new GestionePrenotazione();
+        this.gestoreDocente = gestoreDocente;
+        this.gestoreAule = gestoreAule;
     }
 
     /**

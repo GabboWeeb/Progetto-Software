@@ -22,11 +22,13 @@ import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
 import Segreteria.Repository.Repository;
+import Segreteria.Repository.RepositoryFactory;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class GestionePrenotazione implements Gestore<Integer, Prenotazione> {
 
@@ -48,10 +50,10 @@ public class GestionePrenotazione implements Gestore<Integer, Prenotazione> {
      * @param[in] repository Repository utilizzato per la persistenza delle prenotazioni.
      * @param[in] clock      Orologio di riferimento per il calcolo di scadenze e stato in corso.
      */
-    public GestionePrenotazione(Repository<Prenotazione> repository, Clock clock) {
-        this.repository = repository;
+    public GestionePrenotazione(Clock clock) {
+        this.repository = RepositoryFactory.creaRepositoryPrenotazioni();
         this.clock = clock;
-        this.prenotazioni = null; // da inizializzare (es. new HashMap<>())
+        this.prenotazioni = new TreeMap<>();
     }
 
     /**
