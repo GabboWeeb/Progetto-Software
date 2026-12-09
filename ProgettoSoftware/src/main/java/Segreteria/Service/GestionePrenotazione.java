@@ -25,8 +25,12 @@ import Segreteria.Repository.Repository;
 import Segreteria.Repository.RepositoryFactory;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -82,8 +86,23 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @throws IllegalArgumentException se uno o più parametri non rispettano i vincoli di validazione.
      * @return Una nuova istanza di Prenotazione con i campi validati e standardizzati.
      */
-    public Prenotazione validaEStandardizza(String denominazione, String tipoAttivita, Docente docente, Aula aula, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
-        return null;
+    public Prenotazione validaEStandardizza(String denominazione, String tipoAttivita, Docente docente, Aula aula,
+                                            LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
+        String tipoStandard = capitalizza(validaNonVuoto(tipoAttivita, "tipoAttivita"));
+        String denomStandard = capitalizza(validaNonVuoto(denominazione, "denominazione"));
+        return new Prenotazione(tipoStandard, denomStandard, docente, aula, data, inizio, fine, ricorrente);
+    }
+    
+    private static String capitalizza(String valore) {
+        String pulito = valore.trim();
+        return pulito.substring(0, 1).toUpperCase() + pulito.substring(1).toLowerCase();
+    }
+    
+    private static String validaNonVuoto(String valore, String campo) {
+        if (valore == null || valore.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il campo '" + campo + "' non può essere nullo o vuoto.");
+        }
+        return valore.trim();
     }
 
     /**
@@ -104,7 +123,18 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return true se il docente è libero nella fascia indicata, false altrimenti.
      */
     public boolean docenteDisponibile(String emailDocente, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
-        return false;
+        if (emailDocente == null || emailDocente.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'email del docente non può essere nulla o vuota.");
+        }
+        String emailNorm = emailDocente.trim().toLowerCase(Locale.ROOT);
+
+        for (Prenotazione p : prenotazioni.values()) {
+            if (p.getDocente().getEmail().equalsIgnoreCase(emailNorm)
+                    && p.siSovrappone(data, inizio, fine, ricorrente)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -125,7 +155,18 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return true se l'aula è libera nella fascia indicata, false altrimenti.
      */
     public boolean aulaDisponibile(String codice, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
-        return false;
+        if (codice == null || codice.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice dell'aula non può essere nullo o vuoto.");
+        }
+        String codiceNorm = codice.trim().toUpperCase(Locale.ROOT);
+
+        for (Prenotazione p : prenotazioni.values()) {
+            if (p.getAula().getCodice().equalsIgnoreCase(codiceNorm)
+                    && p.siSovrappone(data, inizio, fine, ricorrente)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -144,7 +185,16 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Lista dei docenti disponibili (mai null; vuota se nessuno è disponibile).
      */
     public List<Docente> filtraDocentiDisponibili(List<Docente> docenti, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
-        return null;
+        if (docenti == null) {
+            throw new IllegalArgumentException("La lista dei docenti non può essere nulla.");
+        }
+        List<Docente> disponibili = new ArrayList<>();
+        for (Docente d : docenti) {
+            if (d != null && docenteDisponibile(d.getEmail(), data, inizio, fine, ricorrente)) {
+                disponibili.add(d);
+            }
+        }
+        return disponibili;
     }
 
     /**
@@ -163,7 +213,16 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Lista delle aule disponibili (mai null; vuota se nessuna è disponibile).
      */
     public List<Aula> filtraAuleDisponibili(List<Aula> aule, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente) {
-        return null;
+        if (aule == null) {
+            throw new IllegalArgumentException("La lista delle aule non può essere nulla.");
+        }
+        List<Aula> disponibili = new ArrayList<>();
+        for (Aula a : aule) {
+            if (a != null && aulaDisponibile(a.getCodice(), data, inizio, fine, ricorrente)) {
+                disponibili.add(a);
+            }
+        }
+        return disponibili;
     }
 
     /**
@@ -176,7 +235,14 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Lista delle prenotazioni attualmente in corso.
      */
     public List<Prenotazione> getPrenotazioniInCorso() {
-        return null;
+        LocalDateTime adesso = LocalDateTime.now(clock);
+        List<Prenotazione> inCorso = new ArrayList<>();
+        for (Prenotazione p : prenotazioni.values()) {
+            if (p.isInCorso(adesso)) {
+                inCorso.add(p);
+            }
+        }
+        return inCorso;
     }
 
     /**
@@ -191,7 +257,19 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Lista delle prenotazioni in corso corrispondenti al filtro.
      */
     public List<Prenotazione> cercaInCorso(String testo) {
-        return null;
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+        List<Prenotazione> attive = getPrenotazioniInCorso();
+        if (filtro.isEmpty()) {
+            return attive;
+        }
+
+        List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : attive) {
+            if (corrispondeTesto(p, filtro)) {
+                risultati.add(p);
+            }
+        }
+        return risultati;
     }
 
     /**
@@ -203,7 +281,17 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Lista delle prenotazioni corrispondenti.
      */
     private List<Prenotazione> cercaPerDocente(String testo) {
-        return null;
+        String filtro = testo.trim().toLowerCase(Locale.ROOT);
+        List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : prenotazioni.values()) {
+            Docente d = p.getDocente();
+            if (contiene(d.getCognome(), filtro)
+                    || contiene(d.getNome(), filtro)
+                    || contiene(d.getEmail(), filtro)) {
+                risultati.add(p);
+            }
+        }
+        return risultati;
     }
 
     /**
@@ -215,7 +303,14 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Lista delle prenotazioni corrispondenti.
      */
     private List<Prenotazione> cercaPerAula(String testo) {
-        return null;
+        String filtro = testo.trim().toLowerCase(Locale.ROOT);
+        List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : prenotazioni.values()) {
+            if (contiene(p.getAula().getCodice(), filtro)) {
+                risultati.add(p);
+            }
+        }
+        return risultati;
     }
 
     /**
@@ -227,7 +322,17 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Numero di prenotazioni attualmente registrate per il docente (>= 0).
      */
     public int contaPerDocente(String emailDocente) {
-        return 0;
+        if (emailDocente == null || emailDocente.trim().isEmpty()) {
+            return 0;
+        }
+        String emailNorm = emailDocente.trim().toLowerCase(Locale.ROOT);
+        int count = 0;
+        for (Prenotazione p : prenotazioni.values()) {
+            if (p.getDocente().getEmail().equalsIgnoreCase(emailNorm)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /**
@@ -239,7 +344,17 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Numero di prenotazioni attualmente registrate per l'aula (>= 0).
      */
     public int contaPerAula(String codice) {
-        return 0;
+        if (codice == null || codice.trim().isEmpty()) {
+            return 0;
+        }
+        String codiceNorm = codice.trim().toUpperCase(Locale.ROOT);
+        int count = 0;
+        for (Prenotazione p : prenotazioni.values()) {
+            if (p.getAula().getCodice().equalsIgnoreCase(codiceNorm)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /**
@@ -255,7 +370,25 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Numero di prenotazioni effettivamente rimosse (>= 0).
      */
     public int rimuoviPerDocente(String emailDocente) {
-        return 0;
+        if (emailDocente == null || emailDocente.trim().isEmpty()) {
+            return 0;
+        }
+        String emailNorm = emailDocente.trim().toLowerCase(Locale.ROOT);
+        int rimosse = 0;
+
+        Iterator it = prenotazioni.entrySet().iterator();
+        while (it.hasNext()) {
+            Prenotazione p = (Prenotazione) it.next();
+            if (p.getDocente().getEmail().equalsIgnoreCase(emailNorm)) {
+                it.remove();
+                rimosse++;
+            }
+        }
+
+        if (rimosse > 0) {
+            salva();
+        }
+        return rimosse;
     }
 
     /**
@@ -271,7 +404,25 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Numero di prenotazioni effettivamente rimosse (>= 0).
      */
     public int rimuoviPerAula(String codice) {
-        return 0;
+        if (codice == null || codice.trim().isEmpty()) {
+            return 0;
+        }
+        String codiceNorm = codice.trim().toUpperCase(Locale.ROOT);
+        int rimosse = 0;
+
+        Iterator it = prenotazioni.entrySet().iterator();
+        while (it.hasNext()) {
+            Prenotazione p = (Prenotazione) it.next();
+            if (p.getAula().getCodice().equalsIgnoreCase(codiceNorm)) {
+                it.remove();
+                rimosse++;
+            }
+        }
+
+        if (rimosse > 0) {
+            salva();
+        }
+        return rimosse;
     }
 
     /**
@@ -285,37 +436,124 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
      * @return Lista delle prenotazioni rimosse perché scadute (mai null; vuota se nessuna era scaduta).
      */
     public List<Prenotazione> pulisciPrenotazioniScadute() {
-        return null;
+        LocalDateTime adesso = LocalDateTime.now(clock);
+        List<Prenotazione> scadute = new ArrayList<>();
+
+        Iterator it = prenotazioni.entrySet().iterator();
+        while (it.hasNext()) {
+            Prenotazione p = (Prenotazione) it.next();
+            if (p.isScaduta(adesso)) {
+                scadute.add(p);
+                it.remove();
+            }
+        }
+
+        if (!scadute.isEmpty()) {
+            salva();
+        }
+        return scadute;
     }
 
     @Override
     public List<Prenotazione> getTutti() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return new ArrayList<>(prenotazioni.values());
     }
 
     @Override
     public List<Prenotazione> cerca(String testo) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+        if (filtro.isEmpty()) {
+            return getTutti();
+        }
+
+        List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : prenotazioni.values()) {
+            if (corrispondeTesto(p, filtro)) {
+                risultati.add(p);
+            }
+        }
+        return risultati;
     }
 
     @Override
     public boolean aggiungi(Prenotazione elemento) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (elemento == null || prenotazioni.containsKey(elemento.getCodice())) {
+            return false;
+        }
+
+        boolean docenteLibero = docenteDisponibile(
+                elemento.getDocente().getEmail(),
+                elemento.getData(),
+                elemento.getOraInizio(),
+                elemento.getOraFine(),
+                elemento.isRicorrente()
+        );
+        if (!docenteLibero) {
+            return false;
+        }
+
+        boolean aulaLibera = aulaDisponibile(
+                elemento.getAula().getCodice(),
+                elemento.getData(),
+                elemento.getOraInizio(),
+                elemento.getOraFine(),
+                elemento.isRicorrente()
+        );
+        if (!aulaLibera) {
+            return false;
+        }
+
+        prenotazioni.put(elemento.getCodice(), elemento);
+        salva();
+        return true;
     }
 
     @Override
     public boolean rimuovi(String id) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (id == null || id.trim().isEmpty()) {
+            return false;
+        }
+
+        Prenotazione rimossa = prenotazioni.remove(id.trim().toUpperCase(Locale.ROOT));
+        if (rimossa == null) {
+            return false;
+        }
+
+        salva();
+        return true;
     }
 
     @Override
     public void salva() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        repository.salvaTutti(new ArrayList<>(prenotazioni.values()));
     }
-
+    
     @Override
     public void carica() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        prenotazioni.clear();
+        List<Prenotazione> caricate = repository.caricaTutti();
+        if (caricate != null) {
+            for (Prenotazione p : caricate) {
+                if (p != null) {
+                    prenotazioni.put(p.getCodice(), p);
+                }
+            }
+        }
+    }
+    
+    private boolean corrispondeTesto(Prenotazione p, String filtro) {
+        return contiene(p.getCodice(), filtro)
+                || contiene(p.getTipoAttivita(), filtro)
+                || contiene(p.getDenominazione(), filtro)
+                || contiene(p.getDocente().getCognome(), filtro)
+                || contiene(p.getDocente().getNome(), filtro)
+                || contiene(p.getDocente().getEmail(), filtro)
+                || contiene(p.getAula().getCodice(), filtro)
+                || contiene(p.getData().toString(), filtro);
+    }
+    
+    private boolean contiene(String campo, String filtro) {
+        return campo != null && campo.toLowerCase(Locale.ROOT).contains(filtro);
     }
 
 }

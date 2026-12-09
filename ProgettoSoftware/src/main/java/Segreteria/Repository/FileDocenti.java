@@ -23,6 +23,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -30,19 +31,20 @@ import java.util.logging.Logger;
 
 public class FileDocenti implements Repository<Docente> {
 
+    private static final String NOME_FILE = "Docenti.bin";
     private final String percorsoFile;
 
     /**
-     * @brief Costruttore della classe FileDocenti.
+     * @brief Costruttore della classe FileAule
      *
      * @details Inizializza il repository associandolo al percorso del file
-     * utilizzato per la persistenza dei dati dei docenti.
+     * utilizzato per la persistenza dei dati delle aule.
      *
      * @pre percorsoFile != null && !percorsoFile.isEmpty()
      *
      */
     public FileDocenti() {
-        this.percorsoFile = "Docenti.csv";
+        this.percorsoFile = Paths.get("src", "main", "resources", NOME_FILE).toString();
     }
 
     /**

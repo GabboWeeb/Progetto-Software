@@ -20,7 +20,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -108,7 +107,7 @@ public class ControllerDocente implements Initializable {
      *
      * @post La tabella riflette l'elenco completo dei docenti correnti.
      */
-    public void caricaVista() {
+    public void caricaDocente() {
         listaDocenti.setAll(gestoreDocenti.getTutti());
         tableViewDocenti.refresh();
     }
@@ -136,7 +135,7 @@ public class ControllerDocente implements Initializable {
             Docente aggiornato = new Docente(email, nome, cognome);
             gestoreDocenti.modifica(aggiornato);
             gestoreDocenti.salva();
-            caricaVista();
+            caricaDocente();
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Errore modifica", e.getMessage());
             tableViewDocenti.refresh();
@@ -144,11 +143,13 @@ public class ControllerDocente implements Initializable {
     }
 
     /**
+     
      * @brief Elimina un docente dall'archivio previa conferma dell'utente.
      *
      * @pre email != null && !email.trim().isEmpty()
      * @post Se confermata, il docente è rimosso dall'archivio e la vista è aggiornata.
      *
+     * @param email
      * @param[in] email: Indirizzo email identificativo del docente da eliminare.
      */
     public void eliminaDocente(String email) {
@@ -166,7 +167,7 @@ public class ControllerDocente implements Initializable {
             try {
                 gestoreDocenti.rimuovi(email);
                 gestoreDocenti.salva();
-                caricaVista();
+                caricaDocente();
             } catch (RuntimeException e) {
                 mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
             }
@@ -190,19 +191,6 @@ public class ControllerDocente implements Initializable {
     }
 
     /**
-     * @brief Converte una lista di oggetti Docente in righe tabellari pronte per la vista.
-     *
-     * @pre docenti != null
-     * @post La lista in ingresso rimane invariata.
-     *
-     * @param[in] docenti: Lista dei docenti da formattare.
-     * @return Lista di array di stringhe, ciascuno rappresentante una riga della tabella.
-     */
-    private List<String[]> creaRighe(List<Docente> docenti) {
-        return null;
-    }
-
-    /**
      * @brief Inizializza i componenti grafici della vista Docenti, i listener di editing e l'orologio.
      *
      * @param[in] location:  Percorso utilizzato per risolvere i riferimenti relativi dell'oggetto radice.
@@ -217,7 +205,7 @@ public class ControllerDocente implements Initializable {
         // Caricamento iniziale da archivio
         try {
             gestoreDocenti.carica();
-            caricaVista();
+            caricaDocente();
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Errore caricamento",
                     "Impossibile caricare i docenti salvati: " + e.getMessage());
@@ -493,8 +481,7 @@ public class ControllerDocente implements Initializable {
             if (filtro.isEmpty() || docente == rigaModificabile) {
                 return true;
             }
-            return contiene(docente.getNome(), filtro)
-                    || contiene(docente.getCognome(), filtro)
+            return contiene(docente.getCognome(), filtro)
                     || contiene(docente.getEmail(), filtro);
         });
     }
@@ -568,7 +555,7 @@ public class ControllerDocente implements Initializable {
             bozzaCognome = "";
             bozzaEmail = "";
             tableViewDocenti.edit(-1, null);
-            caricaVista();
+            caricaDocente();
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
             Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));

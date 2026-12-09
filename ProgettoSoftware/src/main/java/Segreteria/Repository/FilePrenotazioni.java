@@ -26,6 +26,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -33,23 +34,20 @@ import java.util.logging.Logger;
 
 public class FilePrenotazioni implements Repository<Prenotazione> {
 
-    private final String percorsoFile;  
+    private static final String NOME_FILE = "Prenotazioni.bin";
+    private final String percorsoFile;
 
     /**
-     * @brief Costruttore della classe FilePrenotazioni.
+     * @brief Costruttore della classe FileAule
      *
-     * @details Inizializza il repository associandolo al percorso del file di
-     * persistenza e alle funzioni di lookup necessarie per risolvere i docenti
-     * e le aule referenziati nelle prenotazioni salvate.
+     * @details Inizializza il repository associandolo al percorso del file
+     * utilizzato per la persistenza dei dati delle aule.
      *
      * @pre percorsoFile != null && !percorsoFile.isEmpty()
-     * @pre risolviDocente != null
-     * @pre risolviAula != null
-     * @post Tutti gli attributi del repository sono inizializzati con i parametri forniti.
-     *    
+     *
      */
     public FilePrenotazioni() {
-        this.percorsoFile = "Prenotazioni.csv";      
+        this.percorsoFile = Paths.get("src", "main", "resources", NOME_FILE).toString();
     }
 
     /**

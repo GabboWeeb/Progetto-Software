@@ -23,6 +23,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -30,6 +31,7 @@ import java.util.logging.Logger;
 
 public class FileAule implements Repository<Aula> {
 
+    private static final String NOME_FILE = "Aule.bin";
     private final String percorsoFile;
 
     /**
@@ -42,7 +44,7 @@ public class FileAule implements Repository<Aula> {
      *
      */
     public FileAule() {
-        this.percorsoFile = "Aule.csv";
+        this.percorsoFile = Paths.get("src", "main", "resources", NOME_FILE).toString();
     }
 
     /**
@@ -93,12 +95,12 @@ public class FileAule implements Repository<Aula> {
      *         in caso di errore di scrittura del file.
      */
     @Override
-    public void salvaTutti(List <Aula> aule) { //come parametro si prende Object elementi perchè deve implementare un metodo astratto, poi fai il cast all'interno del metodo per avere List<Aule>
-        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(percorsoFile)))){
+    public void salvaTutti(List<Aula> aule) {
+        new File(percorsoFile).getParentFile().mkdirs();
+        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(percorsoFile)))) {
             oos.writeObject(aule);
         } catch (IOException ex) {
             Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-
 }
