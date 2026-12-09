@@ -3,6 +3,11 @@
     -bg-main:        #1c1c1b;
     -bg-sidebar:     #161615;
     -bg-field:       #222221;
+    -bg-elevated:    #1e1e1e;
+    -bg-hover:       #2c3442;
+    -bg-selected:    #252b36;
+    -accent-bg:      #1e40af;
+    -accent-hover:   #4273a8;
 
     -border-color:   #3d3d3a;
 
@@ -11,8 +16,12 @@
     -text-muted:     #888780;
 
     -accent-text:    #5aa9ff;
+    -success-color:  #048827;
+    -danger-color:   #6b0505;
+    -danger-hover:   #8f0a0a;
+    -exit-color:     #c20505;
 
-    -fx-background-color: -bg-main; /* Sfondo scuro quasi nero */
+    -fx-background-color: -bg-main;
     -fx-font-family: "Segoe UI", sans-serif;
 }
 
@@ -34,35 +43,25 @@
 }
 
 .round-checkbox .box {
-    -fx-background-color: rgb(6, 0, 0);
-    -fx-border-color: #888888;
+    -fx-background-color: -bg-sidebar;
+    -fx-border-color: -text-muted;
     -fx-border-width: 1.5px;
-    
     -fx-background-radius: 50px;
     -fx-border-radius: 50px;
-    
-    -fx-padding: 4px; 
+    -fx-padding: 4px;
 }
 
-
-
-
-
-
 .round-checkbox:selected .mark {
-    -fx-background-color: rgb(46, 163, 198);
+    -fx-background-color: -accent-text;
 }
 
 .sidebar-title {
     -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-padding: 4 8 14 8;
-    -fx-text-fill: #f2f1ec;
+    -fx-text-fill: -text-primary;
 }
 
-
-
-/* aggiungi anche la classe "active" al pulsante della sezione corrente */
 .sidebar-button.active {
     -fx-background-color: -accent-bg;
     -fx-text-fill: -accent-text;
@@ -74,11 +73,10 @@
     -fx-alignment: CENTER;
     -fx-background-color: transparent;
     -fx-padding: 15 20;
-    -fx-text-fill: #cbd5e0;
+    -fx-text-fill: -text-secondary;
     -fx-cursor: hand;
     -fx-font-size: 18px;
-	
-    /* Dimensioni fisse standard */
+
     -fx-min-width: 150px;
     -fx-pref-width: 150px;
     -fx-max-width: 150px;
@@ -87,86 +85,69 @@
     -fx-max-height: 55px;
 }
 
-.button-sidebar:hover
-{
-    -fx-background-color: #4273a8;
-    /*-fx-text-fill: #cbd5e0;
-    -fx-padding: 15 20;*/
+.button-sidebar:hover {
+    -fx-background-color: -accent-hover;
+    -fx-text-fill: -text-primary;
     -fx-cursor: pointer;
 }
 
-.button_dialogue_confirm
-{
+.button_dialogue_confirm {
     -fx-alignment: CENTER;
-    -fx-background-color: #048827;
-    -fx-text-fill: rgb(255, 255, 255);
+    -fx-background-color: -success-color;
+    -fx-text-fill: -text-primary;
     -fx-padding: 15 20;
     -fx-cursor: hand;
     -fx-font-size: 12px;
-
 }
 
-.label_dialogue
-{
+.label_dialogue {
     -fx-alignment: CENTER_LEFT;
-    -fx-background-color: #1c1c1b ;
-    -fx-text-fill: rgb(255, 255, 255);
+    -fx-background-color: -bg-main;
+    -fx-text-fill: -text-primary;
     -fx-cursor: hand;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
     -fx-padding: 5 5;
-
-
 }
 
-.label_dialogue_upper
-{
+.label_dialogue_upper {
     -fx-alignment: CENTER_LEFT;
-    -fx-background-color: #1c1c1b ;
-    -fx-text-fill: rgb(255, 255, 255);
+    -fx-background-color: -bg-main;
+    -fx-text-fill: -text-primary;
     -fx-cursor: hand;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
     -fx-padding: 5 5;
-
-
 }
 
-.dialogue_hbox
-{
-    -fx-alignment : TOP;
+.dialogue_hbox {
+    -fx-alignment: TOP;
     -fx-background-color: transparent;
 }
 
-.button_dialogue_exit
-{
+.button_dialogue_exit {
     -fx-alignment: CENTER;
-    -fx-background-color: #c20505;
-    -fx-text-fill: rgb(255, 255, 255);
-    -fx-padding: 5 5 ;
+    -fx-background-color: -exit-color;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 5 5;
     -fx-cursor: hand;
     -fx-font-size: 12px;
-
 }
 
-
-
 .button-now {
-    -fx-background-color: #1e40af; /* Blu acceso per il tasto attivo */
-    -fx-text-fill: white;
+    -fx-background-color: -accent-bg;
+    -fx-text-fill: -text-primary;
     -fx-background-radius: 5;
     -fx-padding: 15 20;
     -fx-font-size: 18px;
-    
-    /* Dimensioni fisse standard */
+
     -fx-min-width: 150px;
     -fx-pref-width: 150px;
     -fx-max-width: 150px;
     -fx-min-height: 55px;
     -fx-pref-height: 55px;
-    -fx-max-height: 55px;	
+    -fx-max-height: 55px;
 }
-
 
 /* --- Barra di Ricerca --- */
 .search-field {
@@ -207,8 +188,8 @@
 
 /* --- Card Statistiche --- */
 .stats-card {
-    -fx-background-color: #1e1e1e;
-    -fx-border-color: #ffffff;
+    -fx-background-color: -bg-elevated;
+    -fx-border-color: -text-primary;
     -fx-border-radius: 8;
     -fx-background-radius: 8;
     -fx-padding: 15;
@@ -216,12 +197,12 @@
 }
 
 .stats-title {
-    -fx-text-fill: #9ca3af;
+    -fx-text-fill: -text-secondary;
     -fx-font-size: 12px;
 }
 
 .stats-value {
-    -fx-text-fill: white;
+    -fx-text-fill: -text-primary;
     -fx-font-size: 32px;
     -fx-font-weight: bold;
 }
@@ -229,8 +210,8 @@
 /* --- Pulsanti Azione (Aggiungi...) --- */
 .button-action {
     -fx-alignment: CENTER;
-    -fx-background-color: #2d2d2d;
-    -fx-text-fill: white;
+    -fx-background-color: -bg-field;
+    -fx-text-fill: -text-primary;
     -fx-padding: 15 20;
     -fx-background-radius: 8;
     -fx-cursor: hand;
@@ -238,13 +219,13 @@
 }
 
 .button-action:hover {
-    -fx-background-color: #404040;
+    -fx-background-color: -bg-hover;
 }
 
 .button-action_add {
     -fx-alignment: CENTER;
-    -fx-background-color: #048827;
-    -fx-text-fill: rgb(255, 255, 255);
+    -fx-background-color: -success-color;
+    -fx-text-fill: -text-primary;
     -fx-padding: 15 20;
     -fx-background-radius: 8;
     -fx-cursor: hand;
@@ -253,8 +234,8 @@
 
 .button-action_remove {
     -fx-alignment: CENTER;
-    -fx-background-color: #6b0505;
-    -fx-text-fill: rgb(255, 255, 255);
+    -fx-background-color: -danger-color;
+    -fx-text-fill: -text-primary;
     -fx-padding: 15 20;
     -fx-background-radius: 8;
     -fx-cursor: pointer;
@@ -262,7 +243,7 @@
 }
 
 .button-action_remove:hover {
-    -fx-background-color: #8f0a0a;
+    -fx-background-color: -danger-hover;
 }
 
 /* Dimensioni del bottone dentro la tabella */
@@ -284,11 +265,11 @@
 .table-view .column-header-background,
 .table-view .filler,
 .table-view .corner {
-    -fx-background-color: #1e1e1e;
+    -fx-background-color: -bg-elevated;
 }
 
 .table-view .column-header {
-    -fx-background-color: #1e1e1e;
+    -fx-background-color: -bg-elevated;
     -fx-border-color: transparent -border-color -border-color transparent;
     -fx-padding: 8 12;
 }
@@ -311,7 +292,7 @@
 }
 
 .table-view .table-row-cell:selected {
-    -fx-background-color: #252b36;
+    -fx-background-color: -bg-selected;
 }
 
 /* Cella normale */
@@ -323,13 +304,15 @@
     -fx-border-color: transparent;
 }
 
-/* Cella in modalità modifica */
+/* Cella e campo di testo in modalità modifica inline */
 .table-view .table-cell:editing {
     -fx-padding: 0;
+    -fx-background-color: -bg-field;
 }
 
-/* Campo di testo espanso dentro la cella in modifica */
-.table-view .text-field-table-cell .text-field {
+.table-view .text-field-table-cell .text-field,
+.table-view .text-field,
+.table-view .table-cell-editor {
     -fx-background-color: -bg-field;
     -fx-border-color: -accent-text;
     -fx-border-width: 1.5px;
@@ -337,6 +320,8 @@
     -fx-border-radius: 0;
     -fx-text-fill: -text-primary;
     -fx-prompt-text-fill: -text-muted;
+    -fx-highlight-fill: -accent-bg;
+    -fx-highlight-text-fill: -text-primary;
     -fx-padding: 6.5 10.5;
     -fx-font-size: 14px;
 }
@@ -410,17 +395,17 @@
 }
 
 .combo-box-popup .list-view .list-cell:filled:hover {
-    -fx-background-color: #2c3442;
+    -fx-background-color: -bg-hover;
     -fx-text-fill: -text-primary;
 }
 
 .combo-box-popup .list-view .list-cell:filled:selected,
 .combo-box-popup .list-view .list-cell:filled:selected:hover {
-    -fx-background-color: #1e40af;
-    -fx-text-fill: white;
+    -fx-background-color: -accent-bg;
+    -fx-text-fill: -text-primary;
 }
 
-/* Scrollbar del menu a discesa (quando docenti/aule sono molti) */
+/* Scrollbar del menu a discesa */
 .combo-box-popup .scroll-bar:vertical {
     -fx-background-color: transparent;
     -fx-pref-width: 8px;
@@ -436,4 +421,3 @@
     -fx-padding: 0;
     -fx-pref-height: 0;
 }
-

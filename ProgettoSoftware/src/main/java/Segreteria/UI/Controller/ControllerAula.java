@@ -4,15 +4,15 @@
  *
  * @details Coordina le interazioni tra la vista Aule e i servizi
  * GestioneAula, GestioneDocente e GestionePrenotazione, gestendo caricamento,
- * ricerca, inserimento, modifica inline ed eliminazione (con rimozione in
- * cascata delle prenotazioni associate).
+ * ricerca, inserimento in testa, modifica inline ed eliminazione (con rimozione
+ * in cascata delle prenotazioni associate).
  *
  * @invariant gestoreAule != null
  * @invariant gestoreDocenti != null
  * @invariant gestorePrenotazioni != null
  *
  * @date Dicembre 09, 2026
- * @version 1.4
+ * @version 1.6
  */
 package Segreteria.UI.Controller;
 
@@ -103,15 +103,6 @@ public class ControllerAula implements Initializable {
     @FXML
     private TableColumn<Aula, String> colActions;
 
-    /**
-     * @brief Costruttore della classe ControllerAula.
-     *
-     * @details Inizializza i servizi GestioneAula, GestioneDocente e
-     * GestionePrenotazione (necessario per l'integrità referenziale in caso
-     * di eliminazione di un'aula).
-     *
-     * @post this.gestoreAule != null && this.gestoreDocenti != null && this.gestorePrenotazioni != null
-     */
     public ControllerAula() {
         this.gestoreAule = new GestioneAula();
         this.gestoreDocenti = new GestioneDocente();
@@ -121,32 +112,12 @@ public class ControllerAula implements Initializable {
         );
     }
 
-    /**
-     * @brief Carica tutte le aule presenti in archivio e aggiorna la tabella della vista.
-     *
-     * @post La tabella riflette l'elenco completo delle aule correnti ed eventuali bozze sono azzerate.
-     */
     public void caricaVista() {
         resetBozza();
         listaAule.setAll(gestoreAule.getTutti());
         tableViewAule.refresh();
     }
 
-    /**
-     * @brief Modifica i dati di un'aula esistente identificata dal codice.
-     *
-     * @details Valida i nuovi dati, aggiorna l'aula tramite GestioneAula e
-     * aggiorna la vista; in caso di errore mostra un avviso all'utente.
-     *
-     * @pre codice != null && !codice.trim().isEmpty()
-     * @post Se i dati sono validi e l'aula esiste, i dati risultano aggiornati in memoria e su file.
-     *
-     * @param[in] codice:   Stringa identificativa univoca dell'aula.
-     * @param[in] nome:     Nuovo nome dell'aula.
-     * @param[in] edificio: Nuovo edificio dell'aula.
-     * @param[in] piano:    Nuovo piano dell'aula.
-     * @param[in] capienza: Nuova capienza dell'aula.
-     */
     public void modificaAula(String codice, String nome, String edificio, String piano, int capienza) {
         if (codice == null || codice.trim().isEmpty()) {
             mostraAlert(Alert.AlertType.WARNING, "Modifica aula", "Codice dell'aula non valido.");
@@ -168,17 +139,6 @@ public class ControllerAula implements Initializable {
         }
     }
 
-    /**
-     * @brief Elimina un'aula dall'archivio previa conferma dell'utente.
-     *
-     * @details Avvisa l'utente se esistono prenotazioni collegate all'aula e,
-     * in caso di conferma, elimina l'aula e in cascata le sue prenotazioni.
-     *
-     * @pre codice != null && !codice.trim().isEmpty()
-     * @post Se confermata, l'aula e le sue prenotazioni sono rimosse e la vista è aggiornata.
-     *
-     * @param[in] codice: Identificativo dell'aula da eliminare.
-     */
     public void eliminaAula(String codice) {
         if (codice == null || codice.trim().isEmpty()) {
             return;
@@ -211,16 +171,12 @@ public class ControllerAula implements Initializable {
         }
     }
 
-    /**
-     * @brief Annulla l'operazione corrente di inserimento chiudendo la riga in bozza.
-     *
-     * @post La riga temporanea viene rimossa dalla tabella senza applicare modifiche all'archivio.
-     */
     public void annullaOperazione() {
         if (rigaNuova != null) {
+            tableViewAule.edit(-1, null);
             listaAule.remove(rigaNuova);
             resetBozza();
-            tableViewAule.edit(-1, null);
+            tableViewAule.getSelectionModel().clearSelection();
         }
     }
 
@@ -232,12 +188,6 @@ public class ControllerAula implements Initializable {
         bozzaCapienza = 0;
     }
 
-    /**
-     * @brief Inizializza i componenti grafici della vista Aule, i listener di editing e l'orologio.
-     *
-     * @param[in] location:  Percorso utilizzato per risolvere i riferimenti relativi dell'oggetto radice.
-     * @param[in] resources: Risorse utilizzate per localizzare l'oggetto radice.
-     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         listaAule = FXCollections.observableArrayList();
@@ -251,7 +201,6 @@ public class ControllerAula implements Initializable {
             searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
         }
 
-        // Annulla la riga in bozza premendo ESC anche quando il focus è sulla tabella
         tableViewAule.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode() == KeyCode.ESCAPE && rigaNuova != null) {
                 e.consume();
@@ -259,7 +208,6 @@ public class ControllerAula implements Initializable {
             }
         });
 
-        // 1. Configurazione Colonne e Editing inline
         tableViewAule.setEditable(true);
         colId.setEditable(false);
         colActions.setEditable(false);
@@ -297,7 +245,6 @@ public class ControllerAula implements Initializable {
             }
         });
 
-        // 2. Colonna Azioni: "Salva" sulla nuova riga, "Elimina" su quelle salvate
         colActions.setCellFactory(param -> new TableCell<Aula, String>() {
             private final Button btnSave = new Button("Salva");
             private final Button btnRemove = new Button("Elimina");
@@ -335,7 +282,6 @@ public class ControllerAula implements Initializable {
             }
         });
 
-        // 3. Caricamento dati (dopo aver configurato tutte le colonne)
         try {
             caricaVista();
         } catch (RuntimeException e) {
@@ -343,7 +289,6 @@ public class ControllerAula implements Initializable {
                     "Impossibile caricare le aule salvate: " + e.getMessage());
         }
 
-        // 4. Orologio di Sistema
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE dd MMMM yyyy HH:mm", Locale.ITALIAN);
         lblDateTime.setText(LocalDateTime.now().format(formatter));
 
@@ -354,9 +299,6 @@ public class ControllerAula implements Initializable {
         clockTimeline.play();
     }
 
-    /**
-     * @brief Configura un editor inline comune per colonne di testo e numeriche.
-     */
     private <T> void configuraColonna(TableColumn<Aula, T> col, StringConverter<T> converter) {
         col.setEditable(true);
         col.setCellFactory(c -> new TableCell<Aula, T>() {
@@ -365,7 +307,6 @@ public class ControllerAula implements Initializable {
             private boolean chiusura;
 
             {
-                // Singolo click sulla riga nuova, doppio click sulle righe salvate
                 setOnMouseClicked(e -> {
                     if (!isEmpty() && !isEditing() && getTableRow() != null) {
                         Aula a = (Aula) getTableRow().getItem();
@@ -389,6 +330,7 @@ public class ControllerAula implements Initializable {
 
                 aulaInEditing = a;
                 editor = new TextField(converter.toString(getItem()));
+                editor.getStyleClass().add("table-cell-editor");
                 editor.setMaxWidth(Double.MAX_VALUE);
                 editor.prefWidthProperty().bind(this.widthProperty());
 
@@ -428,7 +370,6 @@ public class ControllerAula implements Initializable {
                 Aula a = aulaInEditing;
                 String testo = pulisci(editor.getText());
 
-                // Consenti di lasciare vuota la capienza sulla bozza quando si sposta il focus
                 if (col == colCapienza && a == rigaNuova && testo.isEmpty()) {
                     bozzaCapienza = 0;
                     cancelEdit();
@@ -447,7 +388,7 @@ public class ControllerAula implements Initializable {
                         mostraAlert(Alert.AlertType.WARNING, "Dato non valido",
                                 "Inserisci una capienza intera strettamente positiva.");
                         if (invio) {
-                            modificaCella(a, col);
+                            selezionaEModificaAula(a, col);
                         }
                     });
                     return;
@@ -521,11 +462,11 @@ public class ControllerAula implements Initializable {
 
     private void avanzaSuRigaNuova(Aula a, TableColumn<Aula, ?> col) {
         if (col == colEdificio) {
-            modificaCella(a, colPiano);
+            selezionaEModificaAula(a, colPiano);
         } else if (col == colPiano) {
-            modificaCella(a, colNome);
+            selezionaEModificaAula(a, colNome);
         } else if (col == colNome) {
-            modificaCella(a, colCapienza);
+            selezionaEModificaAula(a, colCapienza);
         } else if (col == colCapienza) {
             Platform.runLater(this::confermaNuovaAula);
         }
@@ -577,20 +518,11 @@ public class ControllerAula implements Initializable {
         }
     }
 
-    /**
-     * @brief Filtra le aule in base al testo digitato nella barra di ricerca.
-     *
-     * @param[in] event: Evento generato dalla digitazione nel campo di ricerca.
-     * @post La tabella mostra solo le aule corrispondenti al criterio di ricerca.
-     */
     @FXML
     public void cercaAule(KeyEvent event) {
         applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
     }
 
-    /**
-     * @brief Filtra per codice, nome, edificio, piano o capienza minima.
-     */
     private void applicaFiltroRicerca(String testo) {
         String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
         Integer minima = null;
@@ -613,40 +545,23 @@ public class ControllerAula implements Initializable {
         });
     }
 
-    /**
-     * @brief Prepara una nuova riga modificabile in tabella per l'inserimento di un'aula.
-     *
-     * @param[in] event: Evento generato dal click sul pulsante di aggiunta aula.
-     */
     @FXML
     void aggiungiAula(ActionEvent event) {
+        tableViewAule.edit(-1, null);
+        tableViewAule.getSortOrder().clear();
+
         if (searchField != null && searchField.getText() != null && !searchField.getText().isEmpty()) {
             searchField.clear();
             listaFiltrata.setPredicate(a -> true);
         }
 
-        if (rigaNuova != null) {
-            int indiceCorrente = tableViewAule.getItems().indexOf(rigaNuova);
-            if (indiceCorrente >= 0) {
-                tableViewAule.getSelectionModel().select(indiceCorrente);
-                tableViewAule.scrollTo(indiceCorrente);
-                tableViewAule.requestFocus();
-            }
-            return;
+        if (rigaNuova == null) {
+            resetBozza();
+            rigaNuova = new Aula("Bozza", "-", "-", "-", 1);
+            listaAule.add(0, rigaNuova);
         }
 
-        resetBozza();
-        rigaNuova = new Aula("Bozza", "-", "-", "-", 1);
-        listaAule.add(rigaNuova);
-
-        Platform.runLater(() -> {
-            int ultimoIndice = tableViewAule.getItems().indexOf(rigaNuova);
-            if (ultimoIndice >= 0) {
-                tableViewAule.getSelectionModel().select(ultimoIndice);
-                tableViewAule.scrollTo(ultimoIndice);
-                tableViewAule.requestFocus();
-            }
-        });
+        selezionaEModificaAula(rigaNuova, colEdificio);
     }
 
     private void confermaNuovaAula() {
@@ -668,7 +583,7 @@ public class ControllerAula implements Initializable {
         if (primaVuota != null) {
             mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
                     "Inserisci Edificio, Piano, Aula e Capienza prima di confermare (oppure premi ESC per annullare).");
-            modificaCella(rigaNuova, primaVuota);
+            selezionaEModificaAula(rigaNuova, primaVuota);
             return;
         }
 
@@ -677,7 +592,7 @@ public class ControllerAula implements Initializable {
             if (!gestoreAule.aggiungi(nuova)) {
                 mostraAlert(Alert.AlertType.ERROR, "Aula già presente",
                         "Esiste già un'aula registrata con questi dati.");
-                modificaCella(rigaNuova, colEdificio);
+                selezionaEModificaAula(rigaNuova, colEdificio);
                 return;
             }
 
@@ -685,17 +600,22 @@ public class ControllerAula implements Initializable {
             caricaVista();
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
-            modificaCella(rigaNuova, colEdificio);
+            selezionaEModificaAula(rigaNuova, colEdificio);
         }
     }
 
-    private void modificaCella(Aula aula, TableColumn<Aula, ?> col) {
+    private void selezionaEModificaAula(Aula aula, TableColumn<Aula, ?> col) {
         Platform.runLater(() -> {
+            if (aula == null || aula != rigaNuova) {
+                return;
+            }
             int indice = tableViewAule.getItems().indexOf(aula);
             if (indice < 0) {
                 return;
             }
+            tableViewAule.getSelectionModel().clearSelection();
             tableViewAule.getSelectionModel().select(indice);
+            tableViewAule.getFocusModel().focus(indice, col);
             tableViewAule.scrollTo(indice);
             tableViewAule.requestFocus();
             tableViewAule.edit(indice, col);

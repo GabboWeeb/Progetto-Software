@@ -268,7 +268,7 @@ public class ControllerHome implements Initializable {
     @FXML
     public void apriNuovoDocente(ActionEvent event) {
         cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti",
-                controller -> ((ControllerDocente) controller).initialize(null, null));
+                controller -> ((ControllerDocente) controller).aggiungiDocente(new ActionEvent()));
     }
 
     /**

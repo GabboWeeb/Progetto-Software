@@ -4,14 +4,14 @@
  *
  * @details Coordina le interazioni tra la vista Prenotazioni e i servizi
  * GestionePrenotazione, GestioneDocente e GestioneAula, gestendo caricamento,
- * pulizia delle prenotazioni scadute, ricerca, inserimento ed eliminazione.
+ * pulizia delle prenotazioni scadute, ricerca, inserimento in testa ed eliminazione.
  *
  * @invariant gestorePrenotazioni != null
  * @invariant gestoreDocenti != null
  * @invariant gestoreAule != null
  *
  * @date Dicembre 09, 2026
- * @version 1.3
+ * @version 1.4
  */
 package Segreteria.UI.Controller;
 
@@ -81,9 +81,9 @@ public class ControllerPrenotazione implements Initializable {
     private String bozzaDenominazione = "";
     private Docente bozzaDocente = null;
     private Aula bozzaAula = null;
-    private String bozzaData = "";       // formato YYYY-MM-DD
-    private String bozzaOraInizio = "";  // formato HH:mm
-    private String bozzaOraFine = "";    // formato HH:mm
+    private String bozzaData = "";
+    private String bozzaOraInizio = "";
+    private String bozzaOraFine = "";
     private boolean bozzaRicorrente = false;
 
     private ObservableList<Prenotazione> listaPrenotazioni;
@@ -171,9 +171,10 @@ public class ControllerPrenotazione implements Initializable {
 
     public void annullaOperazione() {
         if (rigaNuova != null) {
+            tableViewPrenotazioni.edit(-1, null);
             listaPrenotazioni.remove(rigaNuova);
             resetBozza();
-            tableViewPrenotazioni.edit(-1, null);
+            tableViewPrenotazioni.getSelectionModel().clearSelection();
         }
     }
 
@@ -207,7 +208,6 @@ public class ControllerPrenotazione implements Initializable {
             searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
         }
 
-        // Annulla la riga in bozza premendo ESC anche quando il focus è sulla tabella
         tableViewPrenotazioni.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode() == KeyCode.ESCAPE && rigaNuova != null) {
                 e.consume();
@@ -215,7 +215,6 @@ public class ControllerPrenotazione implements Initializable {
             }
         });
 
-        // 1. Configurazione Colonne (le righe salvate NON sono modificabili)
         tableViewPrenotazioni.setEditable(true);
 
         colId.setCellValueFactory(r -> new SimpleStringProperty(
@@ -247,7 +246,6 @@ public class ControllerPrenotazione implements Initializable {
                         ? (bozzaRicorrente ? "Sì" : "No")
                         : (r.getValue().isRicorrente() ? "Sì" : "No")));
 
-        // Tendina per Docente (solo sulla nuova riga)
         colDocente.setCellFactory(col -> new TableCell<Prenotazione, String>() {
             private final ComboBox<Docente> comboDocente = new ComboBox<>(elencoDocenti);
             private boolean aggiornando = false;
@@ -296,7 +294,6 @@ public class ControllerPrenotazione implements Initializable {
             }
         });
 
-        // Tendina per Aula (solo sulla nuova riga)
         colAula.setCellFactory(col -> new TableCell<Prenotazione, String>() {
             private final ComboBox<Aula> comboAula = new ComboBox<>(elencoAule);
             private boolean aggiornando = false;
@@ -345,7 +342,6 @@ public class ControllerPrenotazione implements Initializable {
             }
         });
 
-        // CheckBox per Ricorrente (solo sulla nuova riga)
         colRicorrente.setCellFactory(col -> new TableCell<Prenotazione, String>() {
             private final CheckBox chkRicorrente = new CheckBox();
             private boolean aggiornando = false;
@@ -381,7 +377,6 @@ public class ControllerPrenotazione implements Initializable {
             }
         });
 
-        // Celle di testo editabili SOLO sulla nuova riga
         Callback<TableColumn<Prenotazione, String>, TableCell<Prenotazione, String>> cellFactorySoloInserimento =
             col -> {
                 TextFieldTableCell<Prenotazione, String> cell =
@@ -398,18 +393,17 @@ public class ControllerPrenotazione implements Initializable {
 
                                     textField.setOnAction(e -> {
                                         e.consume();
-                                        int riga = getIndex();
                                         String testo = pulisci(textField.getText());
                                         commitEdit(testo);
 
                                         if (col == colTipoAttivita) {
-                                            Platform.runLater(() -> tableViewPrenotazioni.edit(riga, colDenominazione));
+                                            selezionaEModificaPrenotazione(rigaNuova, colDenominazione);
                                         } else if (col == colDenominazione) {
-                                            Platform.runLater(() -> tableViewPrenotazioni.edit(riga, colData));
+                                            selezionaEModificaPrenotazione(rigaNuova, colData);
                                         } else if (col == colData) {
-                                            Platform.runLater(() -> tableViewPrenotazioni.edit(riga, colOraInizio));
+                                            selezionaEModificaPrenotazione(rigaNuova, colOraInizio);
                                         } else if (col == colOraInizio) {
-                                            Platform.runLater(() -> tableViewPrenotazioni.edit(riga, colOraFine));
+                                            selezionaEModificaPrenotazione(rigaNuova, colOraFine);
                                         } else if (col == colOraFine) {
                                             Platform.runLater(ControllerPrenotazione.this::confermaNuovaPrenotazione);
                                         }
@@ -486,7 +480,6 @@ public class ControllerPrenotazione implements Initializable {
             if (e.getRowValue() == rigaNuova) bozzaOraFine = pulisci(e.getNewValue());
         });
 
-        // 2. Colonna Azioni: "Salva" sulla nuova riga, "Elimina" su quelle salvate
         colActions.setCellFactory(param -> new TableCell<Prenotazione, String>() {
             private final Button btnSave = new Button("Salva");
             private final Button btnRemove = new Button("Elimina");
@@ -524,7 +517,6 @@ public class ControllerPrenotazione implements Initializable {
             }
         });
 
-        // 3. Caricamento dati (dopo aver configurato tutte le colonne)
         try {
             elencoDocenti.setAll(gestoreDocenti.getTutti());
             elencoAule.setAll(gestoreAule.getTutti());
@@ -535,7 +527,6 @@ public class ControllerPrenotazione implements Initializable {
                     "Impossibile caricare i dati salvati: " + e.getMessage());
         }
 
-        // 4. Orologio di Sistema
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE dd MMMM yyyy HH:mm", Locale.ITALIAN);
         lblDateTime.setText(LocalDateTime.now().format(formatter));
 
@@ -599,17 +590,16 @@ public class ControllerPrenotazione implements Initializable {
 
     @FXML
     void aggiungiPrenotazione(ActionEvent event) {
+        tableViewPrenotazioni.edit(-1, null);
+        tableViewPrenotazioni.getSortOrder().clear();
+
         if (searchField != null && searchField.getText() != null && !searchField.getText().isEmpty()) {
             searchField.clear();
             listaFiltrata.setPredicate(p -> true);
         }
 
         if (rigaNuova != null) {
-            int indiceCorrente = tableViewPrenotazioni.getItems().indexOf(rigaNuova);
-            if (indiceCorrente >= 0) {
-                tableViewPrenotazioni.getSelectionModel().select(indiceCorrente);
-                Platform.runLater(() -> tableViewPrenotazioni.edit(indiceCorrente, colTipoAttivita));
-            }
+            selezionaEModificaPrenotazione(rigaNuova, colTipoAttivita);
             return;
         }
 
@@ -622,10 +612,7 @@ public class ControllerPrenotazione implements Initializable {
             return;
         }
 
-        bozzaTipoAttivita = "";
-        bozzaDenominazione = "";
-        bozzaDocente = null;
-        bozzaAula = null;
+        resetBozza();
 
         LocalDate dataDefault = LocalDate.now();
         if (!LocalTime.now().isBefore(ORA_CHIUSURA)) {
@@ -635,7 +622,6 @@ public class ControllerPrenotazione implements Initializable {
             dataDefault = dataDefault.plusDays(1);
         }
         bozzaData = dataDefault.toString();
-
         bozzaOraInizio = "08:30";
         bozzaOraFine = "18:30";
         bozzaRicorrente = false;
@@ -651,16 +637,8 @@ public class ControllerPrenotazione implements Initializable {
                 ORA_CHIUSURA,
                 false
         );
-        listaPrenotazioni.add(rigaNuova);
-
-        int ultimoIndice = tableViewPrenotazioni.getItems().indexOf(rigaNuova);
-        tableViewPrenotazioni.getSelectionModel().select(ultimoIndice);
-        tableViewPrenotazioni.scrollTo(ultimoIndice);
-
-        Platform.runLater(() -> {
-            tableViewPrenotazioni.requestFocus();
-            tableViewPrenotazioni.edit(ultimoIndice, colTipoAttivita);
-        });
+        listaPrenotazioni.add(0, rigaNuova);
+        selezionaEModificaPrenotazione(rigaNuova, colTipoAttivita);
     }
 
     private void confermaNuovaPrenotazione() {
@@ -673,6 +651,17 @@ public class ControllerPrenotazione implements Initializable {
                 || bozzaData.isEmpty() || bozzaOraInizio.isEmpty() || bozzaOraFine.isEmpty()) {
             mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
                     "Compila Tipo Attività, Denominazione, Data, Ora Inizio, Ora Fine e seleziona Docente e Aula dalle tendine (oppure premi ESC per annullare).");
+            if (bozzaTipoAttivita.isEmpty()) {
+                selezionaEModificaPrenotazione(rigaNuova, colTipoAttivita);
+            } else if (bozzaDenominazione.isEmpty()) {
+                selezionaEModificaPrenotazione(rigaNuova, colDenominazione);
+            } else if (bozzaData.isEmpty()) {
+                selezionaEModificaPrenotazione(rigaNuova, colData);
+            } else if (bozzaOraInizio.isEmpty()) {
+                selezionaEModificaPrenotazione(rigaNuova, colOraInizio);
+            } else if (bozzaOraFine.isEmpty()) {
+                selezionaEModificaPrenotazione(rigaNuova, colOraFine);
+            }
             return;
         }
 
@@ -757,6 +746,24 @@ public class ControllerPrenotazione implements Initializable {
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
         }
+    }
+
+    private void selezionaEModificaPrenotazione(Prenotazione prenotazione, TableColumn<Prenotazione, ?> col) {
+        Platform.runLater(() -> {
+            if (prenotazione == null || prenotazione != rigaNuova) {
+                return;
+            }
+            int indice = tableViewPrenotazioni.getItems().indexOf(prenotazione);
+            if (indice < 0) {
+                return;
+            }
+            tableViewPrenotazioni.getSelectionModel().clearSelection();
+            tableViewPrenotazioni.getSelectionModel().select(indice);
+            tableViewPrenotazioni.getFocusModel().focus(indice, col);
+            tableViewPrenotazioni.scrollTo(indice);
+            tableViewPrenotazioni.requestFocus();
+            tableViewPrenotazioni.edit(indice, col);
+        });
     }
 
     private void salvaBozzaTesto(TableColumn<Prenotazione, String> col, String testo) {

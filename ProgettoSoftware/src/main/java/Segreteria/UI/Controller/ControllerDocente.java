@@ -4,15 +4,15 @@
  *
  * @details Coordina le interazioni tra la vista Docenti e i servizi
  * GestioneDocente, GestioneAula e GestionePrenotazione, gestendo caricamento,
- * ricerca, inserimento, modifica inline di nome e cognome ed eliminazione
- * (con rimozione in cascata delle prenotazioni associate).
+ * ricerca, inserimento in testa, modifica inline di nome e cognome ed
+ * eliminazione (con rimozione in cascata delle prenotazioni associate).
  *
  * @invariant gestoreDocenti != null
  * @invariant gestoreAule != null
  * @invariant gestorePrenotazioni != null
  *
  * @date Dicembre 09, 2026
- * @version 1.3
+ * @version 1.4
  */
 package Segreteria.UI.Controller;
 
@@ -98,15 +98,6 @@ public class ControllerDocente implements Initializable {
     @FXML
     private TableColumn<Docente, String> colActions;
 
-    /**
-     * @brief Costruttore della classe ControllerDocente.
-     *
-     * @details Inizializza i servizi GestioneDocente, GestioneAula e
-     * GestionePrenotazione (necessario per la gestione dell'integrità
-     * referenziale in caso di eliminazione di un docente).
-     *
-     * @post this.gestoreDocenti != null && this.gestoreAule != null && this.gestorePrenotazioni != null
-     */
     public ControllerDocente() {
         this.gestoreDocenti = new GestioneDocente();
         this.gestoreAule = new GestioneAula();
@@ -116,30 +107,12 @@ public class ControllerDocente implements Initializable {
         );
     }
 
-    /**
-     * @brief Carica tutti i docenti presenti in archivio e aggiorna la tabella della vista.
-     *
-     * @post La tabella riflette l'elenco completo dei docenti correnti ed eventuali bozze sono azzerate.
-     */
     public void caricaDocente() {
         resetBozza();
         listaDocenti.setAll(gestoreDocenti.getTutti());
         tableViewDocenti.refresh();
     }
 
-    /**
-     * @brief Modifica i dati anagrafici di un docente esistente identificato dall'email.
-     *
-     * @details Valida e standardizza i nuovi dati tramite GestioneDocente, aggiorna
-     * il docente in memoria e su file e ricarica la vista.
-     *
-     * @pre email != null && !email.trim().isEmpty()
-     * @post Se i dati sono validi e il docente esiste, nome e cognome risultano aggiornati.
-     *
-     * @param[in] email:   Indirizzo email identificativo del docente da modificare.
-     * @param[in] nome:    Nuovo nome del docente.
-     * @param[in] cognome: Nuovo cognome del docente.
-     */
     public void modificaDocente(String email, String nome, String cognome) {
         if (email == null || email.trim().isEmpty()) {
             mostraAlert(Alert.AlertType.WARNING, "Modifica docente", "Email del docente non valida.");
@@ -161,17 +134,6 @@ public class ControllerDocente implements Initializable {
         }
     }
 
-    /**
-     * @brief Elimina un docente dall'archivio previa conferma dell'utente.
-     *
-     * @details Avvisa l'utente se esistono prenotazioni collegate al docente e,
-     * in caso di conferma, elimina il docente e in cascata le sue prenotazioni.
-     *
-     * @pre email != null && !email.trim().isEmpty()
-     * @post Se confermata, il docente e le sue prenotazioni sono rimossi e la vista è aggiornata.
-     *
-     * @param[in] email: Indirizzo email identificativo del docente da eliminare.
-     */
     public void eliminaDocente(String email) {
         if (email == null || email.trim().isEmpty()) {
             return;
@@ -204,16 +166,12 @@ public class ControllerDocente implements Initializable {
         }
     }
 
-    /**
-     * @brief Annulla l'operazione corrente di inserimento chiudendo la riga in bozza.
-     *
-     * @post La riga temporanea viene rimossa dalla tabella senza applicare modifiche all'archivio.
-     */
     public void annullaOperazione() {
         if (rigaNuova != null) {
+            tableViewDocenti.edit(-1, null);
             listaDocenti.remove(rigaNuova);
             resetBozza();
-            tableViewDocenti.edit(-1, null);
+            tableViewDocenti.getSelectionModel().clearSelection();
         }
     }
 
@@ -224,12 +182,6 @@ public class ControllerDocente implements Initializable {
         bozzaEmail = "";
     }
 
-    /**
-     * @brief Inizializza i componenti grafici della vista Docenti, i listener di editing e l'orologio.
-     *
-     * @param[in] location:  Percorso utilizzato per risolvere i riferimenti relativi dell'oggetto radice.
-     * @param[in] resources: Risorse utilizzate per localizzare l'oggetto radice.
-     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         listaDocenti = FXCollections.observableArrayList();
@@ -243,7 +195,6 @@ public class ControllerDocente implements Initializable {
             searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
         }
 
-        // Annulla la riga in bozza premendo ESC anche quando il focus è sulla tabella
         tableViewDocenti.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode() == KeyCode.ESCAPE && rigaNuova != null) {
                 e.consume();
@@ -251,7 +202,6 @@ public class ControllerDocente implements Initializable {
             }
         });
 
-        // 1. Configurazione Colonne e Editing inline
         tableViewDocenti.setEditable(true);
 
         colNome.setCellValueFactory(r -> new SimpleStringProperty(
@@ -276,7 +226,6 @@ public class ControllerDocente implements Initializable {
                                     textField.setMaxWidth(Double.MAX_VALUE);
                                     textField.prefWidthProperty().bind(this.widthProperty());
 
-                                    // INVIO: conferma il campo
                                     textField.setOnAction(e -> {
                                         e.consume();
                                         int riga = getIndex();
@@ -287,12 +236,11 @@ public class ControllerDocente implements Initializable {
 
                                         commitEdit(testo);
 
-                                        // Avanza tra le colonne solo durante l'inserimento di una nuova riga
                                         if (corrente != null && corrente == rigaNuova) {
                                             if (col == colNome) {
-                                                Platform.runLater(() -> tableViewDocenti.edit(riga, colCognome));
+                                                selezionaEModificaDocente(corrente, colCognome);
                                             } else if (col == colCognome) {
-                                                Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
+                                                selezionaEModificaDocente(corrente, colEmail);
                                             } else if (col == colEmail) {
                                                 Platform.runLater(ControllerDocente.this::confermaNuovoDocente);
                                             }
@@ -302,7 +250,6 @@ public class ControllerDocente implements Initializable {
                                     if (textField.getUserData() == null) {
                                         textField.setUserData(true);
 
-                                        // Cambio focus: salva la bozza o applica la modifica su nome/cognome
                                         textField.focusedProperty().addListener((obs, eraAttivo, oraAttivo) -> {
                                             if (!oraAttivo && isEditing()) {
                                                 String testo = pulisci(textField.getText());
@@ -323,7 +270,6 @@ public class ControllerDocente implements Initializable {
                                             }
                                         });
 
-                                        // ESC: annulla l'inserimento della riga nuova, oppure ripristina la cella salvata
                                         textField.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
                                             if (e.getCode() == KeyCode.ESCAPE) {
                                                 e.consume();
@@ -357,7 +303,6 @@ public class ControllerDocente implements Initializable {
                         }
                     };
 
-                // Singolo click sulla riga nuova, doppio click su nome/cognome delle righe salvate
                 cell.setOnMouseClicked(e -> {
                     if (!cell.isEmpty() && !cell.isEditing() && cell.getTableRow() != null) {
                         Docente d = (Docente) cell.getTableRow().getItem();
@@ -400,7 +345,6 @@ public class ControllerDocente implements Initializable {
             }
         });
 
-        // 2. Colonna Azioni: "Salva" sulla nuova riga, "Elimina" su quelle salvate
         colActions.setCellFactory(param -> new TableCell<Docente, String>() {
             private final Button btnSave = new Button("Salva");
             private final Button btnRemove = new Button("Elimina");
@@ -438,7 +382,6 @@ public class ControllerDocente implements Initializable {
             }
         });
 
-        // 3. Caricamento dati (dopo aver configurato tutte le colonne)
         try {
             caricaDocente();
         } catch (RuntimeException e) {
@@ -446,7 +389,6 @@ public class ControllerDocente implements Initializable {
                     "Impossibile caricare i docenti salvati: " + e.getMessage());
         }
 
-        // 4. Orologio di Sistema
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE dd MMMM yyyy HH:mm", Locale.ITALIAN);
         lblDateTime.setText(LocalDateTime.now().format(formatter));
 
@@ -504,41 +446,23 @@ public class ControllerDocente implements Initializable {
         });
     }
 
-    /**
-     * @brief Prepara una nuova riga modificabile in tabella per l'inserimento di un docente.
-     *
-     * @param[in] event: Evento generato dal click sul pulsante di aggiunta docente.
-     */
     @FXML
     void aggiungiDocente(ActionEvent event) {
+        tableViewDocenti.edit(-1, null);
+        tableViewDocenti.getSortOrder().clear();
+
         if (searchField != null && searchField.getText() != null && !searchField.getText().isEmpty()) {
             searchField.clear();
             listaFiltrata.setPredicate(d -> true);
         }
 
-        if (rigaNuova != null) {
-            int indiceCorrente = tableViewDocenti.getItems().indexOf(rigaNuova);
-            if (indiceCorrente >= 0) {
-                tableViewDocenti.getSelectionModel().select(indiceCorrente);
-                Platform.runLater(() -> tableViewDocenti.edit(indiceCorrente, colNome));
-            }
-            return;
+        if (rigaNuova == null) {
+            resetBozza();
+            rigaNuova = new Docente("bozza@temp.local", "-", "-");
+            listaDocenti.add(0, rigaNuova);
         }
 
-        bozzaNome = "";
-        bozzaCognome = "";
-        bozzaEmail = "";
-        rigaNuova = new Docente("bozza@temp.local", "-", "-");
-        listaDocenti.add(rigaNuova);
-
-        int ultimoIndice = tableViewDocenti.getItems().indexOf(rigaNuova);
-        tableViewDocenti.getSelectionModel().select(ultimoIndice);
-        tableViewDocenti.scrollTo(ultimoIndice);
-
-        Platform.runLater(() -> {
-            tableViewDocenti.requestFocus();
-            tableViewDocenti.edit(ultimoIndice, colNome);
-        });
+        selezionaEModificaDocente(rigaNuova, colNome);
     }
 
     private void confermaNuovoDocente() {
@@ -546,7 +470,6 @@ public class ControllerDocente implements Initializable {
             return;
         }
 
-        int riga = tableViewDocenti.getItems().indexOf(rigaNuova);
         boolean nomeVuoto = bozzaNome.isEmpty();
         boolean cognomeVuoto = bozzaCognome.isEmpty();
         boolean emailVuota = bozzaEmail.isEmpty();
@@ -554,10 +477,8 @@ public class ControllerDocente implements Initializable {
         if (nomeVuoto || cognomeVuoto || emailVuota) {
             mostraAlert(Alert.AlertType.WARNING, "Campi mancanti",
                     "Inserisci Nome, Cognome ed E-mail prima di confermare (oppure premi ESC per annullare).");
-            if (riga >= 0) {
-                TableColumn<Docente, String> primaVuota = nomeVuoto ? colNome : (cognomeVuoto ? colCognome : colEmail);
-                Platform.runLater(() -> tableViewDocenti.edit(riga, primaVuota));
-            }
+            TableColumn<Docente, String> primaVuota = nomeVuoto ? colNome : (cognomeVuoto ? colCognome : colEmail);
+            selezionaEModificaDocente(rigaNuova, primaVuota);
             return;
         }
 
@@ -566,9 +487,7 @@ public class ControllerDocente implements Initializable {
             if (gestoreDocenti.esisteEmail(nuovoDocente.getEmail()) || !gestoreDocenti.aggiungi(nuovoDocente)) {
                 mostraAlert(Alert.AlertType.ERROR, "Docente già presente",
                         "Esiste già un docente registrato con questa e-mail.");
-                if (riga >= 0) {
-                    Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
-                }
+                selezionaEModificaDocente(rigaNuova, colEmail);
                 return;
             }
 
@@ -576,10 +495,26 @@ public class ControllerDocente implements Initializable {
             caricaDocente();
         } catch (RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Dati non validi", e.getMessage());
-            if (riga >= 0) {
-                Platform.runLater(() -> tableViewDocenti.edit(riga, colEmail));
-            }
+            selezionaEModificaDocente(rigaNuova, colEmail);
         }
+    }
+
+    private void selezionaEModificaDocente(Docente docente, TableColumn<Docente, ?> col) {
+        Platform.runLater(() -> {
+            if (docente == null || docente != rigaNuova) {
+                return;
+            }
+            int indice = tableViewDocenti.getItems().indexOf(docente);
+            if (indice < 0) {
+                return;
+            }
+            tableViewDocenti.getSelectionModel().clearSelection();
+            tableViewDocenti.getSelectionModel().select(indice);
+            tableViewDocenti.getFocusModel().focus(indice, col);
+            tableViewDocenti.scrollTo(indice);
+            tableViewDocenti.requestFocus();
+            tableViewDocenti.edit(indice, col);
+        });
     }
 
     private void salvaBozzaTesto(TableColumn<Docente, String> col, String testo) {
