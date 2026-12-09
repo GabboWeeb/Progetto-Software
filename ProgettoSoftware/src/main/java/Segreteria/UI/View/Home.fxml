@@ -112,7 +112,7 @@
             </HBox>
 
             <!-- Tabella -->
-            <TableView fx:id="tableViewPrenotazioniInCorso" editable="true" prefHeight="400.0" prefWidth="800.0" styleClass="table-view">
+            <TableView fx:id="tableViewPrenotazioniInCorso" editable="true" maxHeight="Infinity" maxWidth="Infinity" styleClass="table-view" VBox.vgrow="ALWAYS">
                 <columns>
                   <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
                   <TableColumn fx:id="colTipoAttivita" prefWidth="100" text="Attività" />

@@ -60,7 +60,7 @@ public class FileAule implements Repository<Aula> {
      *         in caso di errore di lettura del file.
      * @return Lista delle aule caricate dal file.
      */
-    
+    @Override
     public List<Aula> caricaTutti() {
         File file = new File(percorsoFile);
         if(!file.exists() || file.length() == 0) {

@@ -116,6 +116,13 @@ public class ControllerHome implements Initializable {
     @FXML
     private TableColumn<Prenotazione, String> colActions;
 
+    @FunctionalInterface
+    private interface AzionePostCaricamentoController {
+        void esegui(Object controller);
+    }
+
+    // --- Costruttori ---
+
     /**
      * @brief Costruttore di default per il caricamento tramite FXMLLoader.
      *
@@ -151,143 +158,7 @@ public class ControllerHome implements Initializable {
         this.gestorePrenotazioni = gp;
     }
 
-    /**
-     * @brief Avvia l'aggiornamento iniziale della dashboard Home.
-     *
-     * @details Esegue la pulizia delle prenotazioni scadute e aggiorna la tabella
-     * delle prenotazioni in corso e i contatori nei label.
-     *
-     * @post Le prenotazioni scadute sono rimosse, la tabella in corso e i contatori sono aggiornati.
-     */
-    public void avvia() {
-        eseguiPuliziaScadute();
-        caricaPrenotazioniInCorso();
-    }
-
-    /**
-     * @brief Esegue la rimozione delle prenotazioni scadute senza interrompere la vista in caso di assenza o errori.
-     *
-     * @post Le prenotazioni scadute sono rimosse ove possibile senza mostrare alert bloccanti.
-     */
-    public void eseguiPuliziaScadute() {
-        try {
-            gestorePrenotazioni.pulisciPrenotazioniScadute();
-        } catch (RuntimeException ignored) {
-        }
-    }
-
-    /**
-     * @brief Carica esclusivamente le prenotazioni letteralmente in corso nel momento attuale
-     * e aggiorna i contatori dei label della dashboard.
-     *
-     * @post La tabella delle prenotazioni in corso e i label statistici riflettono lo stato attuale.
-     */
-    public void caricaPrenotazioniInCorso() {
-        LocalDateTime adesso = LocalDateTime.now();
-        List<Prenotazione> inCorso = recuperaPrenotazioniInCorso(adesso);
-
-        if (listaPrenotazioniInCorso != null) {
-            listaPrenotazioniInCorso.setAll(inCorso);
-        }
-        aggiornaContatoriLabel(adesso, inCorso);
-        if (tableViewPrenotazioniInCorso != null) {
-            tableViewPrenotazioniInCorso.refresh();
-        }
-    }
-
-    private List<Prenotazione> recuperaPrenotazioniInCorso(LocalDateTime momento) {
-        try {
-            List<Prenotazione> attive = gestorePrenotazioni.cercaInCorso(
-                    searchField != null ? searchField.getText() : "");
-            if (attive == null || attive.isEmpty()) {
-                return Collections.emptyList();
-            }
-            return attive.stream()
-                    .filter(p -> p != null && isPrenotazioneInCorso(p, momento))
-                    .collect(Collectors.toList());
-        } catch (RuntimeException e) {
-            return Collections.emptyList();
-        }
-    }
-
-    /**
-     * @brief Filtra le prenotazioni in corso in base al testo digitato nella barra di ricerca.
-     *
-     * @param[in] event Evento generato dalla digitazione nel campo di ricerca.
-     */
-    @FXML
-    public void cercaInCorso(KeyEvent event) {
-        applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
-    }
-
-    private void applicaFiltroRicerca(String testo) {
-        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
-        if (listaFiltrata == null) {
-            return;
-        }
-        listaFiltrata.setPredicate(p -> {
-            if (filtro.isEmpty()) {
-                return true;
-            }
-            return contiene(p.getCodice(), filtro)
-                    || contiene(p.getTipoAttivita(), filtro)
-                    || contiene(p.getDenominazione(), filtro)
-                    || contiene(formattaDocente(p), filtro)
-                    || contiene(formattaAula(p), filtro)
-                    || contiene(p.getData() != null ? p.getData().toString() : "", filtro);
-        });
-    }
-
-    /**
-     * @brief Apre la vista dedicata alla gestione completa dei docenti.
-     */
-    @FXML
-    public void apriGestioneDocenti(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti", null);
-    }
-
-    /**
-     * @brief Apre la vista dedicata alla gestione completa delle aule.
-     */
-    @FXML
-    public void apriGestioneAule(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule", null);
-    }
-
-    /**
-     * @brief Apre la vista dedicata alla gestione completa delle prenotazioni.
-     */
-    @FXML
-    public void apriGestionePrenotazioni(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml", "Gestione Prenotazioni", null);
-    }
-
-    /**
-     * @brief Apre la vista Docenti avviando subito l'inserimento di un nuovo docente.
-     */
-    @FXML
-    public void apriNuovoDocente(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti",
-                controller -> ((ControllerDocente) controller).aggiungiDocente(new ActionEvent()));
-    }
-
-    /**
-     * @brief Apre la vista Aule avviando subito l'inserimento di una nuova aula.
-     */
-    @FXML
-    public void apriNuovaAula(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule",
-                controller -> ((ControllerAula) controller).aggiungiAula(new ActionEvent()));
-    }
-
-    /**
-     * @brief Apre la vista Prenotazioni avviando subito l'inserimento di una nuova prenotazione.
-     */
-    @FXML
-    public void apriNuovaPrenotazione(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml", "Gestione Prenotazioni",
-                controller -> ((ControllerPrenotazione) controller).aggiungiPrenotazione(new ActionEvent()));
-    }
+    // --- Inizializzazione e Caricamento ---
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -367,9 +238,111 @@ public class ControllerHome implements Initializable {
         }
     }
 
-    @FunctionalInterface
-    private interface AzionePostCaricamentoController {
-        void esegui(Object controller);
+    /**
+     * @brief Avvia l'aggiornamento iniziale della dashboard Home.
+     *
+     * @details Esegue la pulizia delle prenotazioni scadute e aggiorna la tabella
+     * delle prenotazioni in corso e i contatori nei label.
+     *
+     * @post Le prenotazioni scadute sono rimosse, la tabella in corso e i contatori sono aggiornati.
+     */
+    public void avvia() {
+        eseguiPuliziaScadute();
+        caricaPrenotazioniInCorso();
+    }
+
+    /**
+     * @brief Esegue la rimozione delle prenotazioni scadute senza interrompere la vista in caso di assenza o errori.
+     *
+     * @post Le prenotazioni scadute sono rimosse ove possibile senza mostrare alert bloccanti.
+     */
+    public void eseguiPuliziaScadute() {
+        try {
+            gestorePrenotazioni.pulisciPrenotazioniScadute();
+        } catch (RuntimeException ignored) {
+        }
+    }
+
+    /**
+     * @brief Carica esclusivamente le prenotazioni letteralmente in corso nel momento attuale
+     * e aggiorna i contatori dei label della dashboard.
+     *
+     * @post La tabella delle prenotazioni in corso e i label statistici riflettono lo stato attuale.
+     */
+    public void caricaPrenotazioniInCorso() {
+        LocalDateTime adesso = LocalDateTime.now();
+        List<Prenotazione> inCorso = recuperaPrenotazioniInCorso(adesso);
+
+        if (listaPrenotazioniInCorso != null) {
+            listaPrenotazioniInCorso.setAll(inCorso);
+        }
+        aggiornaContatoriLabel(adesso, inCorso);
+        if (tableViewPrenotazioniInCorso != null) {
+            tableViewPrenotazioniInCorso.refresh();
+        }
+    }
+
+    // --- Navigazione e Ricerca ---
+
+    /**
+     * @brief Filtra le prenotazioni in corso in base al testo digitato nella barra di ricerca.
+     *
+     * @param[in] event Evento generato dalla digitazione nel campo di ricerca.
+     */
+    @FXML
+    public void cercaInCorso(KeyEvent event) {
+        applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
+    }
+
+    /**
+     * @brief Apre la vista dedicata alla gestione completa dei docenti.
+     */
+    @FXML
+    public void apriGestioneDocenti(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti", null);
+    }
+
+    /**
+     * @brief Apre la vista dedicata alla gestione completa delle aule.
+     */
+    @FXML
+    public void apriGestioneAule(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule", null);
+    }
+
+    /**
+     * @brief Apre la vista dedicata alla gestione completa delle prenotazioni.
+     */
+    @FXML
+    public void apriGestionePrenotazioni(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml", "Gestione Prenotazioni", null);
+    }
+
+    /**
+     * @brief Apre la vista Docenti avviando subito l'inserimento di un nuovo docente.
+     */
+    @FXML
+    public void apriNuovoDocente(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti",
+                controller -> ((ControllerDocente) controller).avviaInserimentoDocente());
+    }
+
+    /**
+     * @brief Apre la vista Aule avviando subito l'inserimento di una nuova aula.
+     */
+    @FXML
+    public void apriNuovaAula(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule",
+                controller -> ((ControllerAula) controller).avviaInserimentoAula());
+    }
+
+    /**
+     * @brief Apre la vista Prenotazioni avviando subito l'inserimento di una nuova prenotazione.
+     */
+    @FXML
+    public void apriNuovaPrenotazione(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml", "Gestione Prenotazioni",
+                controller -> ((ControllerPrenotazione) controller).avviaInserimentoPrenotazione());
     }
 
     private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista,
@@ -378,7 +351,14 @@ public class ControllerHome implements Initializable {
             if (clockTimeline != null) {
                 clockTimeline.stop();
             }
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            URL fxmlUrl = getClass().getResource(fxmlPath);
+            if (fxmlUrl == null) {
+                mostraAlert(Alert.AlertType.ERROR, "File FXML non trovato",
+                        "Risorsa non trovata nel classpath: " + fxmlPath);
+                return;
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent root = loader.load();
             Object controller = loader.getController();
 
@@ -388,9 +368,44 @@ public class ControllerHome implements Initializable {
             if (azioneController != null && controller != null) {
                 Platform.runLater(() -> azioneController.esegui(controller));
             }
-        } catch (IOException | NullPointerException e) {
+        } catch (IOException | RuntimeException e) {
             mostraAlert(Alert.AlertType.ERROR, "Errore di navigazione",
                     "Impossibile aprire la vista " + nomeVista + ": " + e.getMessage());
+        }
+    }
+
+    private void applicaFiltroRicerca(String testo) {
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+        if (listaFiltrata == null) {
+            return;
+        }
+        listaFiltrata.setPredicate(p -> {
+            if (filtro.isEmpty()) {
+                return true;
+            }
+            return contiene(p.getCodice(), filtro)
+                    || contiene(p.getTipoAttivita(), filtro)
+                    || contiene(p.getDenominazione(), filtro)
+                    || contiene(formattaDocente(p), filtro)
+                    || contiene(formattaAula(p), filtro)
+                    || contiene(p.getData() != null ? p.getData().toString() : "", filtro);
+        });
+    }
+
+    // --- Contatori, Stato Attivo e Helper ---
+
+    private List<Prenotazione> recuperaPrenotazioniInCorso(LocalDateTime momento) {
+        try {
+            List<Prenotazione> attive = gestorePrenotazioni.cercaInCorso(
+                    searchField != null ? searchField.getText() : "");
+            if (attive == null || attive.isEmpty()) {
+                return Collections.emptyList();
+            }
+            return attive.stream()
+                    .filter(p -> p != null && isPrenotazioneInCorso(p, momento))
+                    .collect(Collectors.toList());
+        } catch (RuntimeException e) {
+            return Collections.emptyList();
         }
     }
 

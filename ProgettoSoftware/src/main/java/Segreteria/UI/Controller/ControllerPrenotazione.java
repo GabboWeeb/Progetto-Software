@@ -129,6 +129,8 @@ public class ControllerPrenotazione implements Initializable {
     @FXML
     private TableColumn<Prenotazione, String> colActions;
 
+    // --- Costruttore ---
+
     public ControllerPrenotazione() {
         this.gestoreDocenti = new GestioneDocente();
         this.gestoreAule = new GestioneAula();
@@ -138,57 +140,7 @@ public class ControllerPrenotazione implements Initializable {
         );
     }
 
-    public void caricaPrenotazioni() {
-        resetBozza();
-        listaPrenotazioni.setAll(gestorePrenotazioni.getTutti());
-        tableViewPrenotazioni.refresh();
-    }
-
-    public void eliminaPrenotazione(String codice) {
-        if (codice == null || codice.trim().isEmpty()) {
-            return;
-        }
-
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma eliminazione");
-        conferma.setHeaderText(null);
-        conferma.setContentText("Vuoi davvero eliminare la prenotazione \"" + codice + "\"?");
-
-        Optional<ButtonType> esito = conferma.showAndWait();
-        if (esito.isPresent() && esito.get() == ButtonType.OK) {
-            try {
-                if (gestorePrenotazioni.rimuovi(codice)) {
-                    caricaPrenotazioni();
-                } else {
-                    mostraAlert(Alert.AlertType.WARNING, "Prenotazione non trovata",
-                            "Impossibile trovare la prenotazione \"" + codice + "\".");
-                }
-            } catch (RuntimeException e) {
-                mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
-            }
-        }
-    }
-
-    public void annullaOperazione() {
-        if (rigaNuova != null) {
-            tableViewPrenotazioni.edit(-1, null);
-            listaPrenotazioni.remove(rigaNuova);
-            resetBozza();
-            tableViewPrenotazioni.getSelectionModel().clearSelection();
-        }
-    }
-
-    private void resetBozza() {
-        rigaNuova = null;
-        bozzaTipoAttivita = "";
-        bozzaDenominazione = "";
-        bozzaDocente = null;
-        bozzaAula = null;
-        bozzaData = "";
-        bozzaOraInizio = "";
-        bozzaOraFine = "";
-        bozzaRicorrente = false;
-    }
+    // --- Inizializzazione e Caricamento ---
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -537,57 +489,13 @@ public class ControllerPrenotazione implements Initializable {
         clockTimeline.play();
     }
 
-    @FXML
-    private void apriGestioneHome(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Home.fxml", "Gestione Home");
+    public void caricaPrenotazioni() {
+        resetBozza();
+        listaPrenotazioni.setAll(gestorePrenotazioni.getTutti());
+        tableViewPrenotazioni.refresh();
     }
 
-    @FXML
-    private void apriGestioneAule(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule");
-    }
-
-    @FXML
-    private void apriGestioneDocenti(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti");
-    }
-
-    private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista) {
-        try {
-            annullaOperazione();
-            if (clockTimeline != null) {
-                clockTimeline.stop();
-            }
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
-            Scene scene = ((Node) event.getSource()).getScene();
-            scene.setRoot(root);
-        } catch (IOException | NullPointerException e) {
-            mostraAlert(Alert.AlertType.ERROR, "Errore di navigazione",
-                    "Impossibile aprire la vista " + nomeVista + ": " + e.getMessage());
-        }
-    }
-
-    @FXML
-    private void cercaPrenotazioni(KeyEvent event) {
-        applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
-    }
-
-    private void applicaFiltroRicerca(String testo) {
-        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
-
-        listaFiltrata.setPredicate(p -> {
-            if (filtro.isEmpty() || p == rigaNuova) {
-                return true;
-            }
-            return contiene(p.getCodice(), filtro)
-                    || contiene(p.getTipoAttivita(), filtro)
-                    || contiene(p.getDenominazione(), filtro)
-                    || contiene(formattaDocente(p.getDocente()), filtro)
-                    || contiene(formattaAula(p.getAula()), filtro)
-                    || contiene(p.getAula().getNome(), filtro)
-                    || contiene(p.getData().toString(), filtro);
-        });
-    }
+    // --- Operazioni CRUD ---
 
     @FXML
     void aggiungiPrenotazione(ActionEvent event) {
@@ -753,6 +661,102 @@ public class ControllerPrenotazione implements Initializable {
         }
     }
 
+    public void eliminaPrenotazione(String codice) {
+        if (codice == null || codice.trim().isEmpty()) {
+            return;
+        }
+
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("Conferma eliminazione");
+        conferma.setHeaderText(null);
+        conferma.setContentText("Vuoi davvero eliminare la prenotazione \"" + codice + "\"?");
+
+        Optional<ButtonType> esito = conferma.showAndWait();
+        if (esito.isPresent() && esito.get() == ButtonType.OK) {
+            try {
+                if (gestorePrenotazioni.rimuovi(codice)) {
+                    caricaPrenotazioni();
+                } else {
+                    mostraAlert(Alert.AlertType.WARNING, "Prenotazione non trovata",
+                            "Impossibile trovare la prenotazione \"" + codice + "\".");
+                }
+            } catch (RuntimeException e) {
+                mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
+            }
+        }
+    }
+
+    public void annullaOperazione() {
+        if (rigaNuova != null) {
+            tableViewPrenotazioni.edit(-1, null);
+            listaPrenotazioni.remove(rigaNuova);
+            resetBozza();
+            tableViewPrenotazioni.getSelectionModel().clearSelection();
+        }
+    }
+
+    // --- Navigazione e Ricerca ---
+
+    @FXML
+    private void apriGestioneHome(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Home.fxml", "Gestione Home");
+    }
+
+    @FXML
+    private void apriGestioneAule(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule");
+    }
+
+    @FXML
+    private void apriGestioneDocenti(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Docenti.fxml", "Gestione Docenti");
+    }
+
+    private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista) {
+        try {
+            annullaOperazione();
+            if (clockTimeline != null) {
+                clockTimeline.stop();
+            }
+            URL fxmlUrl = getClass().getResource(fxmlPath);
+            if (fxmlUrl == null) {
+                mostraAlert(Alert.AlertType.ERROR, "File FXML non trovato",
+                        "Risorsa non trovata nel classpath: " + fxmlPath);
+                return;
+            }
+            Parent root = FXMLLoader.load(fxmlUrl);
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+        } catch (IOException | RuntimeException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore di navigazione",
+                    "Impossibile aprire la vista " + nomeVista + ": " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void cercaPrenotazioni(KeyEvent event) {
+        applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
+    }
+
+    private void applicaFiltroRicerca(String testo) {
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+
+        listaFiltrata.setPredicate(p -> {
+            if (filtro.isEmpty() || p == rigaNuova) {
+                return true;
+            }
+            return contiene(p.getCodice(), filtro)
+                    || contiene(p.getTipoAttivita(), filtro)
+                    || contiene(p.getDenominazione(), filtro)
+                    || contiene(formattaDocente(p.getDocente()), filtro)
+                    || contiene(formattaAula(p.getAula()), filtro)
+                    || contiene(p.getAula().getNome(), filtro)
+                    || contiene(p.getData().toString(), filtro);
+        });
+    }
+
+    // --- Editing Inline e Helper ---
+
     private void selezionaEModificaPrenotazione(Prenotazione prenotazione, TableColumn<Prenotazione, ?> col) {
         Platform.runLater(() -> {
             if (prenotazione == null || prenotazione != rigaNuova) {
@@ -791,6 +795,18 @@ public class ControllerPrenotazione implements Initializable {
         else if (col == colData) bozzaData = testo;
         else if (col == colOraInizio) bozzaOraInizio = testo;
         else if (col == colOraFine) bozzaOraFine = testo;
+    }
+
+    private void resetBozza() {
+        rigaNuova = null;
+        bozzaTipoAttivita = "";
+        bozzaDenominazione = "";
+        bozzaDocente = null;
+        bozzaAula = null;
+        bozzaData = "";
+        bozzaOraInizio = "";
+        bozzaOraFine = "";
+        bozzaRicorrente = false;
     }
 
     private String pulisci(String valore) {

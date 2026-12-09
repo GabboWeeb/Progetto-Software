@@ -29,6 +29,8 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
     private final Map<String, Docente> docenti;
     private final Repository<Docente> repository;
 
+    // --- Costruttori ---
+
     /**
      * @brief Costruttore della classe GestioneDocente.
      *
@@ -42,6 +44,8 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
         this.docenti = new TreeMap<>();
         carica();
     }
+
+    // --- Metodi di Inserimento / Validazione ---
 
     /**
      * @brief Crea una nuova istanza di Docente delegando la validazione al Model e standardizzandone i campi.
@@ -66,42 +70,7 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
         return docente;
     }
 
-    /**
-     * @brief Standardizza nome e cognome di un docente senza alterarne l'email.
-     *
-     * @pre docente != null
-     * @post nome e cognome hanno l'iniziale maiuscola e il resto minuscolo; l'email resta invariata.
-     *
-     * @param[in] docente: Istanza di Docente da standardizzare.
-     */
-    private void standardizza(Docente docente) {
-        docente.setNome(capitalizza(docente.getNome()));
-        docente.setCognome(capitalizza(docente.getCognome()));
-    }
-
-    /**
-     * @brief Formatta una stringa con la prima lettera maiuscola e le successive minuscole.
-     *
-     * @param[in] valore: Stringa da formattare.
-     * @return La stringa capitalizzata.
-     */
-    private static String capitalizza(String valore) {
-        String pulito = valore.trim();
-        return pulito.substring(0, 1).toUpperCase() + pulito.substring(1).toLowerCase();
-    }
-
-    /**
-     * @brief Verifica se esiste già un docente registrato con l'email specificata.
-     *
-     * @param[in] email: Indirizzo email da controllare.
-     * @return true se l'email è già presente in archivio, false altrimenti.
-     */
-    public boolean esisteEmail(String email) {
-        if (email == null || email.trim().isEmpty()) {
-            return false;
-        }
-        return docenti.containsKey(email.trim().toLowerCase());
-    }
+    // --- Metodi di Interfaccia (GestoreModificabile) ---
 
     @Override
     public boolean aggiungi(Docente elemento) {
@@ -175,7 +144,46 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
             }
         }
     }
-    
+
+    // --- Metodi di Supporto e Ricerca ---
+
+    /**
+     * @brief Standardizza nome e cognome di un docente senza alterarne l'email.
+     *
+     * @pre docente != null
+     * @post nome e cognome hanno l'iniziale maiuscola e il resto minuscolo; l'email resta invariata.
+     *
+     * @param[in] docente: Istanza di Docente da standardizzare.
+     */
+    private void standardizza(Docente docente) {
+        docente.setNome(capitalizza(docente.getNome()));
+        docente.setCognome(capitalizza(docente.getCognome()));
+    }
+
+    /**
+     * @brief Formatta una stringa con la prima lettera maiuscola e le successive minuscole.
+     *
+     * @param[in] valore: Stringa da formattare.
+     * @return La stringa capitalizzata.
+     */
+    private static String capitalizza(String valore) {
+        String pulito = valore.trim();
+        return pulito.substring(0, 1).toUpperCase() + pulito.substring(1).toLowerCase();
+    }
+
+    /**
+     * @brief Verifica se esiste già un docente registrato con l'email specificata.
+     *
+     * @param[in] email: Indirizzo email da controllare.
+     * @return true se l'email è già presente in archivio, false altrimenti.
+     */
+    public boolean esisteEmail(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            return false;
+        }
+        return docenti.containsKey(email.trim().toLowerCase());
+    }
+
     public Docente getPerEmail(String email) {
         if (email == null || email.trim().isEmpty()) {
             return null;

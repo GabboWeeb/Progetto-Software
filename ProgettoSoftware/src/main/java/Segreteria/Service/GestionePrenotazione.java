@@ -41,6 +41,8 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     private final Repository<Prenotazione> repository;
     private final Clock clock;
 
+    // --- Costruttori ---
+
     /**
      * @brief Costruttore della classe GestionePrenotazione con repository CSV di default.
      *
@@ -83,8 +85,10 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
         this.repository = repository;
         this.clock = clock;
         this.prenotazioni = new TreeMap<>();
-        caricaInterno();
+        carica();
     }
+
+    // --- Metodi di Inserimento / Validazione ---
 
     /**
      * @brief Valida e standardizza i dati di una nuova prenotazione, restituendone l'istanza.
@@ -118,6 +122,92 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
         String denomStandard = capitalizzaPrimaLettera(validaNonVuoto(denominazione, "denominazione"));
         return new Prenotazione(tipoStandard, denomStandard, docente, aula, data, inizio, fine, ricorrente);
     }
+
+    // --- Metodi di Interfaccia (Gestore) ---
+
+    @Override
+    public boolean aggiungi(Prenotazione elemento) {
+        if (elemento == null) {
+            return false;
+        }
+
+        String chiave = normalizzaCodice(elemento.getCodice());
+        if (chiave.isEmpty() || prenotazioni.containsKey(chiave)) {
+            return false;
+        }
+
+        boolean docenteLibero = docenteDisponibile(
+                elemento.getDocente().getEmail(),
+                elemento.getData(),
+                elemento.getOraInizio(),
+                elemento.getOraFine(),
+                elemento.isRicorrente()
+        );
+        if (!docenteLibero) {
+            return false;
+        }
+
+        boolean aulaLibera = aulaDisponibile(
+                elemento.getAula().getCodice(),
+                elemento.getData(),
+                elemento.getOraInizio(),
+                elemento.getOraFine(),
+                elemento.isRicorrente()
+        );
+        if (!aulaLibera) {
+            return false;
+        }
+
+        prenotazioni.put(chiave, elemento);
+        salva();
+        return true;
+    }
+
+    @Override
+    public boolean rimuovi(String id) {
+        String chiave = normalizzaCodice(id);
+        if (chiave.isEmpty()) {
+            return false;
+        }
+
+        Prenotazione rimossa = prenotazioni.remove(chiave);
+        if (rimossa == null) {
+            return false;
+        }
+
+        salva();
+        return true;
+    }
+
+    @Override
+    public List<Prenotazione> getTutti() {
+        List<Prenotazione> lista = new ArrayList<>(prenotazioni.values());
+        Collections.sort(lista);
+        return lista;
+    }
+
+    @Override
+    public void salva() {
+        repository.salvaTutti(getTutti());
+    }
+
+    @Override
+    public void carica() {
+        prenotazioni.clear();
+        List<Prenotazione> caricate = repository.caricaTutti();
+        if (caricate != null) {
+            for (Prenotazione p : caricate) {
+                if (p != null) {
+                    String chiave = normalizzaCodice(p.getCodice());
+                    if (!chiave.isEmpty()) {
+                        prenotazioni.put(chiave, p);
+                    }
+                }
+            }
+        }
+    }
+
+    // --- Metodi di Supporto e Ricerca ---
 
     /**
      * @brief Recupera una prenotazione registrata tramite il suo codice identificativo.
@@ -438,92 +528,6 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
             salva();
         }
         return scadute;
-    }
-
-    @Override
-    public List<Prenotazione> getTutti() {
-        List<Prenotazione> lista = new ArrayList<>(prenotazioni.values());
-        Collections.sort(lista);
-        return lista;
-    }
-
-    @Override
-    public boolean aggiungi(Prenotazione elemento) {
-        if (elemento == null) {
-            return false;
-        }
-
-        String chiave = normalizzaCodice(elemento.getCodice());
-        if (chiave.isEmpty() || prenotazioni.containsKey(chiave)) {
-            return false;
-        }
-
-        boolean docenteLibero = docenteDisponibile(
-                elemento.getDocente().getEmail(),
-                elemento.getData(),
-                elemento.getOraInizio(),
-                elemento.getOraFine(),
-                elemento.isRicorrente()
-        );
-        if (!docenteLibero) {
-            return false;
-        }
-
-        boolean aulaLibera = aulaDisponibile(
-                elemento.getAula().getCodice(),
-                elemento.getData(),
-                elemento.getOraInizio(),
-                elemento.getOraFine(),
-                elemento.isRicorrente()
-        );
-        if (!aulaLibera) {
-            return false;
-        }
-
-        prenotazioni.put(chiave, elemento);
-        salva();
-        return true;
-    }
-
-    @Override
-    public boolean rimuovi(String id) {
-        String chiave = normalizzaCodice(id);
-        if (chiave.isEmpty()) {
-            return false;
-        }
-
-        Prenotazione rimossa = prenotazioni.remove(chiave);
-        if (rimossa == null) {
-            return false;
-        }
-
-        salva();
-        return true;
-    }
-
-    @Override
-    public void salva() {
-        repository.salvaTutti(getTutti());
-    }
-
-    @Override
-    public void carica() {
-        caricaInterno();
-    }
-
-    private void caricaInterno() {
-        prenotazioni.clear();
-        List<Prenotazione> caricate = repository.caricaTutti();
-        if (caricate != null) {
-            for (Prenotazione p : caricate) {
-                if (p != null) {
-                    String chiave = normalizzaCodice(p.getCodice());
-                    if (!chiave.isEmpty()) {
-                        prenotazioni.put(chiave, p);
-                    }
-                }
-            }
-        }
     }
 
     private boolean corrispondeTesto(Prenotazione p, String filtro) {

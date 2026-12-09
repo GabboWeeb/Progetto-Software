@@ -60,6 +60,7 @@ public class FileDocenti implements Repository<Docente> {
      *         in caso di errore di lettura del file.
      * @return Lista dei docenti caricati dal file.
      */
+    @Override
     public List<Docente> caricaTutti() {
         File file = new File(percorsoFile);
         if(!file.exists() || file.length() == 0) {

@@ -29,6 +29,8 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
     private final Map<String, Aula> aule;
     private final Repository<Aula> repository;
 
+    // --- Costruttori ---
+
     /**
      * @brief Costruttore della classe GestioneAula.
      *
@@ -68,32 +70,7 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         return aula;
     }
 
-    /**
-     * @brief Standardizza in maiuscolo i campi testuali mutabili di un'aula senza alterarne il codice.
-     *
-     * @pre aula != null
-     * @post nome, edificio e piano dell'aula sono convertiti in maiuscolo; il codice resta invariato.
-     *
-     * @param[in] aula: Istanza di Aula da standardizzare.
-     */
-    private void standardizza(Aula aula) {
-        aula.setNome(aula.getNome().toUpperCase());
-        aula.setEdificio(aula.getEdificio().toUpperCase());
-        aula.setPiano(aula.getPiano().toUpperCase());
-    }
-
-    /**
-     * @brief Verifica se esiste già un'aula registrata con il codice specificato.
-     *
-     * @param[in] codice: Codice identificativo dell'aula da controllare.
-     * @return true se il codice è presente in archivio, false altrimenti.
-     */
-    public boolean esisteCodice(String codice) {
-        if (codice == null || codice.trim().isEmpty()) {
-            return false;
-        }
-        return aule.containsKey(codice.trim().toUpperCase());
-    }
+    // --- Metodi di Interfaccia (GestoreModificabile) ---
 
     @Override
     public boolean aggiungi(Aula elemento) {
@@ -106,26 +83,27 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
         salva();
         return true;
     }
-
+    
     @Override
     public boolean modifica(Aula elemento) {
-        if (elemento == null) 
-        return false;
+        if (elemento == null) {
+            return false;
+        }
 
-    Aula esistente = aule.get(elemento.getCodice());
+        Aula esistente = aule.get(elemento.getCodice());
+        if (esistente == null) {
+            return false;
+        }
 
-    if (esistente == null) 
-        return false;
+        standardizza(elemento);
 
-    standardizza(elemento);
+        esistente.setNome(elemento.getNome());
+        esistente.setEdificio(elemento.getEdificio());
+        esistente.setPiano(elemento.getPiano());
+        esistente.setCapienza(elemento.getCapienza());
 
-    esistente.setNome(elemento.getNome());
-    esistente.setEdificio(elemento.getEdificio());
-    esistente.setPiano(elemento.getPiano());
-    esistente.setCapienza(elemento.getCapienza());
-
-    salva();
-    return true;
+        salva();
+        return true;
     }
 
     @Override
@@ -165,7 +143,36 @@ public class GestioneAula implements GestoreModificabile<String, Aula> {
             }
         }
     }
-    
+
+    // --- Metodi di Supporto e Ricerca ---
+
+    /**
+     * @brief Standardizza in maiuscolo i campi testuali mutabili di un'aula senza alterarne il codice.
+     *
+     * @pre aula != null
+     * @post nome, edificio e piano dell'aula sono convertiti in maiuscolo; il codice resta invariato.
+     *
+     * @param[in] aula: Istanza di Aula da standardizzare.
+     */
+    private void standardizza(Aula aula) {
+        aula.setNome(aula.getNome().toUpperCase());
+        aula.setEdificio(aula.getEdificio().toUpperCase());
+        aula.setPiano(aula.getPiano().toUpperCase());
+    }
+
+    /**
+     * @brief Verifica se esiste già un'aula registrata con il codice specificato.
+     *
+     * @param[in] codice: Codice identificativo dell'aula da controllare.
+     * @return true se il codice è presente in archivio, false altrimenti.
+     */
+    public boolean esisteCodice(String codice) {
+        if (codice == null || codice.trim().isEmpty()) {
+            return false;
+        }
+        return aule.containsKey(codice.trim().toUpperCase());
+    }
+
     public Aula getPerCodice(String codice) {
         if (codice == null || codice.trim().isEmpty()) {
             return null;
