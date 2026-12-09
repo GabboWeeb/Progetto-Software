@@ -506,6 +506,7 @@ public class ControllerAula implements Initializable {
 
     private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista) {
         try {
+            annullaOperazione();
             if (clockTimeline != null) {
                 clockTimeline.stop();
             }
