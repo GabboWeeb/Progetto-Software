@@ -18,17 +18,6 @@ package Segreteria.Service;
 import java.util.List;
 
 public interface Gestore<K, T> {
-
-    /**
-     * @brief Restituisce l'elenco completo delle entità gestite.
-     *
-     * @details Recupera tutte le istanze attualmente presenti nell'archivio in memoria.
-     *
-     *
-     * @return Lista contenente tutte le entità presenti (mai null; vuota se l'archivio è vuoto).
-     */
-    List<T> getTutti();
-
     /**
      * @brief Aggiunge una nuova entità all'archivio.
      *
@@ -53,7 +42,17 @@ public interface Gestore<K, T> {
      * @return true se l'entità è stata trovata e rimossa, false se non era presente.
      */
     boolean rimuovi(K id);
-
+    
+    /**
+     * @brief Restituisce l'elenco completo delle entità gestite.
+     *
+     * @details Recupera tutte le istanze attualmente presenti nell'archivio in memoria.
+     *
+     *
+     * @return Lista contenente tutte le entità presenti (mai null; vuota se l'archivio è vuoto).
+     */
+    List<T> getTutti();
+    
     /**
      * @brief Persiste lo stato corrente dell'archivio sul repository associato.
      *

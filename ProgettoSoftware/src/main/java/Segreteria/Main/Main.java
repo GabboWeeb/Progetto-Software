@@ -18,23 +18,6 @@ import javafx.stage.Stage;
 
 public class Main extends Application {
     
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
     @Override
     public void start(Stage stage) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource("/Segreteria/UI/View/Home.fxml"));
@@ -46,23 +29,6 @@ public class Main extends Application {
         stage.show();
     }
 
-    /**
-    * @brief 
-    *
-    * @details 
-    * 
-    * @pre 
-    * @invariant
-    * @post
-    * 
-    * @param[in]
-    * @param[out]
-    * @param[inout]
-    * 
-    * @throws
-    * 
-    * @return
-    */
     public static void main(String[] args) {
         launch(args);
     }

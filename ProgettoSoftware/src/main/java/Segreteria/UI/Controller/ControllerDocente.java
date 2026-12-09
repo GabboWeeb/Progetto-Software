@@ -98,6 +98,8 @@ public class ControllerDocente implements Initializable {
     @FXML
     private TableColumn<Docente, String> colActions;
 
+    // --- Costruttore ---
+
     public ControllerDocente() {
         this.gestoreDocenti = new GestioneDocente();
         this.gestoreAule = new GestioneAula();
@@ -107,80 +109,7 @@ public class ControllerDocente implements Initializable {
         );
     }
 
-    public void caricaDocente() {
-        resetBozza();
-        listaDocenti.setAll(gestoreDocenti.getTutti());
-        tableViewDocenti.refresh();
-    }
-
-    public void modificaDocente(String email, String nome, String cognome) {
-        if (email == null || email.trim().isEmpty()) {
-            mostraAlert(Alert.AlertType.WARNING, "Modifica docente", "Email del docente non valida.");
-            tableViewDocenti.refresh();
-            return;
-        }
-        try {
-            Docente aggiornato = gestoreDocenti.validaEStandardizza(nome, cognome, email);
-            if (gestoreDocenti.modifica(aggiornato)) {
-                caricaDocente();
-            } else {
-                mostraAlert(Alert.AlertType.WARNING, "Docente non trovato",
-                        "Impossibile trovare il docente con e-mail \"" + email + "\".");
-                tableViewDocenti.refresh();
-            }
-        } catch (RuntimeException e) {
-            mostraAlert(Alert.AlertType.ERROR, "Errore modifica", e.getMessage());
-            tableViewDocenti.refresh();
-        }
-    }
-
-    public void eliminaDocente(String email) {
-        if (email == null || email.trim().isEmpty()) {
-            return;
-        }
-
-        int prenotazioniAssociate = gestorePrenotazioni.contaPerDocente(email);
-        String messaggio = (prenotazioniAssociate > 0)
-                ? "Vuoi davvero eliminare il docente con e-mail \"" + email + "\"?\n"
-                  + "Verranno eliminate anche " + prenotazioniAssociate + " prenotazioni associate."
-                : "Vuoi davvero eliminare il docente con e-mail \"" + email + "\"?";
-
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma eliminazione");
-        conferma.setHeaderText(null);
-        conferma.setContentText(messaggio);
-
-        Optional<ButtonType> esito = conferma.showAndWait();
-        if (esito.isPresent() && esito.get() == ButtonType.OK) {
-            try {
-                if (gestoreDocenti.rimuovi(email)) {
-                    gestorePrenotazioni.rimuoviPerDocente(email);
-                    caricaDocente();
-                } else {
-                    mostraAlert(Alert.AlertType.WARNING, "Docente non trovato",
-                            "Impossibile trovare il docente con e-mail \"" + email + "\".");
-                }
-            } catch (RuntimeException e) {
-                mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
-            }
-        }
-    }
-
-    public void annullaOperazione() {
-        if (rigaNuova != null) {
-            tableViewDocenti.edit(-1, null);
-            listaDocenti.remove(rigaNuova);
-            resetBozza();
-            tableViewDocenti.getSelectionModel().clearSelection();
-        }
-    }
-
-    private void resetBozza() {
-        rigaNuova = null;
-        bozzaNome = "";
-        bozzaCognome = "";
-        bozzaEmail = "";
-    }
+    // --- Inizializzazione e Caricamento ---
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -399,53 +328,13 @@ public class ControllerDocente implements Initializable {
         clockTimeline.play();
     }
 
-    @FXML
-    private void apriGestioneHome(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Home.fxml", "Gestione Home");
+    public void caricaDocente() {
+        resetBozza();
+        listaDocenti.setAll(gestoreDocenti.getTutti());
+        tableViewDocenti.refresh();
     }
 
-    @FXML
-    private void apriGestionePrenotazioni(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml", "Gestione Prenotazioni");
-    }
-
-    @FXML
-    private void apriGestioneAule(ActionEvent event) {
-        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule");
-    }
-
-    private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista) {
-        try {
-            annullaOperazione();
-            if (clockTimeline != null) {
-                clockTimeline.stop();
-            }
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
-            Scene scene = ((Node) event.getSource()).getScene();
-            scene.setRoot(root);
-        } catch (IOException | NullPointerException e) {
-            mostraAlert(Alert.AlertType.ERROR, "Errore di navigazione",
-                    "Impossibile aprire la vista " + nomeVista + ": " + e.getMessage());
-        }
-    }
-
-    @FXML
-    private void cercaDocenti(KeyEvent event) {
-        applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
-    }
-
-    private void applicaFiltroRicerca(String testo) {
-        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
-
-        listaFiltrata.setPredicate(docente -> {
-            if (filtro.isEmpty() || docente == rigaNuova) {
-                return true;
-            }
-            return contiene(docente.getNome(), filtro)
-                    || contiene(docente.getCognome(), filtro)
-                    || contiene(docente.getEmail(), filtro);
-        });
-    }
+    // --- Operazioni CRUD ---
 
     @FXML
     void aggiungiDocente(ActionEvent event) {
@@ -504,6 +393,120 @@ public class ControllerDocente implements Initializable {
         }
     }
 
+    public void modificaDocente(String email, String nome, String cognome) {
+        if (email == null || email.trim().isEmpty()) {
+            mostraAlert(Alert.AlertType.WARNING, "Modifica docente", "Email del docente non valida.");
+            tableViewDocenti.refresh();
+            return;
+        }
+        try {
+            Docente aggiornato = gestoreDocenti.validaEStandardizza(nome, cognome, email);
+            if (gestoreDocenti.modifica(aggiornato)) {
+                caricaDocente();
+            } else {
+                mostraAlert(Alert.AlertType.WARNING, "Docente non trovato",
+                        "Impossibile trovare il docente con e-mail \"" + email + "\".");
+                tableViewDocenti.refresh();
+            }
+        } catch (RuntimeException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore modifica", e.getMessage());
+            tableViewDocenti.refresh();
+        }
+    }
+
+    public void eliminaDocente(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            return;
+        }
+
+        int prenotazioniAssociate = gestorePrenotazioni.contaPerDocente(email);
+        String messaggio = (prenotazioniAssociate > 0)
+                ? "Vuoi davvero eliminare il docente con e-mail \"" + email + "\"?\n"
+                  + "Verranno eliminate anche " + prenotazioniAssociate + " prenotazioni associate."
+                : "Vuoi davvero eliminare il docente con e-mail \"" + email + "\"?";
+
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("Conferma eliminazione");
+        conferma.setHeaderText(null);
+        conferma.setContentText(messaggio);
+
+        Optional<ButtonType> esito = conferma.showAndWait();
+        if (esito.isPresent() && esito.get() == ButtonType.OK) {
+            try {
+                if (gestoreDocenti.rimuovi(email)) {
+                    gestorePrenotazioni.rimuoviPerDocente(email);
+                    caricaDocente();
+                } else {
+                    mostraAlert(Alert.AlertType.WARNING, "Docente non trovato",
+                            "Impossibile trovare il docente con e-mail \"" + email + "\".");
+                }
+            } catch (RuntimeException e) {
+                mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
+            }
+        }
+    }
+
+    public void annullaOperazione() {
+        if (rigaNuova != null) {
+            tableViewDocenti.edit(-1, null);
+            listaDocenti.remove(rigaNuova);
+            resetBozza();
+            tableViewDocenti.getSelectionModel().clearSelection();
+        }
+    }
+
+    // --- Navigazione e Ricerca ---
+
+    @FXML
+    private void apriGestioneHome(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Home.fxml", "Gestione Home");
+    }
+
+    @FXML
+    private void apriGestionePrenotazioni(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml", "Gestione Prenotazioni");
+    }
+
+    @FXML
+    private void apriGestioneAule(ActionEvent event) {
+        cambiaVista(event, "/Segreteria/UI/View/Aule.fxml", "Gestione Aule");
+    }
+
+    private void cambiaVista(ActionEvent event, String fxmlPath, String nomeVista) {
+        try {
+            annullaOperazione();
+            if (clockTimeline != null) {
+                clockTimeline.stop();
+            }
+            Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
+            Scene scene = ((Node) event.getSource()).getScene();
+            scene.setRoot(root);
+        } catch (IOException | NullPointerException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore di navigazione",
+                    "Impossibile aprire la vista " + nomeVista + ": " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void cercaDocenti(KeyEvent event) {
+        applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
+    }
+
+    private void applicaFiltroRicerca(String testo) {
+        String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
+
+        listaFiltrata.setPredicate(docente -> {
+            if (filtro.isEmpty() || docente == rigaNuova) {
+                return true;
+            }
+            return contiene(docente.getNome(), filtro)
+                    || contiene(docente.getCognome(), filtro)
+                    || contiene(docente.getEmail(), filtro);
+        });
+    }
+
+    // --- Editing Inline e Helper ---
+
     private void selezionaEModificaDocente(Docente docente, TableColumn<Docente, ?> col) {
         Platform.runLater(() -> {
             if (docente == null || docente != rigaNuova) {
@@ -540,6 +543,13 @@ public class ControllerDocente implements Initializable {
         if (col == colNome) bozzaNome = testo;
         else if (col == colCognome) bozzaCognome = testo;
         else if (col == colEmail) bozzaEmail = testo;
+    }
+
+    private void resetBozza() {
+        rigaNuova = null;
+        bozzaNome = "";
+        bozzaCognome = "";
+        bozzaEmail = "";
     }
 
     private boolean isCellaModificabile(Docente d, TableColumn<Docente, String> col) {
