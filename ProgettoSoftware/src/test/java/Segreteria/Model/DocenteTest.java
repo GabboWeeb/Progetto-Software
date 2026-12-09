@@ -1,166 +1,121 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package Segreteria.Model;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- *
+ * Test per la classe Docente.
  * @author gionb
  */
 public class DocenteTest {
-    
-    public DocenteTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
-    @BeforeEach
-    public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
+
+    private Docente nuovoDocenteBase() {
+        return new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
     }
 
-    /**
-     * Test of getEmail method, of class Docente.
-     */
+    // --- GETTER ---
+
     @Test
     public void testGetEmail() {
-        System.out.println("getEmail");
-        Docente instance = null;
-        String expResult = "";
-        String result = instance.getEmail();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        assertEquals("mario.rossi@unisa.it", d.getEmail());
     }
 
-    /**
-     * Test of getNome method, of class Docente.
-     */
+    @Test
+    public void testGetEmailNormalizzata() {
+        Docente d = new Docente("  MARIO.ROSSI@UNISA.IT  ", "Mario", "Rossi");
+        assertEquals("mario.rossi@unisa.it", d.getEmail());
+    }
+
     @Test
     public void testGetNome() {
-        System.out.println("getNome");
-        Docente instance = null;
-        String expResult = "";
-        String result = instance.getNome();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        assertEquals("Mario", d.getNome());
     }
 
-    /**
-     * Test of getCognome method, of class Docente.
-     */
     @Test
     public void testGetCognome() {
-        System.out.println("getCognome");
-        Docente instance = null;
-        String expResult = "";
-        String result = instance.getCognome();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        assertEquals("Rossi", d.getCognome());
     }
 
-    /**
-     * Test of setNome method, of class Docente.
-     */
+    // --- SETTER ---
+
     @Test
     public void testSetNome() {
-        System.out.println("setNome");
-        String nome = "";
-        Docente instance = null;
-        instance.setNome(nome);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        d.setNome("Luca");
+        assertEquals("Luca", d.getNome());
     }
 
-    /**
-     * Test of setCognome method, of class Docente.
-     */
     @Test
     public void testSetCognome() {
-        System.out.println("setCognome");
-        String cognome = "";
-        Docente instance = null;
-        instance.setCognome(cognome);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        d.setCognome("Bianchi");
+        assertEquals("Bianchi", d.getCognome());
     }
 
-    /**
-     * Test of equals method, of class Docente.
-     */
+    // --- VALIDAZIONE / ECCEZIONI ---
+
+    @Test
+    public void testCostruttoreCampiNonValidi() {
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> new Docente(null, "Mario", "Rossi")),
+            () -> assertThrows(IllegalArgumentException.class, () -> new Docente("   ", "Mario", "Rossi")),
+            () -> assertThrows(IllegalArgumentException.class, () -> new Docente("email-non-valida", "Mario", "Rossi")),
+            () -> assertThrows(IllegalArgumentException.class, () -> new Docente("mario.rossi@unisa.it", null, "Rossi")),
+            () -> assertThrows(IllegalArgumentException.class, () -> new Docente("mario.rossi@unisa.it", "  ", "Rossi")),
+            () -> assertThrows(IllegalArgumentException.class, () -> new Docente("mario.rossi@unisa.it", "Mario", null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> new Docente("mario.rossi@unisa.it", "Mario", "  "))
+        );
+    }
+
+    @Test
+    public void testSetterValoriNonValidi() {
+        Docente d = nuovoDocenteBase();
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> d.setNome(null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> d.setNome("   ")),
+            () -> assertThrows(IllegalArgumentException.class, () -> d.setCognome(null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> d.setCognome("   "))
+        );
+    }
+
+    // --- EQUALS, HASHCODE, COMPARETO, TOSTRING ---
+
     @Test
     public void testEquals() {
-        System.out.println("equals");
-        Object obj = null;
-        Docente instance = null;
-        boolean expResult = false;
-        boolean result = instance.equals(obj);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        Docente docenteUguale = new Docente("MARIO.ROSSI@UNISA.IT", "Altro", "Cognome");
+        Docente docenteDiverso = new Docente("luigi.verdi@unisa.it", "Mario", "Rossi");
+
+        assertEquals(d, docenteUguale);
+        assertNotEquals(d, docenteDiverso);
+        assertNotEquals(d, null);
     }
 
-    /**
-     * Test of hashCode method, of class Docente.
-     */
     @Test
     public void testHashCode() {
-        System.out.println("hashCode");
-        Docente instance = null;
-        int expResult = 0;
-        int result = instance.hashCode();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        Docente docenteUguale = new Docente("MARIO.ROSSI@UNISA.IT", "Altro", "Cognome");
+        assertEquals(d.hashCode(), docenteUguale.hashCode());
     }
 
-    /**
-     * Test of compareTo method, of class Docente.
-     */
     @Test
     public void testCompareTo() {
-        System.out.println("compareTo");
-        Docente other = null;
-        Docente instance = null;
-        int expResult = 0;
-        int result = instance.compareTo(other);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d1 = new Docente("anna.neri@unisa.it", "Anna", "Neri");
+        Docente d2 = new Docente("bruno.conti@unisa.it", "Bruno", "Conti");
+
+        assertTrue(d1.compareTo(d2) < 0);
+        assertTrue(d2.compareTo(d1) > 0);
+        assertEquals(0, d1.compareTo(new Docente("ANNA.NERI@UNISA.IT", "A", "N")));
+        assertThrows(NullPointerException.class, () -> d1.compareTo(null));
     }
 
-    /**
-     * Test of toString method, of class Docente.
-     */
     @Test
     public void testToString() {
-        System.out.println("toString");
-        Docente instance = null;
-        String expResult = "";
-        String result = instance.toString();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Docente d = nuovoDocenteBase();
+        String expected = "Docente{email='mario.rossi@unisa.it', nome='Mario', cognome='Rossi'}";
+        assertEquals(expected, d.toString());
     }
-    
 }

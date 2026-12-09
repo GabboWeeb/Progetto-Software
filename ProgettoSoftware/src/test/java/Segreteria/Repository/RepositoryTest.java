@@ -5,6 +5,7 @@
  */
 package Segreteria.Repository;
 
+import com.sun.corba.se.impl.activation.RepositoryImpl;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.AfterAll;
@@ -63,8 +64,9 @@ public class RepositoryTest {
         // TODO review the generated test code and remove the default call to fail.
         fail("The test case is a prototype.");
     }
+}
 
-    public class RepositoryImpl implements Repository {
+   /* public class RepositoryImpl implements Repository {
 
         public List<T> caricaTutti() {
             return null;
@@ -75,3 +77,4 @@ public class RepositoryTest {
     }
     
 }
+*/

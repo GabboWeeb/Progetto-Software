@@ -82,6 +82,10 @@ public class Docente implements Comparable<Docente>, Serializable {
         return pulita;
     }
 
+    Docente(String mario_Rossi, String mariorossiuniversitait) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
     /**
      * @brief Restituisce l'indirizzo e-mail del docente.
      * @return L'e-mail univoca del docente.
