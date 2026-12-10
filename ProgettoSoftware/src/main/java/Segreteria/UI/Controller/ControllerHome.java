@@ -118,8 +118,6 @@ public class ControllerHome implements Initializable {
     private TableColumn<Prenotazione, String> colOraFine;
     @FXML
     private TableColumn<Prenotazione, String> colRicorrente;
-    @FXML
-    private TableColumn<Prenotazione, String> colActions;
 
     /**
      * @brief Callback invocata sul controller di destinazione dopo il caricamento della vista FXML.
@@ -208,35 +206,6 @@ public class ControllerHome implements Initializable {
                     r.getValue().getOraFine() != null ? r.getValue().getOraFine().toString() : ""));
             colRicorrente.setCellValueFactory(r -> new SimpleStringProperty(
                     r.getValue().isRicorrente() ? "Sì" : "No"));
-
-            if (colActions != null) {
-                colActions.setCellFactory(param -> new TableCell<Prenotazione, String>() {
-                    private final Button btnApri = new Button("Dettagli");
-
-                    {
-                        setAlignment(Pos.CENTER);
-                        btnApri.getStyleClass().add("button-action");
-                        btnApri.setOnAction(event -> {
-                            int idx = getIndex();
-                            if (idx < 0 || idx >= getTableView().getItems().size()) {
-                                return;
-                            }
-                            cambiaVista(event, "/Segreteria/UI/View/Prenotazioni.fxml",
-                                    "Gestione Prenotazioni", null);
-                        });
-                    }
-
-                    @Override
-                    protected void updateItem(String item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty || getTableRow() == null || getTableRow().getItem() == null) {
-                            setGraphic(null);
-                            return;
-                        }
-                        setGraphic(btnApri);
-                    }
-                });
-            }
         }
 
         if (searchField != null) {

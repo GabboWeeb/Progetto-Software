@@ -123,8 +123,6 @@
                   <TableColumn fx:id="colOraInizio" prefWidth="50" text="Orario di Inizio" />
                   <TableColumn fx:id="colOraFine" prefWidth="50" text="Orario di Fine" />
                   <TableColumn fx:id="colRicorrente" prefWidth="30" text="Ricorrenza" />
-                  <!-- Colonna Azioni -->
-                  <TableColumn fx:id="colActions" prefWidth="60" text="Azioni" />
                </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
