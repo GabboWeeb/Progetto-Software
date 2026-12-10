@@ -184,6 +184,8 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      */
     private static String generaCodice() {
         return "PRE-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        //In questo modo ha la possibilità di pescare lo stesso codice di un'altra prenotazione di circa 0.01% fino a mille prenotazioni
+        //registrate quindi è trascurabile.
     }
 
     /**

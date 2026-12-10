@@ -130,6 +130,8 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     private static String generaCodice() {
         return "AUL-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        //In questo modo ha la possibilità di pescare lo stesso codice di un'altra aula di circa 0.01% fino a mille aula
+        //registrate quindi è trascurabile.
     }
 
     /**
