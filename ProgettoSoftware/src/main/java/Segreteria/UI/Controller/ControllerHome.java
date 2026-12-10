@@ -447,7 +447,7 @@ public class ControllerHome implements Initializable {
     // --- Contatori, Stato Attivo e Helper ---
 
     /**
-     * @brief Recupera le prenotazioni attive nell'istante @c momento filtrando secondo il testo di ricerca.
+     * @brief Recupera tutte le prenotazioni attive nell'istante @c momento.
      *
      * @pre @c momento != null && @c gestorePrenotazioni != null
      * @post Restituisce una lista (mai @c null) delle prenotazioni effettivamente in corso a @c momento.
@@ -457,8 +457,7 @@ public class ControllerHome implements Initializable {
      */
     private List<Prenotazione> recuperaPrenotazioniInCorso(LocalDateTime momento) {
         try {
-            List<Prenotazione> attive = gestorePrenotazioni.cercaInCorso(
-                    searchField != null ? searchField.getText() : "");
+            List<Prenotazione> attive = gestorePrenotazioni.getPrenotazioniInCorso();
             if (attive == null || attive.isEmpty()) {
                 return Collections.emptyList();
             }
