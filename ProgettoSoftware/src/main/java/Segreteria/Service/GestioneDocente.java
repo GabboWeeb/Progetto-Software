@@ -21,6 +21,7 @@ import Segreteria.Model.Docente;
 import Segreteria.Repository.Repository;
 import Segreteria.Repository.RepositoryFactory;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -190,17 +191,19 @@ public class GestioneDocente implements GestoreModificabile<String, Docente> {
     }
 
     /**
-     * @brief Restituisce una copia in lista di tutti i docenti presenti in memoria.
+     * @brief Restituisce una copia in lista di tutti i docenti ordinata per cognome e nome.
      *
      * @pre @c docenti != null.
-     * @post Restituisce una nuova @c ArrayList contenente i docenti attuali senza
-     *       alterare @c this.docenti né il repository.
+     * @post Restituisce una nuova @c ArrayList ordinata tramite @c Collections.sort(lista)
+     *       (per cognome, nome ed e-mail) senza alterare @c this.docenti né il repository.
      *
-     * @return Lista dei docenti attualmente presenti in archivio.
+     * @return Lista ordinata dei docenti attualmente presenti in archivio.
      */
     @Override
     public List<Docente> getTutti() {
-        return new ArrayList<>(docenti.values());
+        List<Docente> lista = new ArrayList<>(docenti.values());
+        Collections.sort(lista);
+        return lista;
     }
 
     /**

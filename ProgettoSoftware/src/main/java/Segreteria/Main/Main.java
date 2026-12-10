@@ -1,12 +1,13 @@
 /**
-* @file Main.java
-* @brief 
-*
-* @details 
-*
-* @date Dicembre 05, 2026
-* @version 1.0
-*/
+ * @file Main.java
+ * @brief Punto di ingresso dell'applicazione JavaFX di gestione della segreteria.
+ *
+ * @details Estende @c javafx.application.Application, carica la vista principale
+ * @c Home.fxml, imposta l'icona della finestra e avvia lo @c Stage primario.
+ *
+ * @date Dicembre 05, 2026
+ * @version 1.0
+ */
 package Segreteria.Main;
 
 import javafx.application.Application;

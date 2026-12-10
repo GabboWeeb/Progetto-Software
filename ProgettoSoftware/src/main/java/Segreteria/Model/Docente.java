@@ -5,7 +5,7 @@
  * @details Definisce l'entità @c Docente gestita dal sistema di segreteria,
  * identificata in modo univoco e immutabile dall'indirizzo e-mail normalizzato
  * in minuscolo (@c email) e caratterizzata dai campi mutabili @c nome e
- * @c cognome. Implementa @c Comparable per l'ordinamento naturale sull'e-mail
+ * @c cognome. Implementa @c Comparable per l'ordinamento naturale per cognome e nome
  * e @c Serializable per il salvataggio su repository.
  *
  * @invariant email != null && !email.trim().isEmpty() && email.matches(EMAIL_REGEX)
@@ -27,8 +27,9 @@ import java.util.Objects;
  *
  * @details Assicura che ogni istanza rispetti i vincoli anagrafici e di formato
  * e-mail fin dalla costruzione e durante l'aggiornamento di @c nome e @c cognome.
- * L'uguaglianza (@c equals), l'hash (@c hashCode) e l'ordinamento (@c compareTo)
+ * L'uguaglianza (@c equals), l'hash (@c hashCode)
  * sono definiti sull'attributo immutabile @c email.
+ * Mentre l'ordinamento (@c compareTo) è definito per cognome, nome ed e-mail.
  */
 public class Docente implements Comparable<Docente>, Serializable {
 
@@ -118,10 +119,6 @@ public class Docente implements Comparable<Docente>, Serializable {
             throw new IllegalArgumentException("L'indirizzo email '" + email + "' non ha un formato valido.");
         }
         return pulita;
-    }
-
-    Docente(String mario_Rossi, String mariorossiuniversitait) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
     /**
@@ -214,22 +211,30 @@ public class Docente implements Comparable<Docente>, Serializable {
     }
 
     /**
-     * @brief Confronta questo docente con un altro secondo l'ordinamento naturale sull'@c email.
+     * @brief Confronta questo docente con un altro secondo l'ordinamento per cognome e nome.
      *
-     * @details Esegue un confronto lessicografico su @c this.email e @c other.email,
-     * mantenendo coerenza con @c equals(Object).
+     * @details Confronta in ordine lessicografico case-insensitive prima @c cognome,
+     * poi @c nome e infine, a parità di entrambi, l'attributo univoco @c email.
      *
      * @pre other != null
      *
      * @param[in] other Istanza di @c Docente da confrontare.
      * @return Valore negativo, zero o positivo se questo docente precede, coincide o segue
-     *         @c other nell'ordinamento per e-mail.
+     *         @c other nell'ordinamento per cognome, nome ed e-mail.
      * @throws NullPointerException Se @c other è @c null.
      */
     @Override
     public int compareTo(Docente other) {
         if (other == null) {
             throw new NullPointerException("Il docente da confrontare non può essere nullo.");
+        }
+        int cmp = this.cognome.compareToIgnoreCase(other.cognome);
+        if (cmp != 0) {
+            return cmp;
+        }
+        cmp = this.nome.compareToIgnoreCase(other.nome);
+        if (cmp != 0) {
+            return cmp;
         }
         return this.email.compareTo(other.email);
     }
