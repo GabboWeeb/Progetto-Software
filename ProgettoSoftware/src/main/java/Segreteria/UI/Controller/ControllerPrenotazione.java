@@ -70,6 +70,7 @@ import javafx.util.Callback;
 import javafx.util.Duration;
 import javafx.util.StringConverter;
 import javafx.util.converter.DefaultStringConverter;
+import javafx.scene.control.Tooltip;
 
 /**
  * @class ControllerPrenotazione
@@ -200,6 +201,19 @@ public class ControllerPrenotazione implements Initializable {
 
         colId.setCellValueFactory(r -> new SimpleStringProperty(
                 r.getValue() == rigaNuova ? "Automatico" : r.getValue().getCodice()));
+        colId.setCellFactory(col -> new TableCell<Prenotazione, String>() {
+             @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setTooltip(null);
+                } else {
+                    setText(item);
+                    setTooltip(creaTooltip(item));
+                }   
+            }
+        });
 
         colTipoAttivita.setCellValueFactory(r -> new SimpleStringProperty(
                 r.getValue() == rigaNuova ? bozzaTipoAttivita : r.getValue().getTipoAttivita()));
@@ -259,6 +273,7 @@ public class ControllerPrenotazione implements Initializable {
                 if (empty || getTableRow() == null || getTableRow().getItem() == null) {
                     setText(null);
                     setGraphic(null);
+                    setTooltip(null);
                     return;
                 }
                 Prenotazione p = (Prenotazione) getTableRow().getItem();
@@ -268,9 +283,11 @@ public class ControllerPrenotazione implements Initializable {
                     aggiornando = false;
                     setText(null);
                     setGraphic(comboDocente);
+                    setTooltip(null);
                 } else {
                     setGraphic(null);
                     setText(item);
+                    setTooltip(creaTooltip(item));
                 }
             }
         });
@@ -307,6 +324,7 @@ public class ControllerPrenotazione implements Initializable {
                 if (empty || getTableRow() == null || getTableRow().getItem() == null) {
                     setText(null);
                     setGraphic(null);
+                    setTooltip(null);
                     return;
                 }
                 Prenotazione p = (Prenotazione) getTableRow().getItem();
@@ -316,9 +334,11 @@ public class ControllerPrenotazione implements Initializable {
                     aggiornando = false;
                     setText(null);
                     setGraphic(comboAula);
+                    setTooltip(null);
                 } else {
                     setGraphic(null);
                     setText(item);
+                    setTooltip(creaTooltip(item));
                 }
             }
         });
@@ -362,6 +382,16 @@ public class ControllerPrenotazione implements Initializable {
             col -> {
                 TextFieldTableCell<Prenotazione, String> cell =
                     new TextFieldTableCell<Prenotazione, String>(new DefaultStringConverter()) {
+                        @Override
+                        public void updateItem(String item, boolean empty) {
+                        super.updateItem(item, empty);
+                        Prenotazione p = getTableRow() != null ? (Prenotazione) getTableRow().getItem() : null;
+                        if (empty || item == null || item.isEmpty() || p == rigaNuova) {
+                            setTooltip(null);
+                        } else {
+                            setTooltip(creaTooltip(item));
+                        }
+                        }
                         @Override
                         public void startEdit() {
                             Prenotazione p = getTableRow() != null ? (Prenotazione) getTableRow().getItem() : null;
@@ -463,7 +493,7 @@ public class ControllerPrenotazione implements Initializable {
 
         colActions.setCellFactory(param -> new TableCell<Prenotazione, String>() {
             private final Button btnSave = new Button("Salva");
-            private final Button btnRemove = new Button("Elimina");
+            private final Button btnRemove = new Button("X");
 
             {
                 setAlignment(Pos.CENTER);
@@ -1086,5 +1116,18 @@ public class ControllerPrenotazione implements Initializable {
     private LocalTime parseOra(String testo) {
         String normalizzato = testo.trim().replace('.', ':');
         return LocalTime.parse(normalizzato, FORMATO_ORA);
+    }
+    
+    
+    private Tooltip creaTooltip(String testo) {
+    if (testo == null || testo.isEmpty()) {
+        return null;
+    }
+    Tooltip tooltip = new Tooltip(testo);
+    tooltip.setShowDelay(Duration.millis(200));
+    tooltip.setShowDuration(Duration.seconds(10));
+    tooltip.setWrapText(true);
+    tooltip.setMaxWidth(350);
+    return tooltip;
     }
 }
