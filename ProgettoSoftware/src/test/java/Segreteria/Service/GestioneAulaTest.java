@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import Segreteria.Service.GestioneAula;
 
 /**
  *
@@ -42,94 +43,97 @@ public class GestioneAulaTest {
     /**
      * Test of validaEStandardizza method, of class GestioneAula.
      */
-    @Test
+   @Test
     public void testValidaEStandardizza() {
-        System.out.println("validaEStandardizza");
-        String nome = "";
-        String edificio = "";
-        String piano = "";
-        int capienza = 0;
-        GestioneAula instance = new GestioneAula();
-        Aula expResult = null;
-        Aula result = instance.validaEStandardizza(nome, edificio, piano, capienza);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
+    String nome = "Aula 1";
+    String edificio = "A";
+    String piano = "1";
+    int capienza = 30;
+
+    GestioneAula instance = new GestioneAula();
+    Aula aula = instance.validaEStandardizza(nome, edificio, piano, capienza);
+
+    assertEquals(nome.toUpperCase(), aula.getNome());
+    assertEquals(edificio.toUpperCase(), aula.getEdificio());
+    assertEquals(piano.toUpperCase(), aula.getPiano());
+    assertEquals(capienza, aula.getCapienza());
+}
+
 
     /**
      * Test of esisteCodice method, of class GestioneAula.
      */
     @Test
-    public void testEsisteCodice() {
-        System.out.println("esisteCodice");
-        String codice = "";
-        GestioneAula instance = new GestioneAula();
-        boolean expResult = false;
-        boolean result = instance.esisteCodice(codice);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testEsisteCodice() 
+    {
+    String codice = "AULA1";
+
+    GestioneAula instance = new GestioneAula();
+    instance.aggiungi(new Aula("Aula 1", "A", "1", 30));
+
+    assertTrue(instance.esisteCodice(codice));
     }
+
 
     /**
      * Test of aggiungi method, of class GestioneAula.
      */
     @Test
     public void testAggiungi() {
-        System.out.println("aggiungi");
-        Aula elemento = null;
-        GestioneAula instance = new GestioneAula();
-        boolean expResult = false;
-        boolean result = instance.aggiungi(elemento);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    Aula aula = new Aula("Aula 2", "B", "2", 30);
+
+    GestioneAula instance = new GestioneAula();
+    assertTrue(instance.aggiungi(aula));
+    assertEquals(aula, instance.getPerCodice(aula.getCodice()));
     }
+
 
     /**
      * Test of modifica method, of class GestioneAula.
      */
     @Test
     public void testModifica() {
-        System.out.println("modifica");
-        Aula elemento = null;
-        GestioneAula instance = new GestioneAula();
-        boolean expResult = false;
-        boolean result = instance.modifica(elemento);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    Aula aula = new Aula("Aula 3", "C", "3", 30);
+    GestioneAula instance = new GestioneAula();
+
+    instance.aggiungi(aula);
+
+    aula.setNome("Aula 3 Modificata");
+    assertTrue(instance.modifica(aula));
+    assertEquals(aula.getNome(), instance.getPerCodice(aula.getCodice()).getNome());
     }
+
 
     /**
      * Test of rimuovi method, of class GestioneAula.
      */
     @Test
     public void testRimuovi() {
-        System.out.println("rimuovi");
-        String id = "";
-        GestioneAula instance = new GestioneAula();
-        boolean expResult = false;
-        boolean result = instance.rimuovi(id);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
+    GestioneAula instance = new GestioneAula();
+
+    instance.aggiungi(new Aula("Aula 4", "D", "4", 30));
+
+    assertTrue(instance.rimuovi(instance.getPerCodice("AULA4").getCodice()));
+    assertNull(instance.getPerCodice("AULA4"));
+}
+
 
     /**
      * Test of getTutti method, of class GestioneAula.
      */
     @Test
-    public void testGetTutti() {
-        System.out.println("getTutti");
-        GestioneAula instance = new GestioneAula();
-        List<Aula> expResult = null;
-        List<Aula> result = instance.getTutti();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testCarica() 
+    {
+    GestioneAula instance = new GestioneAula();
+
+    instance.aggiungi(new Aula("Aula 8", "H", "8", 30));
+    instance.salva();
+
+    GestioneAula instance2 = new GestioneAula();
+    instance2.carica();
+    assertEquals(1, instance2.getTutti().size());
     }
+
 
     /**
      * Test of salva method, of class GestioneAula.
@@ -144,30 +148,14 @@ public class GestioneAulaTest {
     }
 
     /**
-     * Test of carica method, of class GestioneAula.
-     */
-    @Test
-    public void testCarica() {
-        System.out.println("carica");
-        GestioneAula instance = new GestioneAula();
-        instance.carica();
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
      * Test of getPerCodice method, of class GestioneAula.
      */
-    @Test
+   @Test
     public void testGetPerCodice() {
-        System.out.println("getPerCodice");
-        String codice = "";
-        GestioneAula instance = new GestioneAula();
-        Aula expResult = null;
-        Aula result = instance.getPerCodice(codice);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-    
+    GestioneAula instance = new GestioneAula();
+    instance.aggiungi(new Aula("Aula 9", "I", "9", 30));
+
+    assertEquals(instance.getPerCodice("AULA9"), instance.getTutti().get(0));
+}
+
 }
