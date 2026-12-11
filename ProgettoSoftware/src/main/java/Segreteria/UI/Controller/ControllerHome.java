@@ -61,6 +61,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.util.Duration;
+import javafx.scene.control.Tooltip;
 
 /**
  * @class ControllerHome
@@ -192,7 +193,7 @@ public class ControllerHome implements Initializable {
             listaOrdinata.comparatorProperty().bind(tableViewPrenotazioniInCorso.comparatorProperty());
             tableViewPrenotazioniInCorso.setItems(listaOrdinata);
             tableViewPrenotazioniInCorso.setEditable(false);
-
+            
             colId.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getCodice()));
             colTipoAttivita.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getTipoAttivita()));
             colDenominazione.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getDenominazione()));
@@ -206,6 +207,14 @@ public class ControllerHome implements Initializable {
                     r.getValue().getOraFine() != null ? r.getValue().getOraFine().toString() : ""));
             colRicorrente.setCellValueFactory(r -> new SimpleStringProperty(
                     r.getValue().isRicorrente() ? "Sì" : "No"));
+            applicaTooltipColonna(colId);
+            applicaTooltipColonna(colTipoAttivita);
+            applicaTooltipColonna(colDenominazione);
+            applicaTooltipColonna(colDocente);
+            applicaTooltipColonna(colAula);
+            applicaTooltipColonna(colData);
+            applicaTooltipColonna(colOraInizio);
+            applicaTooltipColonna(colOraFine);
         }
 
         if (searchField != null) {
@@ -667,5 +676,48 @@ public class ControllerHome implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
         alert.showAndWait();
+    }
+    /**
+     * @brief Configura un cell factory che mostra il testo completo della cella tramite tooltip.
+     *
+     * @pre @c colonna != null
+     * @post Ogni cella valorizzata di @c colonna mostra il proprio contenuto completo al passaggio del mouse.
+     *
+     * @param[in] colonna Colonna della tabella a cui applicare il tooltip.
+     */
+    private void applicaTooltipColonna(TableColumn<Prenotazione, String> colonna) {
+        colonna.setCellFactory(col -> new TableCell<Prenotazione, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setTooltip(null);
+                } else {
+                    setText(item);
+                    setTooltip(creaTooltip(item));
+                }
+            }
+        });
+    }
+
+    /**
+     * @brief Crea un @c Tooltip configurato per visualizzare il testo completo della cella.
+     *
+     * @post Restituisce @c null se @c testo è nullo o vuoto, altrimenti un @c Tooltip con wrap attivo.
+     *
+     * @param[in] testo Testo da mostrare nel tooltip.
+     * @return Istanza di @c Tooltip pronta all'uso oppure @c null.
+     */
+    private Tooltip creaTooltip(String testo) {
+        if (testo == null || testo.isEmpty()) {
+            return null;
+        }
+        Tooltip tooltip = new Tooltip(testo);
+        tooltip.setShowDelay(Duration.millis(200));
+        tooltip.setShowDuration(Duration.seconds(10));
+        tooltip.setWrapText(true);
+        tooltip.setMaxWidth(350);
+        return tooltip;
     }
 }

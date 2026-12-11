@@ -1060,6 +1060,7 @@ public class ControllerPrenotazione implements Initializable {
      * @param[in] tipo Tipologia dell'alert JavaFX.
      * @param[in] titolo Titolo della finestra di dialogo.
      * @param[in] messaggio Testo del messaggio.
+     * @return @c true se @c tipo è @c Alert.AlertType.CONFIRMATION e l'utente conferma con @c ButtonType.OK, @c false altrimenti.
      */
     private boolean mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
@@ -1118,16 +1119,23 @@ public class ControllerPrenotazione implements Initializable {
         return LocalTime.parse(normalizzato, FORMATO_ORA);
     }
     
-    
+    /**
+     * @brief Crea un @c Tooltip configurato per visualizzare il testo completo della cella.
+     *
+     * @post Restituisce @c null se @c testo è nullo o vuoto, altrimenti un @c Tooltip con wrap attivo.
+     *
+     * @param[in] testo Testo da mostrare nel tooltip.
+     * @return Istanza di @c Tooltip pronta all'uso oppure @c null.
+     */
     private Tooltip creaTooltip(String testo) {
-    if (testo == null || testo.isEmpty()) {
-        return null;
-    }
-    Tooltip tooltip = new Tooltip(testo);
-    tooltip.setShowDelay(Duration.millis(200));
-    tooltip.setShowDuration(Duration.seconds(10));
-    tooltip.setWrapText(true);
-    tooltip.setMaxWidth(350);
-    return tooltip;
+        if (testo == null || testo.isEmpty()) {
+            return null;
+        }
+        Tooltip tooltip = new Tooltip(testo);
+        tooltip.setShowDelay(Duration.millis(200));
+        tooltip.setShowDuration(Duration.seconds(10));
+        tooltip.setWrapText(true);
+        tooltip.setMaxWidth(350);
+        return tooltip;
     }
 }
