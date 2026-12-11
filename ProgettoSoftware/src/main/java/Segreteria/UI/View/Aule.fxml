@@ -1,40 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
-  All rights reserved. Use is subject to license terms.
-
-  This file is available and licensed under the following license:
-
-  Redistribution and use in source and binary forms, with or without
-  modification, are permitted provided that the following conditions
-  are met:
-
-  - Redistributions of source code must retain the above copyright
-    notice, this list of conditions and the following disclaimer.
-  - Redistributions in binary form must reproduce the above copyright
-    notice, this list of conditions and the following disclaimer in
-    the documentation and/or other materials provided with the distribution.
-  - Neither the name of Oracle Corporation nor the names of its
-    contributors may be used to endorse or promote products derived
-    from this software without specific prior written permission.
-
-  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
--->
-
-<?import java.net.URL?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -58,7 +26,8 @@
                               <SVGPath content="M22,9l-10, -4l-10, 4l10, 4l10, -4v6, M6, 10.6v5.4a6, 3, 0, 0, 0, 12, 0v-5.4" fill="TRANSPARENT" stroke="#f2f1ec" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2.0" />
                            </children>
                         </Group>
-                     </graphic></Label>
+                     </graphic>
+                  </Label>
                </children>
             </HBox>
             <Button fx:id="btnHome" onAction="#apriGestioneHome" styleClass="button-sidebar" text="Home" />
@@ -71,11 +40,22 @@
    <center>
       <VBox spacing="20.0" style="-fx-padding: 20;">
          <children>
-            <!-- Header con Ricerca e Data -->
-            <HBox alignment="CENTER" spacing="20.0">
+            <!-- Header con Ricerca, Filtro Orario e Data -->
+            <HBox alignment="CENTER" spacing="12.0">
                <children>
-                  <TextField fx:id="searchField" onKeyReleased="#cercaAule" nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" prefWidth="589.0" promptText="Cerca Aula..." styleClass="search-field" />
-                  <Label fx:id="lblDateTime" alignment="CENTER" prefHeight="35.0" prefWidth="240.0" styleClass="date-label" text="Caricamento...">
+                  <TextField fx:id="searchField" nodeOrientation="LEFT_TO_RIGHT" onKeyReleased="#cercaAule" prefHeight="40.0" prefWidth="589.0" promptText="Cerca Aula..." styleClass="search-field" />
+
+                  <!-- Filtri ricerca per orario -->
+                  <Label fx:id="lblDataRicerca" minWidth="-Infinity" styleClass="filter-label" text="Data:" />
+                  <DatePicker fx:id="datePickerOrario" minWidth="120.0" prefHeight="40.0" prefWidth="135.0" promptText="Giorno" />
+
+                  <Label fx:id="lblOraInizio" minWidth="-Infinity" styleClass="filter-label" text="Dalle:" />
+                  <TextField fx:id="txtOraInizio" minWidth="65.0" onAction="#cercaAule" onKeyReleased="#cercaAule" prefHeight="40.0" prefWidth="70.0" promptText="09:00" styleClass="search-field" />
+
+                  <Label fx:id="lblOraFine" minWidth="-Infinity" styleClass="filter-label" text="Alle:" />
+                  <TextField fx:id="txtOraFine" minWidth="65.0" onAction="#cercaAule" onKeyReleased="#cercaAule" prefHeight="40.0" prefWidth="70.0" promptText="11:00" styleClass="search-field" />
+
+                  <Label fx:id="lblDateTime" alignment="CENTER" minWidth="210.0" prefHeight="35.0" prefWidth="240.0" styleClass="date-label" text="Caricamento...">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -86,7 +66,7 @@
             <!-- Pulsanti Azione -->
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
-                  <Button fx:id="btnAddAula" onAction="#aggiungiAula" styleClass="button-action_add" text="Aggiungi Aula" /> 
+                  <Button fx:id="btnAddAula" onAction="#aggiungiAula" styleClass="button-action_add" text="Aggiungi Aula" />
                </children>
             </HBox>
 
