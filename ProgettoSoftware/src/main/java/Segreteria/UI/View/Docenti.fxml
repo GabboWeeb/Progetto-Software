@@ -50,7 +50,7 @@
          <children>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label alignment="CENTER" graphicTextGap="6.0" prefHeight="101.0" prefWidth="238.0" styleClass="sidebar-title" stylesheets="@style.css" text="Segreteria">
+                  <Label alignment="CENTER" graphicTextGap="6.0" prefHeight="101.0" prefWidth="238.0" styleClass="sidebar-title" text="Segreteria">
                      <graphic>
                         <Group>
                            <children>
