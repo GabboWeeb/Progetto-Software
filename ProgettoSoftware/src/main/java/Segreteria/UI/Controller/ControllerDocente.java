@@ -768,6 +768,7 @@ public class ControllerDocente implements Initializable {
      * @param[in] tipo Gravità/tipologia dell'alert JavaFX.
      * @param[in] titolo Titolo della finestra di dialogo.
      * @param[in] messaggio Testo descrittivo del messaggio.
+     * @return @c true se @c tipo è @c Alert.AlertType.CONFIRMATION e l'utente conferma con @c ButtonType.OK, @c false altrimenti.
      */
     private boolean mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
