@@ -5,17 +5,17 @@
  * @details Coordina l'interfaccia utente @c Aule.fxml con i servizi @c GestioneAula,
  * @c GestioneDocente e @c GestionePrenotazione secondo il paradigma Design by
  * Contract: gestisce inizializzazione della tabella, orologio live, ricerca con
- * filtro su campi e capienza minima, inserimento in testa con bozza editabile,
- * modifica inline delle righe esistenti ed eliminazione con rimozione in cascata
- * delle prenotazioni associate.
+ * filtro su campi, capienza minima e disponibilità per data e fascia oraria,
+ * inserimento in testa con bozza editabile, modifica inline delle righe esistenti
+ * ed eliminazione con rimozione in cascata delle prenotazioni associate.
  *
  * @invariant gestoreAule != null
  * @invariant gestoreDocenti != null
  * @invariant gestorePrenotazioni != null
  * @invariant rigaNuova == null || (bozzaNome != null && bozzaEdificio != null && bozzaPiano != null && bozzaCapienza >= 0)
  *
- * @date Dicembre 09, 2026
- * @version 1.7
+ * @date Dicembre 11, 2026
+ * @version 1.8
  */
 package Segreteria.UI.Controller;
 
@@ -25,8 +25,11 @@ import Segreteria.Service.GestioneDocente;
 import Segreteria.Service.GestionePrenotazione;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -50,6 +53,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -110,6 +114,18 @@ public class ControllerAula implements Initializable {
     private TableColumn<Aula, Integer> colCapienza;
     @FXML
     private TableColumn<Aula, String> colActions;
+    @FXML
+    private Label lblDataRicerca;
+    @FXML
+    private DatePicker datePickerOrario;
+    @FXML
+    private Label lblOraInizio;
+    @FXML
+    private TextField txtOraInizio;
+    @FXML
+    private Label lblOraFine;
+    @FXML
+    private TextField txtOraFine;
 
     // --- Costruttore ---
 
@@ -153,7 +169,21 @@ public class ControllerAula implements Initializable {
 
         if (searchField != null) {
             searchField.setPromptText("Cerca per codice, aula, edificio, piano o capienza min...");
-            searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(nuovo));
+            searchField.textProperty().addListener((obs, vecchio, nuovo) -> applicaFiltroRicerca(false));
+        }
+
+        if (datePickerOrario != null) {
+            datePickerOrario.valueProperty().addListener((obs, vecchia, nuova) -> applicaFiltroRicerca(false));
+        }
+
+        if (txtOraInizio != null) {
+            txtOraInizio.setPromptText("HH:mm");
+            txtOraInizio.textProperty().addListener((obs, vecchia, nuova) -> applicaFiltroRicerca(false));
+        }
+
+        if (txtOraFine != null) {
+            txtOraFine.setPromptText("HH:mm");
+            txtOraFine.textProperty().addListener((obs, vecchia, nuova) -> applicaFiltroRicerca(false));
         }
 
         tableViewAule.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
@@ -295,8 +325,17 @@ public class ControllerAula implements Initializable {
 
         if (searchField != null && searchField.getText() != null && !searchField.getText().isEmpty()) {
             searchField.clear();
-            listaFiltrata.setPredicate(a -> true);
         }
+        if (datePickerOrario != null) {
+            datePickerOrario.setValue(null);
+        }
+        if (txtOraInizio != null) {
+            txtOraInizio.clear();
+        }
+        if (txtOraFine != null) {
+            txtOraFine.clear();
+        }
+        listaFiltrata.setPredicate(a -> true);
 
         if (rigaNuova == null) {
             resetBozza();
@@ -516,25 +555,41 @@ public class ControllerAula implements Initializable {
      * @brief Aggiorna il filtro di ricerca delle aule al rilascio/pressione di tasti nel campo di ricerca.
      *
      * @pre @c listaFiltrata != null
-     * @post Applica il filtro corrispondente al testo corrente in @c searchField.
+     * @post Applica il filtro combinato (testuale e temporale) senza mostrare alert di validazione.
      *
      * @param[in] event Evento di tastiera sul campo di ricerca.
      */
     @FXML
     public void cercaAule(KeyEvent event) {
-        applicaFiltroRicerca(searchField != null ? searchField.getText() : "");
+        applicaFiltroRicerca(false);
     }
 
     /**
-     * @brief Filtra @c listaFiltrata per codice, nome, edificio, piano o capienza minima.
+     * @brief Applica il filtro di ricerca su conferma esplicita (pulsante o tasto Invio).
+     *
+     * @pre @c listaFiltrata != null
+     * @post Applica il filtro combinato mostrando eventuali avvisi se data o orari non sono validi.
+     *
+     * @param[in] event Evento d'azione generato dal controllo FXML.
+     */
+    @FXML
+    private void cercaAule(ActionEvent event) {
+        applicaFiltroRicerca(true);
+    }
+
+    /**
+     * @brief Filtra @c listaFiltrata per codice, nome, edificio, piano, capienza minima
+     *        e disponibilità nella data e fascia oraria indicate.
      *
      * @pre @c listaFiltrata != null
      * @post La riga bozza (@c rigaNuova), se presente, resta visibile; le altre righe
-     *       rispettano il criterio testuale o numerico (capienza >= valore intero > 0).
+     *       rispettano il criterio testuale/numerico e, se data e fascia oraria sono valide,
+     *       risultano disponibili secondo @c gestorePrenotazioni.isAulaDisponibile(...).
      *
-     * @param[in] testo Testo di ricerca inserito dall'utente (può essere @c null).
+     * @param[in] mostraAvvisi Se @c true mostra un alert in caso di data/orari incompleti o non validi.
      */
-    private void applicaFiltroRicerca(String testo) {
+    private void applicaFiltroRicerca(boolean mostraAvvisi) {
+        String testo = (searchField != null) ? searchField.getText() : "";
         String filtro = (testo == null) ? "" : testo.trim().toLowerCase(Locale.ROOT);
         Integer minima = null;
         try {
@@ -543,17 +598,86 @@ public class ControllerAula implements Initializable {
         }
         final Integer capienzaMinima = minima;
 
+        LocalDate data = (datePickerOrario != null) ? datePickerOrario.getValue() : null;
+        String strInizio = (txtOraInizio != null) ? pulisci(txtOraInizio.getText()) : "";
+        String strFine = (txtOraFine != null) ? pulisci(txtOraFine.getText()) : "";
+
+        boolean filtroTemporaleRichiesto = (data != null) || !strInizio.isEmpty() || !strFine.isEmpty();
+        LocalTime oraInizio = null;
+        LocalTime oraFine = null;
+        boolean applicaFiltroDisponibilita = false;
+
+        if (filtroTemporaleRichiesto) {
+            if (data == null || strInizio.isEmpty() || strFine.isEmpty()) {
+                if (mostraAvvisi) {
+                    mostraAlert(Alert.AlertType.WARNING, "Ricerca per disponibilità",
+                            "Per filtrare le aule disponibili inserisci Data, Ora inizio e Ora fine (formato HH:mm).");
+                }
+            } else {
+                oraInizio = parseOrario(strInizio);
+                oraFine = parseOrario(strFine);
+
+                if (oraInizio == null || oraFine == null) {
+                    if (mostraAvvisi) {
+                        mostraAlert(Alert.AlertType.WARNING, "Formato orario non valido",
+                                "Inserisci gli orari nel formato HH:mm (es. 09:00 e 11:30).");
+                    }
+                } else if (!oraFine.isAfter(oraInizio)) {
+                    if (mostraAvvisi) {
+                        mostraAlert(Alert.AlertType.WARNING, "Intervallo orario non valido",
+                                "L'ora di fine deve essere successiva all'ora di inizio.");
+                    }
+                } else {
+                    applicaFiltroDisponibilita = true;
+                }
+            }
+        }
+
+        final LocalDate dataFinale = data;
+        final LocalTime inizioFinale = oraInizio;
+        final LocalTime fineFinale = oraFine;
+        final boolean verificaDisponibilita = applicaFiltroDisponibilita;
+
         listaFiltrata.setPredicate(a -> {
-            if (filtro.isEmpty() || a == rigaNuova) {
+            if (a == rigaNuova) {
                 return true;
             }
-            return contiene(a.getCodice(), filtro)
+
+            boolean matchTesto = filtro.isEmpty()
+                    || contiene(a.getCodice(), filtro)
                     || contiene(a.getNome(), filtro)
                     || contiene(a.getEdificio(), filtro)
                     || contiene(a.getPiano(), filtro)
                     || (capienzaMinima != null && capienzaMinima > 0
                         && a.getCapienza() >= capienzaMinima);
+
+            if (!matchTesto) {
+                return false;
+            }
+
+            if (verificaDisponibilita) {
+                return gestorePrenotazioni.isAulaDisponibile(a.getCodice(), dataFinale, inizioFinale, fineFinale);
+            }
+
+            return true;
         });
+    }
+
+    /**
+     * @brief Converte una stringa oraria in formato @c HH:mm (o @c H:mm) in @c LocalTime.
+     *
+     * @param[in] testo Stringa rappresentante l'orario.
+     * @return Istanza di @c LocalTime corrispondente oppure @c null se la stringa è vuota o malformata.
+     */
+    private LocalTime parseOrario(String testo) {
+        if (testo == null || testo.isEmpty()) {
+            return null;
+        }
+        try {
+            return LocalTime.parse(testo, DateTimeFormatter.ofPattern("H:mm"));
+        } catch (DateTimeParseException e) {
+            return null;
+        }
     }
 
     // --- Editing Inline e Helper ---
@@ -893,7 +1017,6 @@ public class ControllerAula implements Initializable {
      * @param[in] tipo Gravità/tipologia dell'alert JavaFX.
      * @param[in] titolo Titolo della finestra di dialogo.
      * @param[in] messaggio Testo descrittivo del messaggio.
-     * @return @c true se @c tipo è @c Alert.AlertType.CONFIRMATION e l'utente conferma con @c ButtonType.OK, @c false altrimenti.
      */
     private boolean mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);

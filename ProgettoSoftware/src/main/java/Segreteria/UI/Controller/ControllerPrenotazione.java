@@ -493,7 +493,7 @@ public class ControllerPrenotazione implements Initializable {
 
         colActions.setCellFactory(param -> new TableCell<Prenotazione, String>() {
             private final Button btnSave = new Button("Salva");
-            private final Button btnRemove = new Button("X");
+            private final Button btnRemove = new Button("Elimina");
 
             {
                 setAlignment(Pos.CENTER);

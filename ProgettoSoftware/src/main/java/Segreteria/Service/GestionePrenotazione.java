@@ -361,13 +361,15 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
     
     /**
-    * @brief Verifica se un'aula è libera nella data e nella fascia oraria indicate.
-    *
-    * @param[in] codiceAula Codice identificativo dell'aula.
-    * @param[in] data Data richiesta.
-    * @param[in] oraInizio Ora di inizio della fascia richiesta.
-    * @param[in] oraFine Ora di fine della fascia richiesta.
-    * @return true se non esistono prenotazioni sovrapposte per quell'aula, false altrimenti.
+     * @brief Verifica se un'aula è libera nella data e nella fascia oraria indicate,
+     *        tenendo conto sia delle prenotazioni singole sia di quelle ricorrenti.
+     *
+     * @param[in] codiceAula Codice identificativo dell'aula.
+     * @param[in] data Data richiesta.
+     * @param[in] oraInizio Ora di inizio della fascia richiesta.
+     * @param[in] oraFine Ora di fine della fascia richiesta.
+     * @return @c true se non esistono prenotazioni (singole o ricorrenti) sovrapposte
+     *         per quell'aula, @c false altrimenti.
     */
     public boolean isAulaDisponibile(String codiceAula, LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
         if (codiceAula == null || data == null || oraInizio == null || oraFine == null) {
@@ -376,9 +378,8 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
 
         for (Prenotazione p : getTutti()) {
             boolean stessaAula = p.getAula() != null && codiceAula.equals(p.getAula().getCodice());
-            boolean stessaData = data.equals(p.getData());
 
-            if (stessaAula && stessaData) {
+            if (stessaAula && corrispondeData(p, data)) {
                 // Due intervalli [inizio1, fine1) e [inizio2, fine2) si sovrappongono
                 // se e solo se inizio1 < fine2 && fine1 > inizio2
                 boolean sovrapposta = oraInizio.isBefore(p.getOraFine()) && oraFine.isAfter(p.getOraInizio());
@@ -388,6 +389,26 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
             }
         }
         return true;
+    }
+
+    /* @brief Verifica se una prenotazione (singola o settimanale) ricade nella data specificata.
+     *
+     * @param[in] p Prenotazione da verificare.
+     * @param[in] data Data target della ricerca.
+     * @return @c true se la prenotazione è attiva nella data indicata, @c false altrimenti.
+    */
+    private boolean corrispondeData(Prenotazione p, LocalDate data) {
+        LocalDate dataInizio = p.getData();
+        if (dataInizio == null) {
+            return false;
+        }
+
+        if (p.isRicorrente()) {
+            return !data.isBefore(dataInizio)
+                    && data.getDayOfWeek() == dataInizio.getDayOfWeek();
+        }
+
+        return data.equals(dataInizio);
     }
     
     /**
