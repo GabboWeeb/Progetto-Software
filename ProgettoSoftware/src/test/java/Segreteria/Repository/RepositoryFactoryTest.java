@@ -1,85 +1,107 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package Segreteria.Repository;
 
 import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
-import java.util.function.Function;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- *
- * @author gionb
- */
 public class RepositoryFactoryTest {
-    
-    public RepositoryFactoryTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
-    @BeforeEach
-    public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
-    }
 
-    /**
-     * Test of creaRepositoryDocenti method, of class RepositoryFactory.
-     */
-    @Test
-    public void testCreaRepositoryDocenti() {
-        System.out.println("creaRepositoryDocenti");
-        Repository<Docente> expResult = null;
-        Repository<Docente> result = RepositoryFactory.creaRepositoryDocenti();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of creaRepositoryAule method, of class RepositoryFactory.
-     */
+    // RF01 - Creazione repository aule
     @Test
     public void testCreaRepositoryAule() {
-        System.out.println("creaRepositoryAule");
-        Repository<Aula> expResult = null;
-        Repository<Aula> result = RepositoryFactory.creaRepositoryAule();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Repository<Aula> repository =
+                RepositoryFactory.creaRepositoryAule();
+
+        assertNotNull(repository);
+        assertTrue(repository instanceof FileAule);
     }
 
-    /**
-     * Test of creaRepositoryPrenotazioni method, of class RepositoryFactory.
-     */
+    // RF02 - Creazione repository docenti
+    @Test
+    public void testCreaRepositoryDocenti() {
+        Repository<Docente> repository =
+                RepositoryFactory.creaRepositoryDocenti();
+
+        assertNotNull(repository);
+        assertTrue(repository instanceof FileDocenti);
+    }
+
+    // RF03 - Creazione repository prenotazioni
     @Test
     public void testCreaRepositoryPrenotazioni() {
-        System.out.println("creaRepositoryPrenotazioni");
-        Function<String, Docente> risolviDocente = null;
-        Function<String, Aula> risolviAula = null;
-        Repository<Prenotazione> expResult = null;
-        Repository<Prenotazione> result = RepositoryFactory.creaRepositoryPrenotazioni(risolviDocente, risolviAula);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Repository<Prenotazione> repository =
+                RepositoryFactory.creaRepositoryPrenotazioni(
+                        email -> null,
+                        codice -> null
+                );
+
+        assertNotNull(repository);
+        assertTrue(repository instanceof FilePrenotazioni);
     }
-    
+
+    // RF04 - Funzione docente nulla
+    @Test
+    public void testCreaRepositoryDocenteNull() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            RepositoryFactory.creaRepositoryPrenotazioni(
+                    null, codice -> null);
+        });
+    }
+
+    // RF05 - Funzione aula nulla
+    @Test
+    public void testCreaRepositoryAulaNull() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            RepositoryFactory.creaRepositoryPrenotazioni(
+                    email -> null, null);
+        });
+    }
+
+    // RF06 - Entrambe le funzioni nulle
+    @Test
+    public void testCreaRepositoryEntrambeNull() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            RepositoryFactory.creaRepositoryPrenotazioni(null, null);
+        });
+    }
+
+    // RF07 - Istanze distinte di FileAule
+    @Test
+    public void testIstanzeDistinteAule() {
+        Repository<Aula> r1 =
+                RepositoryFactory.creaRepositoryAule();
+
+        Repository<Aula> r2 =
+                RepositoryFactory.creaRepositoryAule();
+
+        assertNotSame(r1, r2);
+    }
+
+    // RF08 - Istanze distinte di FileDocenti
+    @Test
+    public void testIstanzeDistinteDocenti() {
+        Repository<Docente> r1 =
+                RepositoryFactory.creaRepositoryDocenti();
+
+        Repository<Docente> r2 =
+                RepositoryFactory.creaRepositoryDocenti();
+
+        assertNotSame(r1, r2);
+    }
+
+    // RF09 - Istanze distinte di FilePrenotazioni
+    @Test
+    public void testIstanzeDistintePrenotazioni() {
+        Repository<Prenotazione> r1 =
+                RepositoryFactory.creaRepositoryPrenotazioni(
+                        email -> null, codice -> null);
+
+        Repository<Prenotazione> r2 =
+                RepositoryFactory.creaRepositoryPrenotazioni(
+                        email -> null, codice -> null);
+
+        assertNotSame(r1, r2);
+    }
 }

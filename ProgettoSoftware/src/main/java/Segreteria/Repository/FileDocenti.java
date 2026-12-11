@@ -78,20 +78,21 @@ public class FileDocenti implements Repository<Docente> {
     @Override
     public List<Docente> caricaTutti() {
         File file = new File(percorsoFile);
-        if(!file.exists() || file.length() == 0) {
+        if (!file.exists() || file.length() == 0) {
             return new ArrayList<>();
         }
-        
         List<Docente> docenti = null;
-        
-        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
+        try (FileInputStream fis = new FileInputStream(percorsoFile);
+             BufferedInputStream bis = new BufferedInputStream(fis);
+             ObjectInputStream ois = new ObjectInputStream(bis)) {
             docenti = (List<Docente>) ois.readObject();
         } catch (IOException ex) {
-            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileDocenti.class.getName())
+                    .log(Level.SEVERE, null, ex);
         } catch (ClassNotFoundException ex) {
-            Logger.getLogger(FileDocenti.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileDocenti.class.getName())
+                    .log(Level.SEVERE, null, ex);
         }
-        
         return docenti;
     }
 
