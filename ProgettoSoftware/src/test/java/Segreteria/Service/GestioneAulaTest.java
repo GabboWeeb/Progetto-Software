@@ -1,161 +1,193 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package Segreteria.Service;
 
 import Segreteria.Model.Aula;
-import java.util.List;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
+import Segreteria.Repository.FileAule;
+import java.nio.file.*;
+import java.util.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import static org.junit.jupiter.api.Assertions.*;
-import Segreteria.Service.GestioneAula;
 
-/**
- *
- * @author gionb
- */
 public class GestioneAulaTest {
-    
-    public GestioneAulaTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
-    @BeforeEach
-    public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
+
+    private GestioneAula gestione;
+    private Aula aula1;
+    private Aula aula2;
+
+    private final Path file = Paths.get(
+            "src", "main", "resources", "Aule.bin");
+
+    // Inizializzazione e ripristino dei dati
+    private void eseguiTest(Executable test) throws Throwable {
+
+        byte[] backup = Files.exists(file)
+                ? Files.readAllBytes(file) : null;
+
+        Files.createDirectories(file.getParent());
+        Files.deleteIfExists(file);
+
+        try {
+            gestione = new GestioneAula();
+
+            aula1 = new Aula("AUL-001", "Aula 1", "F1", "1", 100);
+            aula2 = new Aula("AUL-002", "Aula 2", "F2", "2", 150);
+
+            test.execute();
+
+        } finally {
+            if (backup != null) {
+                Files.write(file, backup);
+            } else {
+                Files.deleteIfExists(file);
+            }
+        }
     }
 
-    /**
-     * Test of validaEStandardizza method, of class GestioneAula.
-     */
-   @Test
-    public void testValidaEStandardizza() {
-    String nome = "Aula 1";
-    String edificio = "A";
-    String piano = "1";
-    int capienza = 30;
-
-    GestioneAula instance = new GestioneAula();
-    Aula aula = instance.validaEStandardizza(nome, edificio, piano, capienza);
-
-    assertEquals(nome.toUpperCase(), aula.getNome());
-    assertEquals(edificio.toUpperCase(), aula.getEdificio());
-    assertEquals(piano.toUpperCase(), aula.getPiano());
-    assertEquals(capienza, aula.getCapienza());
-}
-
-
-    /**
-     * Test of esisteCodice method, of class GestioneAula.
-     */
+    // GA01 - Costruttore
     @Test
-    public void testEsisteCodice() 
-    {
-    String codice = "AULA1";
-
-    GestioneAula instance = new GestioneAula();
-    instance.aggiungi(new Aula("Aula 1", "A", "1", 30));
-
-    assertTrue(instance.esisteCodice(codice));
+    public void testCostruttore() throws Throwable {
+        eseguiTest(() -> {
+            assertNotNull(gestione);
+            assertTrue(gestione.getTutti().isEmpty());
+        });
     }
 
-
-    /**
-     * Test of aggiungi method, of class GestioneAula.
-     */
+    // GA02 - Validazione e standardizzazione
     @Test
-    public void testAggiungi() {
-    Aula aula = new Aula("Aula 2", "B", "2", 30);
+    public void testValidaEStandardizza() throws Throwable {
+        eseguiTest(() -> {
+            Aula a = gestione.validaEStandardizza(
+                    "aula 1", "f1", "terra", 100);
 
-    GestioneAula instance = new GestioneAula();
-    assertTrue(instance.aggiungi(aula));
-    assertEquals(aula, instance.getPerCodice(aula.getCodice()));
+            assertEquals("AULA 1", a.getNome());
+            assertEquals("F1", a.getEdificio());
+            assertEquals("TERRA", a.getPiano());
+            assertEquals(100, a.getCapienza());
+
+            assertThrows(IllegalArgumentException.class, () -> {
+                gestione.validaEStandardizza(
+                        "Aula 1", "F1", "1", 0);
+            });
+        });
     }
 
-
-    /**
-     * Test of modifica method, of class GestioneAula.
-     */
+    // GA03 - Inserimento e controllo duplicati
     @Test
-    public void testModifica() {
-    Aula aula = new Aula("Aula 3", "C", "3", 30);
-    GestioneAula instance = new GestioneAula();
-
-    instance.aggiungi(aula);
-
-    aula.setNome("Aula 3 Modificata");
-    assertTrue(instance.modifica(aula));
-    assertEquals(aula.getNome(), instance.getPerCodice(aula.getCodice()).getNome());
+    public void testAggiungi() throws Throwable {
+        eseguiTest(() -> {
+            assertTrue(gestione.aggiungi(aula1));
+            assertFalse(gestione.aggiungi(aula1));
+            assertFalse(gestione.aggiungi(null));
+            assertEquals(1, gestione.getTutti().size());
+        });
     }
 
-
-    /**
-     * Test of rimuovi method, of class GestioneAula.
-     */
+    // GA04 - Modifica aula
     @Test
-    public void testRimuovi() {
-    GestioneAula instance = new GestioneAula();
+    public void testModifica() throws Throwable {
+        eseguiTest(() -> {
+            gestione.aggiungi(aula1);
 
-    instance.aggiungi(new Aula("Aula 4", "D", "4", 30));
+            Aula modificata = new Aula(
+                    aula1.getCodice(), "Aula nuova", "F3", "2", 200);
 
-    assertTrue(instance.rimuovi(instance.getPerCodice("AULA4").getCodice()));
-    assertNull(instance.getPerCodice("AULA4"));
-}
+            assertTrue(gestione.modifica(modificata));
 
+            assertEquals("AULA NUOVA", aula1.getNome());
+            assertEquals("F3", aula1.getEdificio());
+            assertEquals("2", aula1.getPiano());
+            assertEquals(200, aula1.getCapienza());
 
-    /**
-     * Test of getTutti method, of class GestioneAula.
-     */
-    @Test
-    public void testCarica() 
-    {
-    GestioneAula instance = new GestioneAula();
-
-    instance.aggiungi(new Aula("Aula 8", "H", "8", 30));
-    instance.salva();
-
-    GestioneAula instance2 = new GestioneAula();
-    instance2.carica();
-    assertEquals(1, instance2.getTutti().size());
+            assertFalse(gestione.modifica(aula2));
+        });
     }
 
-
-    /**
-     * Test of salva method, of class GestioneAula.
-     */
+    // GA05 - Rimozione aula
     @Test
-    public void testSalva() {
-        System.out.println("salva");
-        GestioneAula instance = new GestioneAula();
-        instance.salva();
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testRimuovi() throws Throwable {
+        eseguiTest(() -> {
+            gestione.aggiungi(aula1);
+
+            assertTrue(gestione.rimuovi(aula1.getCodice()));
+            assertFalse(gestione.rimuovi(aula1.getCodice()));
+            assertTrue(gestione.getTutti().isEmpty());
+        });
     }
 
-    /**
-     * Test of getPerCodice method, of class GestioneAula.
-     */
-   @Test
-    public void testGetPerCodice() {
-    GestioneAula instance = new GestioneAula();
-    instance.aggiungi(new Aula("Aula 9", "I", "9", 30));
+    // GA06 - Visualizzazione e ordinamento
+    @Test
+    public void testGetTutti() throws Throwable {
+        eseguiTest(() -> {
+            gestione.aggiungi(aula2);
+            gestione.aggiungi(aula1);
 
-    assertEquals(instance.getPerCodice("AULA9"), instance.getTutti().get(0));
-}
+            List<Aula> lista = gestione.getTutti();
 
+            assertEquals(2, lista.size());
+            assertEquals(aula1, lista.get(0));
+            assertEquals(aula2, lista.get(1));
+        });
+    }
+
+    // GA07 - Verifica esistenza codice
+    @Test
+    public void testEsisteCodice() throws Throwable {
+        eseguiTest(() -> {
+            gestione.aggiungi(aula1);
+
+            assertTrue(gestione.esisteCodice(
+                    "  " + aula1.getCodice().toLowerCase() + "  "));
+
+            assertFalse(gestione.esisteCodice(aula2.getCodice()));
+            assertFalse(gestione.esisteCodice(null));
+        });
+    }
+
+    // GA08 - Ricerca aula per codice
+    @Test
+    public void testGetPerCodice() throws Throwable {
+        eseguiTest(() -> {
+            gestione.aggiungi(aula1);
+
+            assertSame(aula1,
+                    gestione.getPerCodice(aula1.getCodice()));
+
+            assertNull(gestione.getPerCodice(aula2.getCodice()));
+            assertNull(gestione.getPerCodice(null));
+        });
+    }
+
+    // GA09 - Salvataggio delle aule
+    @Test
+    public void testSalva() throws Throwable {
+        eseguiTest(() -> {
+            gestione.aggiungi(aula1);
+
+            Files.deleteIfExists(file);
+            gestione.salva();
+
+            FileAule repository = new FileAule();
+
+            assertTrue(Files.exists(file));
+            assertEquals(1, repository.caricaTutti().size());
+            assertEquals(aula1.getCodice(),
+                    repository.caricaTutti().get(0).getCodice());
+        });
+    }
+
+    // GA10 - Caricamento delle aule
+    @Test
+    public void testCarica() throws Throwable {
+        eseguiTest(() -> {
+            FileAule repository = new FileAule();
+
+            repository.salvaTutti(Arrays.asList(aula1, aula2));
+
+            gestione.carica();
+
+            assertEquals(2, gestione.getTutti().size());
+            assertTrue(gestione.esisteCodice(aula1.getCodice()));
+            assertTrue(gestione.esisteCodice(aula2.getCodice()));
+        });
+    }
 }
