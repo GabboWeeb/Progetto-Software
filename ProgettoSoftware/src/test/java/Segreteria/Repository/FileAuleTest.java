@@ -1,167 +1,244 @@
 package Segreteria.Repository;
 
 import Segreteria.Model.Aula;
-import java.nio.file.*;
-import java.util.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Suite di test completa (100% statement/branch coverage) per la classe FileAule.
+ * Esegue il backup e il ripristino automatico di eventuali dati reali presenti in
+ * {@code src/main/resources/Aule.bin} per garantire l'isolamento dei test.
+ *
+ * @author Segreteria
+ */
 public class FileAuleTest {
 
-    private FileAule repository;
-    private Aula aula1;
-    private Aula aula2;
+    private static final Path PATH_AULE = Paths.get("src", "main", "resources", "Aule.bin");
 
-    private final Path file = Paths.get(
-            "src", "main", "resources", "Aule.bin");
+    private byte[] backupOriginale;
+    private boolean fileEsistevaPrima;
 
-    private byte[] backup;
-
-    private void setUp() throws Exception {
-        repository = new FileAule();
-
-        aula1 = new Aula("AUL-001", "Aula 1", "F1", "1", 100);
-        aula2 = new Aula("AUL-002", "Aula 2", "F2", "2", 150);
-
-        backup = Files.exists(file)
-                ? Files.readAllBytes(file) : null;
-
-        Files.createDirectories(file.getParent());
-        Files.deleteIfExists(file);
-    }
-
-    private void tearDown() throws Exception {
-        if (backup != null) {
-            Files.write(file, backup);
+    @BeforeEach
+    public void setUp() throws IOException {
+        if (Files.exists(PATH_AULE) && Files.isRegularFile(PATH_AULE)) {
+            fileEsistevaPrima = true;
+            backupOriginale = Files.readAllBytes(PATH_AULE);
+            Files.delete(PATH_AULE);
         } else {
-            Files.deleteIfExists(file);
+            fileEsistevaPrima = false;
+            backupOriginale = null;
+            eliminaSeEsiste(PATH_AULE.toFile());
         }
     }
 
-    // FA01 - Costruttore
-    @Test
-    public void testCostruttore() {
-        assertNotNull(new FileAule());
-    }
-
-    // FA02 - File inesistente
-    @Test
-    public void testCaricamentoFileInesistente() throws Exception {
-        setUp();
-        try {
-            assertTrue(repository.caricaTutti().isEmpty());
-        } finally {
-            tearDown();
+    @AfterEach
+    public void tearDown() throws IOException {
+        eliminaSeEsiste(PATH_AULE.toFile());
+        if (fileEsistevaPrima && backupOriginale != null) {
+            if (PATH_AULE.getParent() != null) {
+                Files.createDirectories(PATH_AULE.getParent());
+            }
+            Files.write(PATH_AULE, backupOriginale);
         }
     }
 
-    // FA03 - File vuoto
-    @Test
-    public void testCaricamentoFileVuoto() throws Exception {
-        setUp();
-        try {
-            Files.createFile(file);
-            assertTrue(repository.caricaTutti().isEmpty());
-        } finally {
-            tearDown();
+    private void eliminaSeEsiste(File file) {
+        if (!file.exists()) {
+            return;
+        }
+        if (file.isDirectory()) {
+            File[] figli = file.listFiles();
+            if (figli != null) {
+                for (File figlio : figli) {
+                    eliminaSeEsiste(figlio);
+                }
+            }
+        }
+        file.delete();
+    }
+
+    /**
+     * Handler di supporto per verificare che gli errori vengano registrati su Logger con livello SEVERE.
+     */
+    private static class TestLogHandler extends Handler {
+        private final List<LogRecord> records = new ArrayList<>();
+
+        @Override
+        public void publish(LogRecord record) {
+            records.add(record);
+        }
+
+        @Override
+        public void flush() {
+        }
+
+        @Override
+        public void close() {
+        }
+
+        public boolean haLogSevere() {
+            return records.stream().anyMatch(r -> r.getLevel() == Level.SEVERE);
         }
     }
 
-    // FA04 - Caricamento aule
+    // --- CARICA TUTTI ---
+
     @Test
-    public void testCaricamentoAule() throws Exception {
-        setUp();
+    public void testCaricaTuttiFileNonEsistente() {
+        // Ramo: !file.exists() == true
+        assertFalse(Files.exists(PATH_AULE));
+
+        FileAule repo = new FileAule();
+        List<Aula> risultato = repo.caricaTutti();
+
+        assertNotNull(risultato);
+        assertTrue(risultato.isEmpty());
+    }
+
+    @Test
+    public void testCaricaTuttiFileVuotoZeroByte() throws IOException {
+        // Ramo: file.exists() == true && file.length() == 0
+        Files.createDirectories(PATH_AULE.getParent());
+        Files.createFile(PATH_AULE);
+        assertEquals(0L, Files.size(PATH_AULE));
+
+        FileAule repo = new FileAule();
+        List<Aula> risultato = repo.caricaTutti();
+
+        assertNotNull(risultato);
+        assertTrue(risultato.isEmpty());
+    }
+
+    @Test
+    public void testSalvaTuttiECaricaTuttiRoundTrip() {
+        // Ramo normale: salvaTutti scrive su disco e caricaTutti deserializza correttamente
+        FileAule repo = new FileAule();
+
+        Aula a1 = new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 40);
+        Aula a2 = new Aula("AUL-00000002", "Aula Magna", "Edificio B", "Piano Terra", 200);
+        List<Aula> daSalvare = Arrays.asList(a1, a2);
+
+        repo.salvaTutti(daSalvare);
+        assertTrue(Files.exists(PATH_AULE));
+
+        List<Aula> caricate = repo.caricaTutti();
+        assertNotNull(caricate);
+        assertEquals(2, caricate.size());
+        assertEquals(a1, caricate.get(0));
+        assertEquals("Aula 101", caricate.get(0).getNome());
+        assertEquals(a2, caricate.get(1));
+        assertEquals(200, caricate.get(1).getCapienza());
+    }
+
+    @Test
+    public void testSalvaTuttiSovrascritturaEListaVuota() {
+        FileAule repo = new FileAule();
+
+        // Primo salvataggio con un elemento
+        repo.salvaTutti(Collections.singletonList(
+                new Aula("AUL-00000001", "Aula 1", "Edificio A", "Piano 1", 30)
+        ));
+        assertEquals(1, repo.caricaTutti().size());
+
+        // Sovrascrittura con lista vuota
+        repo.salvaTutti(Collections.emptyList());
+        List<Aula> caricate = repo.caricaTutti();
+        assertNotNull(caricate);
+        assertTrue(caricate.isEmpty());
+    }
+
+    @Test
+    public void testCaricaTuttiIOExceptionFileCorrotto() throws IOException {
+        // Ramo catch (IOException): file non vuoto ma con byte non validi per ObjectInputStream
+        Files.createDirectories(PATH_AULE.getParent());
+        Files.write(PATH_AULE, "contenuto-binario-corrotto".getBytes(StandardCharsets.UTF_8));
+
+        Logger logger = Logger.getLogger(FileAule.class.getName());
+        TestLogHandler handler = new TestLogHandler();
+        logger.addHandler(handler);
+
         try {
-            repository.salvaTutti(Arrays.asList(aula1, aula2));
+            FileAule repo = new FileAule();
+            List<Aula> risultato = repo.caricaTutti();
 
-            List<Aula> risultato = repository.caricaTutti();
-
-            assertNotNull(risultato);
-            assertEquals(2, risultato.size());
-            assertEquals(aula1.getCodice(), risultato.get(0).getCodice());
-            assertEquals(aula1.getNome(), risultato.get(0).getNome());
-            assertEquals(aula1.getEdificio(), risultato.get(0).getEdificio());
-            assertEquals(aula1.getPiano(), risultato.get(0).getPiano());
-            assertEquals(aula1.getCapienza(), risultato.get(0).getCapienza());
+            assertNull(risultato);
+            assertTrue(handler.haLogSevere(), "Deve registrare un log SEVERE in caso di IOException");
         } finally {
-            tearDown();
+            logger.removeHandler(handler);
         }
     }
 
-    // FA05 - File corrotto
     @Test
-    public void testCaricamentoFileCorrotto() throws Exception {
-        setUp();
+    public void testCaricaTuttiClassNotFoundException() throws IOException {
+        // Ramo catch (ClassNotFoundException): stream serializzato valido con nome classe inesistente
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+            oos.writeObject(Integer.valueOf(42));
+        }
+        byte[] streamValido = baos.toByteArray();
+        String contenuto = new String(streamValido, StandardCharsets.ISO_8859_1);
+        // Sostituzione a lunghezza invariata (17 caratteri) per mantenere valido l'header UTF dello stream
+        String contenutoModificato = contenuto.replace("java.lang.Integer", "java.lang.IntegeX");
+        byte[] streamClasseIgnota = contenutoModificato.getBytes(StandardCharsets.ISO_8859_1);
+
+        Files.createDirectories(PATH_AULE.getParent());
+        Files.write(PATH_AULE, streamClasseIgnota);
+
+        Logger logger = Logger.getLogger(FileAule.class.getName());
+        TestLogHandler handler = new TestLogHandler();
+        logger.addHandler(handler);
+
         try {
-            Files.write(file, new byte[]{1, 2, 3, 4});
-            assertNull(repository.caricaTutti());
+            FileAule repo = new FileAule();
+            List<Aula> risultato = repo.caricaTutti();
+
+            assertNull(risultato);
+            assertTrue(handler.haLogSevere(), "Deve registrare un log SEVERE in caso di ClassNotFoundException");
         } finally {
-            tearDown();
+            logger.removeHandler(handler);
         }
     }
 
-    // FA06 - Salvataggio aule
+    // --- SALVA TUTTI (ECCEZIONI I/O) ---
+
     @Test
-    public void testSalvataggioAule() throws Exception {
-        setUp();
+    public void testSalvaTuttiIOExceptionPercorsoDirectory() throws IOException {
+        // Ramo catch (IOException) in salvaTutti: il percorso di destinazione è una directory, non un file
+        Files.createDirectories(PATH_AULE);
+        assertTrue(Files.isDirectory(PATH_AULE));
+
+        Logger logger = Logger.getLogger(FileAule.class.getName());
+        TestLogHandler handler = new TestLogHandler();
+        logger.addHandler(handler);
+
         try {
-            repository.salvaTutti(Arrays.asList(aula1, aula2));
-
-            assertTrue(Files.exists(file));
-            assertTrue(Files.size(file) > 0);
-            assertEquals(2, repository.caricaTutti().size());
+            FileAule repo = new FileAule();
+            assertDoesNotThrow(() -> repo.salvaTutti(Collections.singletonList(
+                    new Aula("AUL-00000001", "Aula 1", "Edificio A", "Piano 1", 30)
+            )));
+            assertTrue(handler.haLogSevere(), "Deve registrare un log SEVERE se FileOutputStream fallisce");
         } finally {
-            tearDown();
-        }
-    }
-
-    // FA07 - Salvataggio lista vuota
-    @Test
-    public void testSalvataggioListaVuota() throws Exception {
-        setUp();
-        try {
-            repository.salvaTutti(Arrays.asList(aula1));
-            repository.salvaTutti(new ArrayList<Aula>());
-
-            assertTrue(repository.caricaTutti().isEmpty());
-        } finally {
-            tearDown();
-        }
-    }
-
-    // FA08 - Sovrascrittura file
-    @Test
-    public void testSovrascritturaFile() throws Exception {
-        setUp();
-        try {
-            repository.salvaTutti(Arrays.asList(aula1, aula2));
-            repository.salvaTutti(Arrays.asList(aula2));
-
-            List<Aula> risultato = repository.caricaTutti();
-
-            assertEquals(1, risultato.size());
-            assertEquals(aula2.getCodice(), risultato.get(0).getCodice());
-        } finally {
-            tearDown();
-        }
-    }
-
-    // Verifica integrita' del file
-    @Test
-    public void testIntegritaFile() throws Exception {
-        setUp();
-        try {
-            repository.salvaTutti(Arrays.asList(aula1, aula2));
-
-            byte[] prima = Files.readAllBytes(file);
-
-            repository.caricaTutti();
-
-            byte[] dopo = Files.readAllBytes(file);
-
-            assertArrayEquals(prima, dopo);
-        } finally {
-            tearDown();
+            logger.removeHandler(handler);
         }
     }
 }

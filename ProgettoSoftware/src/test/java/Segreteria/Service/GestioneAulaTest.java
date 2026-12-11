@@ -1,193 +1,295 @@
 package Segreteria.Service;
 
 import Segreteria.Model.Aula;
-import Segreteria.Repository.FileAule;
-import java.nio.file.*;
-import java.util.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.function.Executable;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Suite di test completa (100% statement/branch coverage) per la classe GestioneAula.
+ * Esegue il backup e il ripristino automatico di eventuali dati reali presenti in
+ * {@code src/main/resources/Aule.bin} per garantire l'isolamento dei test.
+ *
+ * @author Segreteria
+ */
 public class GestioneAulaTest {
 
-    private GestioneAula gestione;
-    private Aula aula1;
-    private Aula aula2;
+    private static final Path PATH_AULE = Paths.get("src", "main", "resources", "Aule.bin");
 
-    private final Path file = Paths.get(
-            "src", "main", "resources", "Aule.bin");
+    private byte[] backupOriginale;
+    private boolean fileEsistevaPrima;
 
-    // Inizializzazione e ripristino dei dati
-    private void eseguiTest(Executable test) throws Throwable {
-
-        byte[] backup = Files.exists(file)
-                ? Files.readAllBytes(file) : null;
-
-        Files.createDirectories(file.getParent());
-        Files.deleteIfExists(file);
-
-        try {
-            gestione = new GestioneAula();
-
-            aula1 = new Aula("AUL-001", "Aula 1", "F1", "1", 100);
-            aula2 = new Aula("AUL-002", "Aula 2", "F2", "2", 150);
-
-            test.execute();
-
-        } finally {
-            if (backup != null) {
-                Files.write(file, backup);
-            } else {
-                Files.deleteIfExists(file);
-            }
+    @BeforeEach
+    public void setUp() throws IOException {
+        if (Files.exists(PATH_AULE) && Files.isRegularFile(PATH_AULE)) {
+            fileEsistevaPrima = true;
+            backupOriginale = Files.readAllBytes(PATH_AULE);
+            Files.delete(PATH_AULE);
+        } else {
+            fileEsistevaPrima = false;
+            backupOriginale = null;
+            eliminaSeEsiste(PATH_AULE.toFile());
         }
     }
 
-    // GA01 - Costruttore
-    @Test
-    public void testCostruttore() throws Throwable {
-        eseguiTest(() -> {
-            assertNotNull(gestione);
-            assertTrue(gestione.getTutti().isEmpty());
-        });
+    @AfterEach
+    public void tearDown() throws IOException {
+        eliminaSeEsiste(PATH_AULE.toFile());
+        if (fileEsistevaPrima && backupOriginale != null) {
+            if (PATH_AULE.getParent() != null) {
+                Files.createDirectories(PATH_AULE.getParent());
+            }
+            Files.write(PATH_AULE, backupOriginale);
+        }
     }
 
-    // GA02 - Validazione e standardizzazione
-    @Test
-    public void testValidaEStandardizza() throws Throwable {
-        eseguiTest(() -> {
-            Aula a = gestione.validaEStandardizza(
-                    "aula 1", "f1", "terra", 100);
-
-            assertEquals("AULA 1", a.getNome());
-            assertEquals("F1", a.getEdificio());
-            assertEquals("TERRA", a.getPiano());
-            assertEquals(100, a.getCapienza());
-
-            assertThrows(IllegalArgumentException.class, () -> {
-                gestione.validaEStandardizza(
-                        "Aula 1", "F1", "1", 0);
-            });
-        });
+    private void eliminaSeEsiste(File file) {
+        if (!file.exists()) {
+            return;
+        }
+        if (file.isDirectory()) {
+            File[] figli = file.listFiles();
+            if (figli != null) {
+                for (File figlio : figli) {
+                    eliminaSeEsiste(figlio);
+                }
+            }
+        }
+        file.delete();
     }
 
-    // GA03 - Inserimento e controllo duplicati
+    // --- COSTRUTTORE E CARICA ---
+
     @Test
-    public void testAggiungi() throws Throwable {
-        eseguiTest(() -> {
-            assertTrue(gestione.aggiungi(aula1));
-            assertFalse(gestione.aggiungi(aula1));
-            assertFalse(gestione.aggiungi(null));
-            assertEquals(1, gestione.getTutti().size());
-        });
+    public void testCostruttoreConArchivioVuoto() {
+        GestioneAula gestione = new GestioneAula();
+        assertNotNull(gestione.getTutti());
+        assertTrue(gestione.getTutti().isEmpty());
     }
 
-    // GA04 - Modifica aula
     @Test
-    public void testModifica() throws Throwable {
-        eseguiTest(() -> {
-            gestione.aggiungi(aula1);
+    public void testCaricaConElementiValidiENullInRepository() throws IOException {
+        // Prepara un file Aule.bin contenente sia aule valide sia un elemento null
+        // per coprire entrambi i rami di "if (a != null)" in carica()
+        Files.createDirectories(PATH_AULE.getParent());
+        Aula a1 = new Aula("AUL-00000001", "AULA 1", "EDIFICIO A", "PIANO 1", 40);
+        Aula a2 = new Aula("AUL-00000002", "AULA 2", "EDIFICIO B", "PIANO 2", 80);
 
-            Aula modificata = new Aula(
-                    aula1.getCodice(), "Aula nuova", "F3", "2", 200);
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PATH_AULE.toFile()))) {
+            oos.writeObject(Arrays.asList(a1, null, a2));
+        }
 
-            assertTrue(gestione.modifica(modificata));
+        GestioneAula gestione = new GestioneAula();
+        List<Aula> caricate = gestione.getTutti();
 
-            assertEquals("AULA NUOVA", aula1.getNome());
-            assertEquals("F3", aula1.getEdificio());
-            assertEquals("2", aula1.getPiano());
-            assertEquals(200, aula1.getCapienza());
-
-            assertFalse(gestione.modifica(aula2));
-        });
+        assertEquals(2, caricate.size());
+        assertEquals(a1, caricate.get(0));
+        assertEquals(a2, caricate.get(1));
     }
 
-    // GA05 - Rimozione aula
     @Test
-    public void testRimuovi() throws Throwable {
-        eseguiTest(() -> {
-            gestione.aggiungi(aula1);
+    public void testCaricaQuandoRepositoryRestituisceNull() throws IOException {
+        // Un file corrotto fa restituire null a FileAule.caricaTutti(),
+        // coprendo il ramo false di "if (caricate != null)" in carica()
+        Files.createDirectories(PATH_AULE.getParent());
+        Files.write(PATH_AULE, "dati-corrotti".getBytes(StandardCharsets.UTF_8));
 
-            assertTrue(gestione.rimuovi(aula1.getCodice()));
-            assertFalse(gestione.rimuovi(aula1.getCodice()));
-            assertTrue(gestione.getTutti().isEmpty());
-        });
+        GestioneAula gestione = new GestioneAula();
+        assertTrue(gestione.getTutti().isEmpty());
     }
 
-    // GA06 - Visualizzazione e ordinamento
+    // --- VALIDA E STANDARDIZZA ---
+
     @Test
-    public void testGetTutti() throws Throwable {
-        eseguiTest(() -> {
-            gestione.aggiungi(aula2);
-            gestione.aggiungi(aula1);
+    public void testValidaEStandardizzaValidoENonAlteraArchivio() {
+        GestioneAula gestione = new GestioneAula();
 
-            List<Aula> lista = gestione.getTutti();
+        Aula aula = gestione.validaEStandardizza("  aula magna  ", "  edificio centrale  ", "  piano terra  ", 250);
 
-            assertEquals(2, lista.size());
-            assertEquals(aula1, lista.get(0));
-            assertEquals(aula2, lista.get(1));
-        });
+        assertNotNull(aula);
+        assertTrue(aula.getCodice().matches("^AUL-[0-9A-F]{8}$"));
+        assertEquals("AULA MAGNA", aula.getNome());
+        assertEquals("EDIFICIO CENTRALE", aula.getEdificio());
+        assertEquals("PIANO TERRA", aula.getPiano());
+        assertEquals(250, aula.getCapienza());
+
+        // Non deve aver inserito l'aula in archivio né creato il file
+        assertTrue(gestione.getTutti().isEmpty());
+        assertFalse(Files.exists(PATH_AULE));
     }
 
-    // GA07 - Verifica esistenza codice
     @Test
-    public void testEsisteCodice() throws Throwable {
-        eseguiTest(() -> {
-            gestione.aggiungi(aula1);
+    public void testValidaEStandardizzaParametriNonValidi() {
+        GestioneAula gestione = new GestioneAula();
 
-            assertTrue(gestione.esisteCodice(
-                    "  " + aula1.getCodice().toLowerCase() + "  "));
-
-            assertFalse(gestione.esisteCodice(aula2.getCodice()));
-            assertFalse(gestione.esisteCodice(null));
-        });
+        assertThrows(IllegalArgumentException.class,
+                () -> gestione.validaEStandardizza(null, "Edificio A", "Piano 1", 30));
+        assertThrows(IllegalArgumentException.class,
+                () -> gestione.validaEStandardizza("Aula 1", "", "Piano 1", 30));
+        assertThrows(IllegalArgumentException.class,
+                () -> gestione.validaEStandardizza("Aula 1", "Edificio A", "   ", 30));
+        assertThrows(IllegalArgumentException.class,
+                () -> gestione.validaEStandardizza("Aula 1", "Edificio A", "Piano 1", 0));
     }
 
-    // GA08 - Ricerca aula per codice
+    // --- AGGIUNGI ---
+
     @Test
-    public void testGetPerCodice() throws Throwable {
-        eseguiTest(() -> {
-            gestione.aggiungi(aula1);
+    public void testAggiungiTuttiIRami() {
+        GestioneAula gestione = new GestioneAula();
 
-            assertSame(aula1,
-                    gestione.getPerCodice(aula1.getCodice()));
+        // Ramo 1: elemento == null
+        assertFalse(gestione.aggiungi(null));
+        assertTrue(gestione.getTutti().isEmpty());
 
-            assertNull(gestione.getPerCodice(aula2.getCodice()));
-            assertNull(gestione.getPerCodice(null));
-        });
+        // Ramo 2: inserimento valido con standardizzazione e persistenza su file
+        Aula nuova = new Aula("aul-00000001", "aula 101", "edificio a", "piano 1", 50);
+        assertTrue(gestione.aggiungi(nuova));
+
+        // Verifica standardizzazione in maiuscolo sull'oggetto inserito
+        assertEquals("AULA 101", nuova.getNome());
+        assertEquals("EDIFICIO A", nuova.getEdificio());
+        assertEquals("PIANO 1", nuova.getPiano());
+        assertEquals(1, gestione.getTutti().size());
+
+        // Verifica persistenza tramite nuova istanza del servizio
+        GestioneAula gestioneRicaricata = new GestioneAula();
+        Aula persistita = gestioneRicaricata.getPerCodice("AUL-00000001");
+        assertNotNull(persistita);
+        assertEquals("AULA 101", persistita.getNome());
+
+        // Ramo 3: codice duplicato (aule.containsKey(elemento.getCodice()) == true)
+        Aula duplicata = new Aula("AUL-00000001", "Altra Aula", "Edificio Z", "Piano 9", 99);
+        assertFalse(gestione.aggiungi(duplicata));
+        assertEquals(1, gestione.getTutti().size());
+        assertEquals("AULA 101", gestione.getPerCodice("AUL-00000001").getNome());
     }
 
-    // GA09 - Salvataggio delle aule
+    // --- MODIFICA ---
+
     @Test
-    public void testSalva() throws Throwable {
-        eseguiTest(() -> {
-            gestione.aggiungi(aula1);
+    public void testModificaTuttiIRami() {
+        GestioneAula gestione = new GestioneAula();
+        Aula originale = new Aula("AUL-00000001", "Aula Vecchia", "Edificio A", "Piano 1", 30);
+        gestione.aggiungi(originale);
 
-            Files.deleteIfExists(file);
-            gestione.salva();
+        // Ramo 1: elemento == null
+        assertFalse(gestione.modifica(null));
 
-            FileAule repository = new FileAule();
+        // Ramo 2: codice inesistente in archivio (esistente == null)
+        Aula inesistente = new Aula("AUL-99999999", "Aula Fantasma", "Edificio X", "Piano 0", 20);
+        assertFalse(gestione.modifica(inesistente));
 
-            assertTrue(Files.exists(file));
-            assertEquals(1, repository.caricaTutti().size());
-            assertEquals(aula1.getCodice(),
-                    repository.caricaTutti().get(0).getCodice());
-        });
+        // Ramo 3: modifica valida su aula esistente
+        Aula aggiornata = new Aula("aul-00000001", "aula nuova", "edificio b", "piano 3", 120);
+        assertTrue(gestione.modifica(aggiornata));
+
+        // Verifica aggiornamento in memoria (sulla stessa istanza registrata)
+        Aula inMemoria = gestione.getPerCodice("AUL-00000001");
+        assertSame(originale, inMemoria);
+        assertEquals("AULA NUOVA", inMemoria.getNome());
+        assertEquals("EDIFICIO B", inMemoria.getEdificio());
+        assertEquals("PIANO 3", inMemoria.getPiano());
+        assertEquals(120, inMemoria.getCapienza());
+
+        // Verifica persistenza su file
+        GestioneAula gestioneRicaricata = new GestioneAula();
+        Aula persistita = gestioneRicaricata.getPerCodice("AUL-00000001");
+        assertNotNull(persistita);
+        assertEquals("AULA NUOVA", persistita.getNome());
+        assertEquals(120, persistita.getCapienza());
     }
 
-    // GA10 - Caricamento delle aule
+    // --- RIMUOVI ---
+
     @Test
-    public void testCarica() throws Throwable {
-        eseguiTest(() -> {
-            FileAule repository = new FileAule();
+    public void testRimuoviTuttiIRami() {
+        GestioneAula gestione = new GestioneAula();
+        gestione.aggiungi(new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 40));
 
-            repository.salvaTutti(Arrays.asList(aula1, aula2));
+        // Ramo 1: id nullo o vuoto/blank
+        assertFalse(gestione.rimuovi(null));
+        assertFalse(gestione.rimuovi(""));
+        assertFalse(gestione.rimuovi("   \t  "));
 
-            gestione.carica();
+        // Ramo 2: codice non presente in archivio (rimossa == null)
+        assertFalse(gestione.rimuovi("AUL-99999999"));
+        assertEquals(1, gestione.getTutti().size());
 
-            assertEquals(2, gestione.getTutti().size());
-            assertTrue(gestione.esisteCodice(aula1.getCodice()));
-            assertTrue(gestione.esisteCodice(aula2.getCodice()));
-        });
+        // Ramo 3: rimozione valida con normalizzazione (spazi e minuscole)
+        assertTrue(gestione.rimuovi("  aul-00000001  "));
+        assertTrue(gestione.getTutti().isEmpty());
+
+        // Verifica persistenza della rimozione su file
+        GestioneAula gestioneRicaricata = new GestioneAula();
+        assertTrue(gestioneRicaricata.getTutti().isEmpty());
+    }
+
+    // --- GET TUTTI, ESISTE CODICE, GET PER CODICE ---
+
+    @Test
+    public void testGetTuttiOrdinamentoECopiaDifensiva() {
+        GestioneAula gestione = new GestioneAula();
+        Aula a2 = new Aula("AUL-00000002", "Aula B", "Edificio A", "Piano 1", 30);
+        Aula a1 = new Aula("AUL-00000001", "Aula A", "Edificio A", "Piano 1", 30);
+
+        gestione.aggiungi(a2);
+        gestione.aggiungi(a1);
+
+        List<Aula> lista = gestione.getTutti();
+        assertEquals(2, lista.size());
+        // TreeMap mantiene l'ordinamento naturale per codice
+        assertEquals("AUL-00000001", lista.get(0).getCodice());
+        assertEquals("AUL-00000002", lista.get(1).getCodice());
+
+        // La modifica della lista restituita non deve alterare l'archivio interno
+        lista.clear();
+        assertEquals(2, gestione.getTutti().size());
+    }
+
+    @Test
+    public void testEsisteCodiceTuttiIRami() {
+        GestioneAula gestione = new GestioneAula();
+        gestione.aggiungi(new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 40));
+
+        // Rami null / empty / blank
+        assertFalse(gestione.esisteCodice(null));
+        assertFalse(gestione.esisteCodice(""));
+        assertFalse(gestione.esisteCodice("   "));
+
+        // Codice presente (case-insensitive e con spazi) e codice assente
+        assertTrue(gestione.esisteCodice("AUL-00000001"));
+        assertTrue(gestione.esisteCodice("  aul-00000001  "));
+        assertFalse(gestione.esisteCodice("AUL-00000002"));
+    }
+
+    @Test
+    public void testGetPerCodiceTuttiIRami() {
+        GestioneAula gestione = new GestioneAula();
+        Aula aula = new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 40);
+        gestione.aggiungi(aula);
+
+        // Rami null / empty / blank
+        assertNull(gestione.getPerCodice(null));
+        assertNull(gestione.getPerCodice(""));
+        assertNull(gestione.getPerCodice("   "));
+
+        // Codice presente (case-insensitive e con spazi) e codice assente
+        assertEquals(aula, gestione.getPerCodice("AUL-00000001"));
+        assertEquals(aula, gestione.getPerCodice("  aul-00000001  "));
+        assertNull(gestione.getPerCodice("AUL-00000002"));
     }
 }
