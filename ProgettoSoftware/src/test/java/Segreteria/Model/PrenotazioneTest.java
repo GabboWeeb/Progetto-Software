@@ -41,7 +41,7 @@ public class PrenotazioneTest {
 
     // --- COSTRUTTORI E VALIDAZIONI ---
 
-    // 1.3.1
+    // T1.3.1
     @Test
     public void testCostruttoreAutoCodiceValidoEUnivocita() {
         Docente doc = docenteBase();
@@ -68,7 +68,7 @@ public class PrenotazioneTest {
         assertFalse(p2.isRicorrente());
     }
 
-    // 1.3.2
+    // T1.3.2
     @Test
     public void testCostruttoreConCodiceEsplicitoENormalizzazione() {
         Prenotazione p = new Prenotazione("  pre-1a2b3c4d  ", "  Seminario  ", "  AI Moderna  ",
@@ -79,7 +79,7 @@ public class PrenotazioneTest {
         assertEquals("AI Moderna", p.getDenominazione());
     }
 
-    // 1.3.3
+    // T1.3.3
     @Test
     public void testCostruttoreOggettiNulli() {
         Docente doc = docenteBase();
@@ -101,7 +101,7 @@ public class PrenotazioneTest {
         assertTrue(exData.getMessage().contains("data"));
     }
 
-    // 1.3.4
+    // T1.3.4
     @Test
     public void testCostruttoreIntervalloOrarioNonValido() {
         Docente doc = docenteBase();
@@ -124,7 +124,7 @@ public class PrenotazioneTest {
                 () -> new Prenotazione("Lezione", "Corso", doc, aula, LUNEDI_BASE, ORA_11, ORA_09, false));
     }
 
-    // 1.3.5
+    // T1.3.5
     @Test
     public void testCostruttoreCampiTestualiNonValidi() {
         Docente doc = docenteBase();
@@ -157,7 +157,7 @@ public class PrenotazioneTest {
 
     // --- IS SCADUTA ---
 
-    // 1.3.6
+    // T1.3.6
     @Test
     public void testIsScadutaTuttiIRami() {
         Prenotazione singola = prenotazioneSingolaBase();
@@ -178,14 +178,14 @@ public class PrenotazioneTest {
 
     // --- IS IN CORSO ---
 
-    // 1.3.7
+    // T1.3.7
     @Test
     public void testIsInCorsoNull() {
         Prenotazione singola = prenotazioneSingolaBase();
         assertThrows(IllegalArgumentException.class, () -> singola.isInCorso(null));
     }
 
-    // 1.3.8
+    // T1.3.8
     @Test
     public void testIsInCorsoPrenotazioneSingola() {
         Prenotazione singola = prenotazioneSingolaBase(); // Lunedì 05/10/2026 [09:00, 11:00)
@@ -205,7 +205,7 @@ public class PrenotazioneTest {
         assertTrue(singola.isInCorso(LocalDateTime.of(LUNEDI_BASE, LocalTime.of(10, 59, 59))));
     }
 
-    // 1.3.9
+    // T1.3.9
     @Test
     public void testIsInCorsoPrenotazioneRicorrente() {
         Prenotazione ricorrente = prenotazioneRicorrenteBase(); // Da Lunedì 05/10/2026 ogni lunedì [09:00, 11:00)
@@ -227,7 +227,7 @@ public class PrenotazioneTest {
 
     // --- SI SOVRAPPONE ---
 
-    // 1.3.10
+    // T1.3.10
     @Test
     public void testSiSovrapponeParametriNonValidi() {
         Prenotazione p = prenotazioneSingolaBase();
@@ -244,13 +244,13 @@ public class PrenotazioneTest {
                 () -> p.siSovrappone(LUNEDI_BASE, ORA_11, ORA_09, false));
     }
 
-    // 1.3.11
+    // T1.3.11
     @Test
     public void testSiSovrapponeCombinazioniRicorrenzaEDate() {
         Prenotazione ricorrente = prenotazioneRicorrenteBase(); // Lunedì 05/10/2026 [09:00, 11:00)
         Prenotazione singola = prenotazioneSingolaBase();       // Lunedì 05/10/2026 [09:00, 11:00)
 
-        // 1. this.ricorrente == true && param.ricorrente == true
+        // T1. this.ricorrente == true && param.ricorrente == true
         assertTrue(ricorrente.siSovrappone(LUNEDI_BASE.minusWeeks(4), ORA_09, ORA_11, true));
         assertTrue(ricorrente.siSovrappone(LUNEDI_BASE.plusWeeks(4), ORA_09, ORA_11, true));
         assertFalse(ricorrente.siSovrappone(LUNEDI_BASE.plusDays(1), ORA_09, ORA_11, true)); // Martedì
@@ -273,7 +273,7 @@ public class PrenotazioneTest {
         assertFalse(singola.siSovrappone(LUNEDI_BASE.plusDays(1), ORA_09, ORA_11, false));
     }
 
-    // 1.3.12
+    // T1.3.12
     @Test
     public void testSiSovrapponeCasiLimiteIntervalliOrari() {
         Prenotazione p = prenotazioneSingolaBase(); // [09:00, 11:00)
@@ -296,7 +296,7 @@ public class PrenotazioneTest {
 
     // --- EQUALS, HASHCODE, COMPARETO, TOSTRING ---
 
-    // 1.3.13
+    // T1.3.13
     @Test
     public void testEqualsTuttiIRami() {
         Prenotazione p = prenotazioneSingolaBase(); // PRE-00000001
@@ -313,7 +313,7 @@ public class PrenotazioneTest {
         assertFalse(p.equals(codiceDiverso));
     }
 
-    // 1.3.14
+    // T1.3.14
     @Test
     public void testHashCode() {
         Prenotazione p1 = prenotazioneSingolaBase();
@@ -323,7 +323,7 @@ public class PrenotazioneTest {
         assertEquals(p1.hashCode(), p2.hashCode());
     }
 
-    // 1.3.15
+    // T1.3.15
     @Test
     public void testCompareToTuttiIRami() {
         Docente doc = docenteBase();
@@ -365,7 +365,7 @@ public class PrenotazioneTest {
         assertTrue(base.compareTo(codicePrima) > 0);
     }
 
-    // 1.3.16
+    // T1.3.16
     @Test
     public void testToString() {
         Prenotazione p = prenotazioneSingolaBase();
@@ -376,7 +376,7 @@ public class PrenotazioneTest {
 
     // --- SERIALIZZAZIONE ---
 
-    // 1.3.17
+    // T1.3.17
     @Test
     public void testSerializzazione() throws IOException, ClassNotFoundException {
         Prenotazione originale = prenotazioneRicorrenteBase();

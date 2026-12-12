@@ -19,7 +19,7 @@ public class AulaTest {
 
     // --- COSTRUTTORI E VALIDAZIONI ---
 
-    // Test 1.1.1
+    // T1.1.1
     @Test
     public void testCostruttoreAutoCodiceValido() {
         Aula a = new Aula("  Aula 101  ", "  Edificio A  ", "  Piano 1  ", 1);
@@ -34,7 +34,7 @@ public class AulaTest {
         assertEquals(1, a.getCapienza());
     }
 
-    // Test 1.1.2
+    // T1.1.2
     @Test
     public void testCostruttoreAutoCodiceUnivocita() {
         Aula a1 = nuovaAulaBase();
@@ -42,7 +42,7 @@ public class AulaTest {
         assertNotEquals(a1.getCodice(), a2.getCodice());
     }
 
-    // Test 1.1.3
+    // T1.1.3
     @Test
     public void testCostruttoreConCodiceEsplicitoENormalizzazione() {
         Aula a = new Aula("  aul-1a2b3c4d  ", "  Lab Info  ", "  Edificio B  ", "  Piano Terra  ", 50);
@@ -54,7 +54,7 @@ public class AulaTest {
         assertEquals(50, a.getCapienza());
     }
 
-    // Test 1.1.4
+    // T1.1.4
     @Test
     public void testCostruttoreCodiceNonValido() {
         // Ramo valore == null
@@ -69,7 +69,7 @@ public class AulaTest {
                 () -> new Aula("   \t\n  ", "Aula 101", "Edificio A", "Piano 1", 30));
     }
 
-    // Test 1.1.5
+    // T1.1.5
     @Test
     public void testCostruttoreNomeNonValido() {
         IllegalArgumentException exNull = assertThrows(IllegalArgumentException.class,
@@ -82,7 +82,7 @@ public class AulaTest {
                 () -> new Aula("   ", "Edificio A", "Piano 1", 30));
     }
 
-    // Test 1.1.6
+    // T1.1.6
     @Test
     public void testCostruttoreEdificioNonValido() {
         IllegalArgumentException exNull = assertThrows(IllegalArgumentException.class,
@@ -95,7 +95,7 @@ public class AulaTest {
                 () -> new Aula("Aula 101", "   ", "Piano 1", 30));
     }
 
-    // Test 1.1.7 
+    // T1.1.7 
     @Test
     public void testCostruttorePianoNonValido() {
         IllegalArgumentException exNull = assertThrows(IllegalArgumentException.class,
@@ -108,7 +108,7 @@ public class AulaTest {
                 () -> new Aula("Aula 101", "Edificio A", "   ", 30));
     }
 
-    // Test 1.1.8
+    // T1.1.8
     @Test
     public void testCostruttoreCapienzaNonValida() {
         // Boundary: 0 e valori negativi
@@ -122,7 +122,7 @@ public class AulaTest {
 
     // --- SETTER (CASI VALIDI E INVALIDI) ---
 
-    // Test 1.1.9 
+    // T1.1.9 
     @Test
     public void testSetNomeValidoENonValido() {
         Aula a = nuovaAulaBase();
@@ -137,7 +137,7 @@ public class AulaTest {
         assertEquals("Aula Magna", a.getNome());
     }
 
-    // Test 1.1.10
+    // T1.1.10
     @Test
     public void testSetEdificioValidoENonValido() {
         Aula a = nuovaAulaBase();
@@ -151,7 +151,7 @@ public class AulaTest {
         assertEquals("Edificio C", a.getEdificio());
     }
 
-    // Test 1.1.11
+    // T1.1.11
     @Test
     public void testSetPianoValidoENonValido() {
         Aula a = nuovaAulaBase();
@@ -165,7 +165,7 @@ public class AulaTest {
         assertEquals("Piano 5", a.getPiano());
     }
 
-    // Test 1.1.11 
+    // T1.1.11 
     @Test
     public void testSetCapienzaValidaENonValida() {
         Aula a = nuovaAulaBase();
@@ -183,7 +183,7 @@ public class AulaTest {
 
     // --- EQUALS, HASHCODE, COMPARETO, TOSTRING ---
 
-    // Test 1.1.12
+    // T1.1.12
     @Test
     public void testEqualsTuttiIRami() {
         Aula a = new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 30);
@@ -206,7 +206,7 @@ public class AulaTest {
         assertFalse(a.equals(codiceDiverso));
     }
 
-    // Test 1.1.13
+    // T1.1.13
     @Test
     public void testHashCode() {
         Aula a = new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 30);
@@ -215,7 +215,7 @@ public class AulaTest {
         assertEquals(a.hashCode(), aulaUguale.hashCode());
     }
 
-    // Test 1.1.14
+    // T1.1.14
     @Test
     public void testCompareTo() {
         Aula aulaA = new Aula("AUL-00000001", "N", "E", "P", 10);
@@ -228,7 +228,7 @@ public class AulaTest {
         assertThrows(NullPointerException.class, () -> aulaA.compareTo(null));
     }
 
-    // Test 1.1.15
+    // T1.1.15
     @Test
     public void testToString() {
         Aula a = new Aula("AUL-1234ABCD", "Aula 101", "Edificio A", "Piano 1", 30);
@@ -238,7 +238,7 @@ public class AulaTest {
 
     // --- SERIALIZZAZIONE ---
 
-    // Test 1.1.16
+    // T1.1.16
     @Test
     public void testSerializzazione() throws IOException, ClassNotFoundException {
         Aula originale = new Aula("AUL-ABCDEF12", "Aula Magna", "Edificio Centrale", "Piano Terra", 300);
