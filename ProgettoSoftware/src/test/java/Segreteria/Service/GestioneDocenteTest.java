@@ -76,14 +76,14 @@ public class GestioneDocenteTest {
     }
 
     // --- COSTRUTTORE E CARICA ---
-    //T3.1.1
+    //T3.2.1
     @Test
     public void testCostruttoreConArchivioVuoto() {
         GestioneDocente gestione = new GestioneDocente();
         assertNotNull(gestione.getTutti());
         assertTrue(gestione.getTutti().isEmpty());
     }
-    //T3.1.2
+    //T3.2.2
     @Test
     public void testCaricaConElementiValidiENullInRepository() throws IOException {
         // Prepara Docenti.bin con istanze valide e un elemento null per coprire "if (d != null)"
@@ -102,7 +102,7 @@ public class GestioneDocenteTest {
         assertEquals(d2, caricati.get(0));
         assertEquals(d1, caricati.get(1));
     }
-    //T3.1.3
+    //T3.2.3
     @Test
     public void testCaricaQuandoRepositoryRestituisceNull() throws IOException {
         // File corrotto -> FileDocenti.caricaTutti() restituisce null -> copre ramo false di "if (caricate != null)"
@@ -114,7 +114,7 @@ public class GestioneDocenteTest {
 
     // --- VALIDA E STANDARDIZZA ---
     
-    //T3.1.4
+    //T3.2.4
     @Test
     public void testValidaEStandardizzaValidoENonAlteraArchivio() {
         GestioneDocente gestione = new GestioneDocente();
@@ -135,7 +135,7 @@ public class GestioneDocenteTest {
         assertTrue(gestione.getTutti().isEmpty());
         assertFalse(Files.exists(PATH_DOCENTI));
     }
-    //T3.1.5
+    //T3.2.5
     @Test
     public void testValidaEStandardizzaParametriNonValidi() {
         GestioneDocente gestione = new GestioneDocente();
@@ -150,7 +150,7 @@ public class GestioneDocenteTest {
 
     // --- AGGIUNGI ---
     
-    //T3.1.6
+    //T3.2.6
     @Test
     public void testAggiungiTuttiIRami() {
         GestioneDocente gestione = new GestioneDocente();
@@ -184,7 +184,7 @@ public class GestioneDocenteTest {
 
     // --- MODIFICA ---
     
-    //T3.1.7
+    //T3.2.7
     @Test
     public void testModificaTuttiIRami() {
         GestioneDocente gestione = new GestioneDocente();
@@ -233,7 +233,7 @@ public class GestioneDocenteTest {
 
     // --- RIMUOVI ---
     
-    //T3.1.8
+    //T3.2.8
     @Test
     public void testRimuoviTuttiIRami() {
         GestioneDocente gestione = new GestioneDocente();
@@ -259,7 +259,7 @@ public class GestioneDocenteTest {
 
     // --- GET TUTTI, ESISTE EMAIL, GET PER EMAIL ---
     
-    //T3.1.9
+    //T3.2.9
     @Test
     public void testGetTuttiOrdinamentoPerCognomeNomeECopiaDifensiva() {
         GestioneDocente gestione = new GestioneDocente();
@@ -283,7 +283,7 @@ public class GestioneDocenteTest {
         assertEquals(3, gestione.getTutti().size());
     }
     
-    //T3.1.10
+    //T3.2.10
     @Test
     public void testEsisteEmailTuttiIRami() {
         GestioneDocente gestione = new GestioneDocente();
@@ -298,7 +298,7 @@ public class GestioneDocenteTest {
         assertFalse(gestione.esisteEmail("altro@unisa.it"));
     }
 
-    //T3.1.11
+    //T3.2.11
     @Test
     public void testGetPerEmailTuttiIRami() {
         GestioneDocente gestione = new GestioneDocente();
