@@ -136,6 +136,7 @@ public class FilePrenotazioniTest {
 
     // --- COSTRUTTORE ---
 
+    //T2.3.1
     @Test
     public void testCostruttoreParametriNulli() {
         // Ramo risolviDocente == null
@@ -153,6 +154,7 @@ public class FilePrenotazioniTest {
 
     // --- CARICA TUTTI: FILE ASSENTE / VUOTO ---
 
+    //T2.3.2
     @Test
     public void testCaricaTuttiFileNonEsistente() {
         assertFalse(Files.exists(PATH_PRENOTAZIONI));
@@ -164,6 +166,7 @@ public class FilePrenotazioniTest {
         assertTrue(risultato.isEmpty());
     }
 
+    //T2.3.3
     @Test
     public void testCaricaTuttiSoloIntestazioneERigheVuote() throws IOException {
         Files.createDirectories(PATH_PRENOTAZIONI.getParent());
@@ -183,12 +186,14 @@ public class FilePrenotazioniTest {
 
     // --- SALVA TUTTI E ROUND-TRIP CSV (INCLUSO ESCAPE / UNESCAPE) ---
 
+    //T2.3.4
     @Test
     public void testSalvaTuttiListaNulla() {
         FilePrenotazioni repo = nuovoRepository();
         assertThrows(IllegalArgumentException.class, () -> repo.salvaTutti(null));
     }
 
+    //T2.3.5
     @Test
     public void testSalvaTuttiECaricaTuttiRoundTripConCaratteriSpecialiENullElement() {
         FilePrenotazioni repo = nuovoRepository();
@@ -238,6 +243,7 @@ public class FilePrenotazioniTest {
         assertFalse(c2.isRicorrente());
     }
 
+    //T2.3.6
     @Test
     public void testSalvaTuttiConCampoNulloInEscapeCsv() throws IOException {
         // Copre il ramo (valore == null) in escapeCsv tramite una sottoclasse stub di Prenotazione
@@ -262,6 +268,7 @@ public class FilePrenotazioniTest {
 
     // --- DESERIALIZZAZIONE: RAMI DI ERRORE E RIGHE MALFORMATE ---
 
+    //T2.3.7
     @Test
     public void testCaricaTuttiIgnoraRigheInvalideELoggaWarning() throws IOException {
         Files.createDirectories(PATH_PRENOTAZIONI.getParent());
@@ -312,6 +319,7 @@ public class FilePrenotazioniTest {
 
     // --- GESTIONE IOEXCEPTION IN LETTURA E SCRITTURA ---
 
+    //T2.3.8
     @Test
     public void testCaricaTuttiIOExceptionQuandoPercorsoEDirectory() throws IOException {
         // Se Prenotazioni.csv è una directory, BufferedReader.readLine() solleva IOException
@@ -333,6 +341,7 @@ public class FilePrenotazioniTest {
         }
     }
 
+    //T2.3.9
     @Test
     public void testSalvaTuttiIOExceptionQuandoDestinazioneEDirectoryNonVuota() throws IOException {
         // Se Prenotazioni.csv è una directory non vuota, Files.move(..., REPLACE_EXISTING) solleva DirectoryNotEmptyException (IOException)
