@@ -31,7 +31,7 @@ public class GestioneAulaTest {
 
     private byte[] backupOriginale;
     private boolean fileEsistevaPrima;
-
+    
     @BeforeEach
     public void setUp() throws IOException {
         if (Files.exists(PATH_AULE) && Files.isRegularFile(PATH_AULE)) {
@@ -73,6 +73,7 @@ public class GestioneAulaTest {
 
     // --- COSTRUTTORE E CARICA ---
 
+    //T3.1.1
     @Test
     public void testCostruttoreConArchivioVuoto() {
         GestioneAula gestione = new GestioneAula();
@@ -80,6 +81,7 @@ public class GestioneAulaTest {
         assertTrue(gestione.getTutti().isEmpty());
     }
 
+    //T3.1.2
     @Test
     public void testCaricaConElementiValidiENullInRepository() throws IOException {
         // Prepara un file Aule.bin contenente sia aule valide sia un elemento null
@@ -100,6 +102,7 @@ public class GestioneAulaTest {
         assertEquals(a2, caricate.get(1));
     }
 
+    //T3.1.3
     @Test
     public void testCaricaQuandoRepositoryRestituisceNull() throws IOException {
         // Un file corrotto fa restituire null a FileAule.caricaTutti(),
@@ -113,6 +116,7 @@ public class GestioneAulaTest {
 
     // --- VALIDA E STANDARDIZZA ---
 
+    //T3.1.4
     @Test
     public void testValidaEStandardizzaValidoENonAlteraArchivio() {
         GestioneAula gestione = new GestioneAula();
@@ -131,6 +135,7 @@ public class GestioneAulaTest {
         assertFalse(Files.exists(PATH_AULE));
     }
 
+    //T3.1.5
     @Test
     public void testValidaEStandardizzaParametriNonValidi() {
         GestioneAula gestione = new GestioneAula();
@@ -147,6 +152,7 @@ public class GestioneAulaTest {
 
     // --- AGGIUNGI ---
 
+    //T3.1.6
     @Test
     public void testAggiungiTuttiIRami() {
         GestioneAula gestione = new GestioneAula();
@@ -180,6 +186,7 @@ public class GestioneAulaTest {
 
     // --- MODIFICA ---
 
+    //T3.1.7
     @Test
     public void testModificaTuttiIRami() {
         GestioneAula gestione = new GestioneAula();
@@ -215,6 +222,7 @@ public class GestioneAulaTest {
 
     // --- RIMUOVI ---
 
+    //T3.1.8
     @Test
     public void testRimuoviTuttiIRami() {
         GestioneAula gestione = new GestioneAula();
@@ -240,6 +248,7 @@ public class GestioneAulaTest {
 
     // --- GET TUTTI, ESISTE CODICE, GET PER CODICE ---
 
+    //T3.1.9
     @Test
     public void testGetTuttiOrdinamentoECopiaDifensiva() {
         GestioneAula gestione = new GestioneAula();
@@ -260,6 +269,7 @@ public class GestioneAulaTest {
         assertEquals(2, gestione.getTutti().size());
     }
 
+    //T3.1.10
     @Test
     public void testEsisteCodiceTuttiIRami() {
         GestioneAula gestione = new GestioneAula();
@@ -276,6 +286,7 @@ public class GestioneAulaTest {
         assertFalse(gestione.esisteCodice("AUL-00000002"));
     }
 
+    //T3.1.11
     @Test
     public void testGetPerCodiceTuttiIRami() {
         GestioneAula gestione = new GestioneAula();
