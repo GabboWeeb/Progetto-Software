@@ -103,6 +103,7 @@ public class FileDocentiTest {
 
     // --- CARICA TUTTI ---
 
+    //T2.2.1
     @Test
     public void testCaricaTuttiFileNonEsistente() {
         // Ramo: !file.exists() == true
@@ -115,6 +116,7 @@ public class FileDocentiTest {
         assertTrue(risultato.isEmpty());
     }
 
+    //T2.2.2
     @Test
     public void testCaricaTuttiFileVuotoZeroByte() throws IOException {
         // Ramo: file.exists() == true && file.length() == 0
@@ -129,6 +131,7 @@ public class FileDocentiTest {
         assertTrue(risultato.isEmpty());
     }
 
+    //T2.2.3
     @Test
     public void testSalvaTuttiECaricaTuttiRoundTrip() throws IOException {
         // Ramo normale: salvaTutti scrive su disco e caricaTutti deserializza correttamente
@@ -152,6 +155,7 @@ public class FileDocentiTest {
         assertEquals("Luigi", caricati.get(1).getNome());
     }
 
+    //T2.2.4
     @Test
     public void testSalvaTuttiSovrascritturaEListaVuota() throws IOException {
         Files.createDirectories(PATH_DOCENTI.getParent());
@@ -170,6 +174,7 @@ public class FileDocentiTest {
         assertTrue(caricati.isEmpty());
     }
 
+    //T2.2.5
     @Test
     public void testCaricaTuttiIOExceptionFileCorrotto() throws IOException {
         // Ramo catch (IOException): file non vuoto ma con byte non validi per ObjectInputStream
@@ -191,6 +196,7 @@ public class FileDocentiTest {
         }
     }
 
+    //T2.2.6
     @Test
     public void testCaricaTuttiClassNotFoundException() throws IOException {
         // Ramo catch (ClassNotFoundException): stream serializzato valido con nome classe inesistente
@@ -223,6 +229,7 @@ public class FileDocentiTest {
 
     // --- SALVA TUTTI (ECCEZIONI I/O) ---
 
+    //T2.2.7
     @Test
     public void testSalvaTuttiIOExceptionPercorsoDirectory() throws IOException {
         // Ramo catch (IOException) in salvaTutti: il percorso di destinazione è una directory, non un file
