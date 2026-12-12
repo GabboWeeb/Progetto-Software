@@ -19,7 +19,7 @@ public class DocenteTest {
 
     // --- COSTRUTTORE E VALIDAZIONI ---
 
-    // Test 2.1.1
+    // Test 1.2.1
     @Test
     public void testCostruttoreValidoENormalizzazione() {
         Docente d = new Docente("  MARIO.Rossi123@Dip.Unisa.IT  ", "  Mario  ", "  Rossi  ");
@@ -29,7 +29,7 @@ public class DocenteTest {
         assertEquals("Rossi", d.getCognome());
     }
 
-    // Test 2.1.2
+    // Test 1.2.2
     @Test
     public void testCostruttoreEmailNullaOVuota() {
         // Ramo valore == null in validaTesto
@@ -44,7 +44,7 @@ public class DocenteTest {
                 () -> new Docente("   \t\n  ", "Mario", "Rossi"));
     }
 
-    // Test 2.1.3
+    // Test 1.2.3
     @Test
     public void testCostruttoreEmailFormatoNonValido() {
         // Ramo !pulita.matches(EMAIL_REGEX) in validaEmail
@@ -69,7 +69,7 @@ public class DocenteTest {
         }
     }
 
-    // Test 2.1.4
+    // Test 1.2.4
     @Test
     public void testCostruttoreNomeNonValido() {
         IllegalArgumentException exNull = assertThrows(IllegalArgumentException.class,
@@ -82,7 +82,7 @@ public class DocenteTest {
                 () -> new Docente("mario.rossi@unisa.it", "   ", "Rossi"));
     }
 
-    // Test 2.1.5
+    // Test 1.2.5
     @Test
     public void testCostruttoreCognomeNonValido() {
         IllegalArgumentException exNull = assertThrows(IllegalArgumentException.class,
@@ -97,7 +97,7 @@ public class DocenteTest {
 
     // --- SETTER (CASI VALIDI E INVALIDI) ---
 
-    // Test 2.1.6
+    // Test 1.2.6
     @Test
     public void testSetNomeValidoENonValido() {
         Docente d = nuovoDocenteBase();
@@ -112,7 +112,7 @@ public class DocenteTest {
         assertEquals("Luigi", d.getNome());
     }
 
-    // Test 2.1.7
+    // Test 1.2.7
     @Test
     public void testSetCognomeValidoENonValido() {
         Docente d = nuovoDocenteBase();
@@ -128,7 +128,7 @@ public class DocenteTest {
 
     // --- EQUALS, HASHCODE, COMPARETO, TOSTRING ---
 
-    // Test 2.1.8
+    // Test 1.2.8
     @Test
     public void testEqualsTuttiIRami() {
         Docente d = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
@@ -151,7 +151,7 @@ public class DocenteTest {
         assertFalse(d.equals(emailDiversa));
     }
 
-    // Test 2.1.9
+    // Test 1.2.9
     @Test
     public void testHashCode() {
         Docente d1 = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
@@ -160,7 +160,7 @@ public class DocenteTest {
         assertEquals(d1.hashCode(), d2.hashCode());
     }
 
-    // Test 2.1.10
+    // Test 1.2.10
     @Test
     public void testCompareToTuttiIRami() {
         // Ramo 1: other == null
@@ -190,7 +190,7 @@ public class DocenteTest {
         assertEquals(0, marioRossi2.compareTo(marioRossiClone));
     }
 
-    // Test 2.1.11
+    // Test 1.2.11
     @Test
     public void testToString() {
         Docente d = new Docente("MARIO.ROSSI@UNISA.IT", "Mario", "Rossi");
@@ -200,7 +200,7 @@ public class DocenteTest {
 
     // --- SERIALIZZAZIONE ---
 
-    // Test 2.1.12
+    // Test 1.2.12
     @Test
     public void testSerializzazione() throws IOException, ClassNotFoundException {
         Docente originale = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
