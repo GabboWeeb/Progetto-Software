@@ -78,20 +78,21 @@ public class FileAule implements Repository<Aula> {
     @Override
     public List<Aula> caricaTutti() {
         File file = new File(percorsoFile);
-        if(!file.exists() || file.length() == 0) {
+        if (!file.exists() || file.length() == 0) {
             return new ArrayList<>();
         }
-        
         List<Aula> aule = null;
-        
-        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile)))){
+        try (FileInputStream fis = new FileInputStream(percorsoFile);
+             BufferedInputStream bis = new BufferedInputStream(fis);
+             ObjectInputStream ois = new ObjectInputStream(bis)) {
             aule = (List<Aula>) ois.readObject();
         } catch (IOException ex) {
-            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileAule.class.getName())
+                    .log(Level.SEVERE, null, ex);
         } catch (ClassNotFoundException ex) {
-            Logger.getLogger(FileAule.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(FileAule.class.getName())
+                    .log(Level.SEVERE, null, ex);
         }
-        
         return aule;
     }
 

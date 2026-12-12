@@ -1,85 +1,74 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package Segreteria.Repository;
 
 import Segreteria.Model.Aula;
 import Segreteria.Model.Docente;
 import Segreteria.Model.Prenotazione;
-import java.util.function.Function;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import java.util.function.Function;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
+ * Suite di test completa (100% statement/branch coverage) per la classe RepositoryFactory.
  *
- * @author gionb
+ * @author Segreteria
  */
 public class RepositoryFactoryTest {
-    
-    public RepositoryFactoryTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
-    @BeforeEach
-    public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
+
+    //T2.4.1
+    @Test
+    public void testCostruttoreDefault() {
+        assertDoesNotThrow(RepositoryFactory::new);
     }
 
-    /**
-     * Test of creaRepositoryDocenti method, of class RepositoryFactory.
-     */
+    //T2.4.2
     @Test
     public void testCreaRepositoryDocenti() {
-        System.out.println("creaRepositoryDocenti");
-        Repository<Docente> expResult = null;
-        Repository<Docente> result = RepositoryFactory.creaRepositoryDocenti();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Repository<Docente> repo1 = RepositoryFactory.creaRepositoryDocenti();
+        Repository<Docente> repo2 = RepositoryFactory.creaRepositoryDocenti();
+
+        assertNotNull(repo1);
+        assertTrue(repo1 instanceof FileDocenti);
+        assertNotSame(repo1, repo2, "Ogni chiamata deve restituire una nuova istanza");
     }
 
-    /**
-     * Test of creaRepositoryAule method, of class RepositoryFactory.
-     */
+    //T2.4.3
     @Test
     public void testCreaRepositoryAule() {
-        System.out.println("creaRepositoryAule");
-        Repository<Aula> expResult = null;
-        Repository<Aula> result = RepositoryFactory.creaRepositoryAule();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Repository<Aula> repo1 = RepositoryFactory.creaRepositoryAule();
+        Repository<Aula> repo2 = RepositoryFactory.creaRepositoryAule();
+
+        assertNotNull(repo1);
+        assertTrue(repo1 instanceof FileAule);
+        assertNotSame(repo1, repo2, "Ogni chiamata deve restituire una nuova istanza");
     }
 
-    /**
-     * Test of creaRepositoryPrenotazioni method, of class RepositoryFactory.
-     */
+    //T2.4.4
     @Test
-    public void testCreaRepositoryPrenotazioni() {
-        System.out.println("creaRepositoryPrenotazioni");
-        Function<String, Docente> risolviDocente = null;
-        Function<String, Aula> risolviAula = null;
-        Repository<Prenotazione> expResult = null;
-        Repository<Prenotazione> result = RepositoryFactory.creaRepositoryPrenotazioni(risolviDocente, risolviAula);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testCreaRepositoryPrenotazioniValido() {
+        Function<String, Docente> risolviDocente = email -> null;
+        Function<String, Aula> risolviAula = codice -> null;
+
+        Repository<Prenotazione> repo1 = RepositoryFactory.creaRepositoryPrenotazioni(risolviDocente, risolviAula);
+        Repository<Prenotazione> repo2 = RepositoryFactory.creaRepositoryPrenotazioni(risolviDocente, risolviAula);
+
+        assertNotNull(repo1);
+        assertTrue(repo1 instanceof FilePrenotazioni);
+        assertNotSame(repo1, repo2, "Ogni chiamata deve restituire una nuova istanza");
     }
-    
+
+    //T2.4.5
+    @Test
+    public void testCreaRepositoryPrenotazioniParametriNulli() {
+        Function<String, Docente> risolviDocente = email -> null;
+        Function<String, Aula> risolviAula = codice -> null;
+
+        assertThrows(IllegalArgumentException.class,
+                () -> RepositoryFactory.creaRepositoryPrenotazioni(null, risolviAula));
+        assertThrows(IllegalArgumentException.class,
+                () -> RepositoryFactory.creaRepositoryPrenotazioni(risolviDocente, null));
+        assertThrows(IllegalArgumentException.class,
+                () -> RepositoryFactory.creaRepositoryPrenotazioni(null, null));
+    }
 }

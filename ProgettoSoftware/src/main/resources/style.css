@@ -150,7 +150,7 @@
     -fx-max-height: 55px;
 }
 
-/* --- Barra di Ricerca --- */
+/* --- Barra di Ricerca, Etichette e Campi Orario --- */
 .search-field {
     -fx-background-color: -bg-field;
     -fx-border-color: -border-color;
@@ -174,6 +174,181 @@
     -fx-text-fill: -text-primary;
     -fx-prompt-text-fill: -text-muted;
     -fx-font-size: 14px;
+    -fx-padding: 8 12 8 12;
+}
+
+.search-field_small:focused {
+    -fx-border-color: -accent-text;
+}
+
+.filter-label {
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 14px;
+}
+
+/* --- DatePicker (Ricerca Data Aula) --- */
+.date-picker {
+    -fx-background-color: -bg-field;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+}
+
+.date-picker:hover {
+    -fx-border-color: -text-muted;
+}
+
+.date-picker:focused,
+.date-picker:showing {
+    -fx-border-color: -accent-text;
+    -fx-border-width: 1.5px;
+}
+
+.date-picker .text-field,
+.date-picker .date-picker-display-node,
+.date-picker:focused .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-muted;
+    -fx-highlight-fill: -accent-bg;
+    -fx-highlight-text-fill: -text-primary;
+    -fx-padding: 7 8 7 12;
+    -fx-font-size: 14px;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 8 8 0;
+    -fx-padding: 0 10 0 6;
+    -fx-cursor: hand;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: -text-secondary;
+}
+
+.date-picker:hover .arrow-button .arrow,
+.date-picker:showing .arrow-button .arrow {
+    -fx-background-color: -accent-text;
+}
+
+/* --- Popup Calendario del DatePicker (Window separata) --- */
+.date-picker-popup {
+    -bg-field:       #222221;
+    -bg-elevated:    #1e1e1e;
+    -bg-hover:       #2c3442;
+    -accent-bg:      #1e40af;
+    -border-color:   #3d3d3a;
+    -text-primary:   #f2f1ec;
+    -text-secondary: #b4b2a9;
+    -text-muted:     #888780;
+    -accent-text:    #5aa9ff;
+
+    -fx-background-color: -bg-elevated;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 14, 0, 0, 6);
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: -bg-elevated;
+    -fx-border-color: transparent transparent -border-color transparent;
+    -fx-border-width: 1px;
+    -fx-padding: 8 6;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.date-picker-popup .month-year-pane .spinner .button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 4 8;
+}
+
+.date-picker-popup .month-year-pane .spinner .button:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.date-picker-popup .month-year-pane .spinner .button .left-arrow,
+.date-picker-popup .month-year-pane .spinner .button .right-arrow {
+    -fx-background-color: -text-secondary;
+}
+
+.date-picker-popup .month-year-pane .spinner .button:hover .left-arrow,
+.date-picker-popup .month-year-pane .spinner .button:hover .right-arrow {
+    -fx-background-color: -accent-text;
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: -bg-field;
+    -fx-padding: 6;
+}
+
+.date-picker-popup .day-name-cell,
+.date-picker-popup .week-number-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: -bg-field;
+    -fx-text-fill: -text-primary;
+    -fx-border-color: transparent;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -bg-hover;
+    -fx-text-fill: -text-primary;
+}
+
+.date-picker-popup .day-cell.previous-month,
+.date-picker-popup .day-cell.next-month {
+    -fx-background-color: -bg-field;
+    -fx-text-fill: -text-muted;
+}
+
+.date-picker-popup .day-cell.previous-month:hover,
+.date-picker-popup .day-cell.next-month:hover {
+    -fx-background-color: -bg-hover;
+    -fx-text-fill: -text-secondary;
+}
+
+.date-picker-popup .day-cell.today {
+    -fx-border-color: -accent-text;
+    -fx-border-width: 1px;
+    -fx-text-fill: -accent-text;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-cell:selected,
+.date-picker-popup .day-cell:selected:hover,
+.date-picker-popup .day-cell.today:selected {
+    -fx-background-color: -accent-bg;
+    -fx-border-color: -accent-bg;
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: bold;
 }
 
 /* ---------- Zona centrale ---------- */

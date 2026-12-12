@@ -17,6 +17,14 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
+
+/**
+ * @class Main
+ * @brief Classe di avvio dell'applicazione JavaFX Segreteria.
+ *
+ * @details Inizializza l'interfaccia grafica caricando la vista @c Home.fxml,
+ * imposta l'icona della finestra e visualizza lo @c Stage principale.
+ */
 public class Main extends Application {
     
     @Override
