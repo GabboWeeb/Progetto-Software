@@ -165,7 +165,7 @@ public class AulaTest {
         assertEquals("Piano 5", a.getPiano());
     }
 
-    // T1.1.11 
+    // T1.1.12
     @Test
     public void testSetCapienzaValidaENonValida() {
         Aula a = nuovaAulaBase();
@@ -183,7 +183,7 @@ public class AulaTest {
 
     // --- EQUALS, HASHCODE, COMPARETO, TOSTRING ---
 
-    // T1.1.12
+    // T1.1.13
     @Test
     public void testEqualsTuttiIRami() {
         Aula a = new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 30);
@@ -206,7 +206,7 @@ public class AulaTest {
         assertFalse(a.equals(codiceDiverso));
     }
 
-    // T1.1.13
+    // T1.1.14
     @Test
     public void testHashCode() {
         Aula a = new Aula("AUL-00000001", "Aula 101", "Edificio A", "Piano 1", 30);
@@ -215,7 +215,7 @@ public class AulaTest {
         assertEquals(a.hashCode(), aulaUguale.hashCode());
     }
 
-    // T1.1.14
+    // T1.1.15
     @Test
     public void testCompareTo() {
         Aula aulaA = new Aula("AUL-00000001", "N", "E", "P", 10);
@@ -228,7 +228,7 @@ public class AulaTest {
         assertThrows(NullPointerException.class, () -> aulaA.compareTo(null));
     }
 
-    // T1.1.15
+    // T1.1.16
     @Test
     public void testToString() {
         Aula a = new Aula("AUL-1234ABCD", "Aula 101", "Edificio A", "Piano 1", 30);
@@ -238,7 +238,7 @@ public class AulaTest {
 
     // --- SERIALIZZAZIONE ---
 
-    // T1.1.16
+    // T1.1.17
     @Test
     public void testSerializzazione() throws IOException, ClassNotFoundException {
         Aula originale = new Aula("AUL-ABCDEF12", "Aula Magna", "Edificio Centrale", "Piano Terra", 300);
