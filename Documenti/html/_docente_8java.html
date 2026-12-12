@@ -134,7 +134,7 @@ Package</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Modello di dominio che rappresenta un docente universitario. </p>
-<p>Definisce l'entità <code>Docente</code> gestita dal sistema di segreteria, identificata in modo univoco e immutabile dall'indirizzo e-mail normalizzato in minuscolo (<code>email</code>) e caratterizzata dai campi mutabili <code>nome</code> e <code>cognome</code>. Implementa <code>Comparable</code> per l'ordinamento naturale sull'e-mail e <code>Serializable</code> per il salvataggio su repository.</p>
+<p>Definisce l'entità <code>Docente</code> gestita dal sistema di segreteria, identificata in modo univoco e immutabile dall'indirizzo e-mail normalizzato in minuscolo (<code>email</code>) e caratterizzata dai campi mutabili <code>nome</code> e <code>cognome</code>. Implementa <code>Comparable</code> per l'ordinamento naturale per cognome e nome e <code>Serializable</code> per il salvataggio su repository.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>email != null &amp;&amp; !email.trim().isEmpty() &amp;&amp; email.matches(EMAIL_REGEX) </dd>
 <dd>
 nome != null &amp;&amp; !nome.trim().isEmpty() </dd>

@@ -7,7 +7,5 @@ var namespace_segreteria_1_1_service =
     [ "GestionePrenotazione", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html", "class_segreteria_1_1_service_1_1_gestione_prenotazione" ],
     [ "GestionePrenotazioneTest", "class_segreteria_1_1_service_1_1_gestione_prenotazione_test.html", "class_segreteria_1_1_service_1_1_gestione_prenotazione_test" ],
     [ "Gestore", "interface_segreteria_1_1_service_1_1_gestore.html", "interface_segreteria_1_1_service_1_1_gestore" ],
-    [ "GestoreModificabile", "interface_segreteria_1_1_service_1_1_gestore_modificabile.html", "interface_segreteria_1_1_service_1_1_gestore_modificabile" ],
-    [ "GestoreModificabileTest", "class_segreteria_1_1_service_1_1_gestore_modificabile_test.html", "class_segreteria_1_1_service_1_1_gestore_modificabile_test" ],
-    [ "GestoreTest", "class_segreteria_1_1_service_1_1_gestore_test.html", "class_segreteria_1_1_service_1_1_gestore_test" ]
+    [ "GestoreModificabile", "interface_segreteria_1_1_service_1_1_gestore_modificabile.html", "interface_segreteria_1_1_service_1_1_gestore_modificabile" ]
 ];

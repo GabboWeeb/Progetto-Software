@@ -151,6 +151,8 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a0096b9c49f901b16d5bfa791d32db425"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se un docente è libero nella fascia temporale indicata.  <br /></td></tr>
 <tr class="memitem:a1206bea2f64f75481d4b5bf0bf334f31" id="r_a1206bea2f64f75481d4b5bf0bf334f31"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a1206bea2f64f75481d4b5bf0bf334f31">aulaDisponibile</a> (String codice, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente)</td></tr>
 <tr class="memdesc:a1206bea2f64f75481d4b5bf0bf334f31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se un'aula è libera nella fascia temporale indicata.  <br /></td></tr>
+<tr class="memitem:ab95acb170d5a136ac29280b1771b7e1e" id="r_ab95acb170d5a136ac29280b1771b7e1e"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ab95acb170d5a136ac29280b1771b7e1e">isAulaDisponibile</a> (String codiceAula, LocalDate data, LocalTime oraInizio, LocalTime oraFine)</td></tr>
+<tr class="memdesc:ab95acb170d5a136ac29280b1771b7e1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se un'aula è libera nella data e nella fascia oraria indicate, tenendo conto sia delle prenotazioni singole sia di quelle ricorrenti.  <br /></td></tr>
 <tr class="memitem:af0f9ac85524d0e910d36245b0663446b" id="r_af0f9ac85524d0e910d36245b0663446b"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af0f9ac85524d0e910d36245b0663446b">filtraDocentiDisponibili</a> (List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_docente.html">Docente</a> &gt; docenti, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente)</td></tr>
 <tr class="memdesc:af0f9ac85524d0e910d36245b0663446b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce i docenti della lista fornita disponibili nella fascia indicata.  <br /></td></tr>
 <tr class="memitem:a377dfbbced3225a99e8bb7a297621d1e" id="r_a377dfbbced3225a99e8bb7a297621d1e"><td class="memItemLeft">List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a377dfbbced3225a99e8bb7a297621d1e">filtraAuleDisponibili</a> (List&lt; <a class="el" href="class_segreteria_1_1_model_1_1_aula.html">Aula</a> &gt; aule, LocalDate data, LocalTime inizio, LocalTime fine, boolean ricorrente)</td></tr>
@@ -721,6 +723,49 @@ inizio != null &amp;&amp; fine != null &amp;&amp; inizio.isBefore(fine) </dd></d
 <dl class="section pre"><dt>Precondizione</dt><dd><code>prenotazioni</code> != null. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una nuova <code>ArrayList</code> ordinata tramite <code>Collections.sort(lista)</code> senza alterare <code>this.prenotazioni</code> né il repository.</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Lista ordinata delle prenotazioni presenti in archivio. </dd></dl>
+
+</div>
+</div>
+<a id="ab95acb170d5a136ac29280b1771b7e1e" name="ab95acb170d5a136ac29280b1771b7e1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab95acb170d5a136ac29280b1771b7e1e">&#9670;&#160;</a></span>isAulaDisponibile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean Segreteria.Service.GestionePrenotazione.isAulaDisponibile </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codiceAula</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se un'aula è libera nella data e nella fascia oraria indicate, tenendo conto sia delle prenotazioni singole sia di quelle ricorrenti. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">codiceAula</td><td>Codice identificativo dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data richiesta. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Ora di inizio della fascia richiesta. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Ora di fine della fascia richiesta. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se non esistono prenotazioni (singole o ricorrenti) sovrapposte per quell'aula, <code>false</code> altrimenti. </dd></dl>
 
 </div>
 </div>

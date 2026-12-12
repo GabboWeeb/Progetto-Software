@@ -46,8 +46,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_aula_8java.html",
-"class_segreteria_1_1_repository_1_1_file_prenotazioni_test.html",
-"class_segreteria_1_1_service_1_1_gestore_test.html#ad85cc348afd903f19751879c7d7d6dff"
+"class_segreteria_1_1_repository_1_1_file_aule_test.html#af1aff46dab4a246fb10f1f3e0cc5b797",
+"class_segreteria_1_1_service_1_1_gestione_prenotazione_test.html#aad37e3b11b93d0cae2ee1202e499751b"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

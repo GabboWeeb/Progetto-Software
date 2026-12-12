@@ -120,8 +120,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_controller_au
 <code>import Segreteria.Service.GestionePrenotazione;</code><br />
 <code>import java.io.IOException;</code><br />
 <code>import java.net.URL;</code><br />
+<code>import java.time.LocalDate;</code><br />
 <code>import java.time.LocalDateTime;</code><br />
+<code>import java.time.LocalTime;</code><br />
 <code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.time.format.DateTimeParseException;</code><br />
 <code>import java.util.Locale;</code><br />
 <code>import java.util.Optional;</code><br />
 <code>import java.util.ResourceBundle;</code><br />
@@ -145,6 +148,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_controller_au
 <code>import javafx.scene.control.Alert;</code><br />
 <code>import javafx.scene.control.Button;</code><br />
 <code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.DatePicker;</code><br />
 <code>import javafx.scene.control.DialogPane;</code><br />
 <code>import javafx.scene.control.Label;</code><br />
 <code>import javafx.scene.control.TableCell;</code><br />
@@ -174,7 +178,7 @@ Package</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Controller MVC per la gestione delle aule universitarie nella vista JavaFX. </p>
-<p>Coordina l'interfaccia utente <code>Aule.fxml</code> con i servizi <code>GestioneAula</code>, <code>GestioneDocente</code> e <code>GestionePrenotazione</code> secondo il paradigma Design by Contract: gestisce inizializzazione della tabella, orologio live, ricerca con filtro su campi e capienza minima, inserimento in testa con bozza editabile, modifica inline delle righe esistenti ed eliminazione con rimozione in cascata delle prenotazioni associate.</p>
+<p>Coordina l'interfaccia utente <code>Aule.fxml</code> con i servizi <code>GestioneAula</code>, <code>GestioneDocente</code> e <code>GestionePrenotazione</code> secondo il paradigma Design by Contract: gestisce inizializzazione della tabella, orologio live, ricerca con filtro su campi, capienza minima e disponibilità per data e fascia oraria, inserimento in testa con bozza editabile, modifica inline delle righe esistenti ed eliminazione con rimozione in cascata delle prenotazioni associate.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>gestoreAule != null </dd>
 <dd>
 gestoreDocenti != null </dd>
@@ -182,8 +186,8 @@ gestoreDocenti != null </dd>
 gestorePrenotazioni != null </dd>
 <dd>
 rigaNuova == null || (bozzaNome != null &amp;&amp; bozzaEdificio != null &amp;&amp; bozzaPiano != null &amp;&amp; bozzaCapienza &gt;= 0)</dd></dl>
-<dl class="section date"><dt>Data</dt><dd>Dicembre 09, 2026 </dd></dl>
-<dl class="section version"><dt>Versione</dt><dd>1.7 </dd></dl>
+<dl class="section date"><dt>Data</dt><dd>Dicembre 11, 2026 </dd></dl>
+<dl class="section version"><dt>Versione</dt><dd>1.8 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

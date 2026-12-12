@@ -21,8 +21,7 @@ var annotated_dup =
         [ "FilePrenotazioniTest", "class_segreteria_1_1_repository_1_1_file_prenotazioni_test.html", "class_segreteria_1_1_repository_1_1_file_prenotazioni_test" ],
         [ "Repository", "interface_segreteria_1_1_repository_1_1_repository.html", "interface_segreteria_1_1_repository_1_1_repository" ],
         [ "RepositoryFactory", "class_segreteria_1_1_repository_1_1_repository_factory.html", null ],
-        [ "RepositoryFactoryTest", "class_segreteria_1_1_repository_1_1_repository_factory_test.html", "class_segreteria_1_1_repository_1_1_repository_factory_test" ],
-        [ "RepositoryTest", "class_segreteria_1_1_repository_1_1_repository_test.html", "class_segreteria_1_1_repository_1_1_repository_test" ]
+        [ "RepositoryFactoryTest", "class_segreteria_1_1_repository_1_1_repository_factory_test.html", "class_segreteria_1_1_repository_1_1_repository_factory_test" ]
       ] ],
       [ "Service", "namespace_segreteria_1_1_service.html", [
         [ "GestioneAula", "class_segreteria_1_1_service_1_1_gestione_aula.html", "class_segreteria_1_1_service_1_1_gestione_aula" ],
@@ -32,9 +31,7 @@ var annotated_dup =
         [ "GestionePrenotazione", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html", "class_segreteria_1_1_service_1_1_gestione_prenotazione" ],
         [ "GestionePrenotazioneTest", "class_segreteria_1_1_service_1_1_gestione_prenotazione_test.html", "class_segreteria_1_1_service_1_1_gestione_prenotazione_test" ],
         [ "Gestore", "interface_segreteria_1_1_service_1_1_gestore.html", "interface_segreteria_1_1_service_1_1_gestore" ],
-        [ "GestoreModificabile", "interface_segreteria_1_1_service_1_1_gestore_modificabile.html", "interface_segreteria_1_1_service_1_1_gestore_modificabile" ],
-        [ "GestoreModificabileTest", "class_segreteria_1_1_service_1_1_gestore_modificabile_test.html", "class_segreteria_1_1_service_1_1_gestore_modificabile_test" ],
-        [ "GestoreTest", "class_segreteria_1_1_service_1_1_gestore_test.html", "class_segreteria_1_1_service_1_1_gestore_test" ]
+        [ "GestoreModificabile", "interface_segreteria_1_1_service_1_1_gestore_modificabile.html", "interface_segreteria_1_1_service_1_1_gestore_modificabile" ]
       ] ],
       [ "UI", null, [
         [ "Controller", "namespace_segreteria_1_1_u_i_1_1_controller.html", [

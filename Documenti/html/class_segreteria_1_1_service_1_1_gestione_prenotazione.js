@@ -14,6 +14,7 @@ var class_segreteria_1_1_service_1_1_gestione_prenotazione =
     [ "getPerCodice", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html#a46510303c0b9030f4d9b9980b2428ea5", null ],
     [ "getPrenotazioniInCorso", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html#aa5613d623e7dc3fd3f7b1c9ad77015a1", null ],
     [ "getTutti", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html#aa21ddfd557171af33a508f630f2febd1", null ],
+    [ "isAulaDisponibile", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html#ab95acb170d5a136ac29280b1771b7e1e", null ],
     [ "pulisciPrenotazioniScadute", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html#ad136eb4fbffd31861a280827dc528db8", null ],
     [ "rimuovi", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html#abb604fc70d3aef820ef457f26c858daa", null ],
     [ "rimuoviPerAula", "class_segreteria_1_1_service_1_1_gestione_prenotazione.html#aa0dc5ff485088532598e27e7084ed820", null ],

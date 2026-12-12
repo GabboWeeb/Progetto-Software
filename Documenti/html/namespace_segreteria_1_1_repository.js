@@ -8,6 +8,5 @@ var namespace_segreteria_1_1_repository =
     [ "FilePrenotazioniTest", "class_segreteria_1_1_repository_1_1_file_prenotazioni_test.html", "class_segreteria_1_1_repository_1_1_file_prenotazioni_test" ],
     [ "Repository", "interface_segreteria_1_1_repository_1_1_repository.html", "interface_segreteria_1_1_repository_1_1_repository" ],
     [ "RepositoryFactory", "class_segreteria_1_1_repository_1_1_repository_factory.html", null ],
-    [ "RepositoryFactoryTest", "class_segreteria_1_1_repository_1_1_repository_factory_test.html", "class_segreteria_1_1_repository_1_1_repository_factory_test" ],
-    [ "RepositoryTest", "class_segreteria_1_1_repository_1_1_repository_test.html", "class_segreteria_1_1_repository_1_1_repository_test" ]
+    [ "RepositoryFactoryTest", "class_segreteria_1_1_repository_1_1_repository_factory_test.html", "class_segreteria_1_1_repository_1_1_repository_factory_test" ]
 ];

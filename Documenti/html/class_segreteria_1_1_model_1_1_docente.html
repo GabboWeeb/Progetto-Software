@@ -146,13 +146,13 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a34529c94e17f7c06f8069b26b2debca8" id="r_a34529c94e17f7c06f8069b26b2debca8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a34529c94e17f7c06f8069b26b2debca8">hashCode</a> ()</td></tr>
 <tr class="memdesc:a34529c94e17f7c06f8069b26b2debca8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola il codice hash a partire dall'attributo immutabile <code>email</code>.  <br /></td></tr>
 <tr class="memitem:ad94b13f4ec49e071e823309b734a3a10" id="r_ad94b13f4ec49e071e823309b734a3a10"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad94b13f4ec49e071e823309b734a3a10">compareTo</a> (<a class="el" href="#ad8f1b7fdcac84a13fff2dfa6a34386d3">Docente</a> other)</td></tr>
-<tr class="memdesc:ad94b13f4ec49e071e823309b734a3a10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questo docente con un altro secondo l'ordinamento naturale sull'<code>email</code>.  <br /></td></tr>
+<tr class="memdesc:ad94b13f4ec49e071e823309b734a3a10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta questo docente con un altro secondo l'ordinamento per cognome e nome.  <br /></td></tr>
 <tr class="memitem:a020d2c61fae4b0d68318e4e7224060d0" id="r_a020d2c61fae4b0d68318e4e7224060d0"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a020d2c61fae4b0d68318e4e7224060d0">toString</a> ()</td></tr>
 <tr class="memdesc:a020d2c61fae4b0d68318e4e7224060d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una rappresentazione testuale del docente.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Rappresenta un docente con e-mail univoca, nome e cognome validati. </p>
-<p>Assicura che ogni istanza rispetti i vincoli anagrafici e di formato e-mail fin dalla costruzione e durante l'aggiornamento di <code>nome</code> e <code>cognome</code>. L'uguaglianza (<code>equals</code>), l'hash (<code>hashCode</code>) e l'ordinamento (<code>compareTo</code>) sono definiti sull'attributo immutabile <code>email</code>. </p>
+<p>Assicura che ogni istanza rispetti i vincoli anagrafici e di formato e-mail fin dalla costruzione e durante l'aggiornamento di <code>nome</code> e <code>cognome</code>. L'uguaglianza (<code>equals</code>), l'hash (<code>hashCode</code>) sono definiti sull'attributo immutabile <code>email</code>. Mentre l'ordinamento (<code>compareTo</code>) è definito per cognome, nome ed e-mail. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="ad8f1b7fdcac84a13fff2dfa6a34386d3" name="ad8f1b7fdcac84a13fff2dfa6a34386d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad8f1b7fdcac84a13fff2dfa6a34386d3">&#9670;&#160;</a></span>Docente()</h2>
@@ -219,8 +219,8 @@ cognome != null &amp;&amp; !cognome.trim().isEmpty() </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Confronta questo docente con un altro secondo l'ordinamento naturale sull'<code>email</code>. </p>
-<p>Esegue un confronto lessicografico su <code>this.email</code> e <code>other.email</code>, mantenendo coerenza con <code><a class="el" href="#ad7ccd1631ea119d0243d857abae2e454" title="Verifica l&#39;uguaglianza logica tra questo docente e un altro oggetto.">equals(Object)</a></code>.</p>
+<p>Confronta questo docente con un altro secondo l'ordinamento per cognome e nome. </p>
+<p>Confronta in ordine lessicografico case-insensitive prima <code>cognome</code>, poi <code>nome</code> e infine, a parità di entrambi, l'attributo univoco <code>email</code>.</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>other != null</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
@@ -228,7 +228,7 @@ cognome != null &amp;&amp; !cognome.trim().isEmpty() </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Valore negativo, zero o positivo se questo docente precede, coincide o segue <code>other</code> nell'ordinamento per e-mail. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Valore negativo, zero o positivo se questo docente precede, coincide o segue <code>other</code> nell'ordinamento per cognome, nome ed e-mail. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname">NullPointerException</td><td>Se <code>other</code> è <code>null</code>. </td></tr>

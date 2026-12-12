@@ -111,13 +111,30 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_file_prenotaz
   <div class="headertitle"><div class="title">Riferimenti per il file FilePrenotazioniTest.java</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>import Segreteria.Model.Prenotazione;</code><br />
-<code>import java.util.List;</code><br />
+<div class="textblock"><code>import Segreteria.Model.Aula;</code><br />
+<code>import Segreteria.Model.Docente;</code><br />
+<code>import Segreteria.Model.Prenotazione;</code><br />
 <code>import org.junit.jupiter.api.AfterEach;</code><br />
-<code>import org.junit.jupiter.api.AfterAll;</code><br />
 <code>import org.junit.jupiter.api.BeforeEach;</code><br />
-<code>import org.junit.jupiter.api.BeforeAll;</code><br />
 <code>import org.junit.jupiter.api.Test;</code><br />
+<code>import java.io.File;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.nio.charset.StandardCharsets;</code><br />
+<code>import java.nio.file.Files;</code><br />
+<code>import java.nio.file.Path;</code><br />
+<code>import java.nio.file.Paths;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.Arrays;</code><br />
+<code>import java.util.Collections;</code><br />
+<code>import java.util.HashMap;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Map;</code><br />
+<code>import java.util.logging.Handler;</code><br />
+<code>import java.util.logging.Level;</code><br />
+<code>import java.util.logging.LogRecord;</code><br />
+<code>import java.util.logging.Logger;</code><br />
 <code>import org.junit.jupiter.api.Assertions.*;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Grafo delle dipendenze di inclusione per FilePrenotazioniTest.java:</div>
@@ -129,6 +146,7 @@ Grafo delle dipendenze di inclusione per FilePrenotazioniTest.java:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:Segreteria_2ERepository_2EFilePrenotazioniTest" id="r_Segreteria_2ERepository_2EFilePrenotazioniTest"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_segreteria_1_1_repository_1_1_file_prenotazioni_test.html">Segreteria.Repository.FilePrenotazioniTest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suite di test completa (100% statement/branch coverage) per la classe <a class="el" href="class_segreteria_1_1_repository_1_1_file_prenotazioni.html" title="Repository CSV per la persistenza delle prenotazioni di aula.">FilePrenotazioni</a>.  <a href="class_segreteria_1_1_repository_1_1_file_prenotazioni_test.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>
