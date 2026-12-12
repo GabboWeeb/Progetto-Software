@@ -308,7 +308,7 @@ public class ControllerAula implements Initializable {
      * @param[in] event Evento d'azione generato dal pulsante di aggiunta.
      */
     @FXML
-    void aggiungiAula(ActionEvent event) {
+    public void aggiungiAula(ActionEvent event) {
         avviaInserimentoAula();
     }
 
