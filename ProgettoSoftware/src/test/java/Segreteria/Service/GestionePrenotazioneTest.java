@@ -141,6 +141,7 @@ public class GestionePrenotazioneTest {
 
     // --- COSTRUTTORI E CARICA ---
 
+    //T3.3.1
     @Test
     public void testCostruttoreConFunzioniDiRisoluzione() {
         // Parametri nulli propagano IllegalArgumentException da RepositoryFactory
@@ -155,6 +156,7 @@ public class GestionePrenotazioneTest {
         assertTrue(gp.getTutti().isEmpty());
     }
 
+    //T3.3.2
     @Test
     public void testCostruttoreConRepositoryEClockNulli() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -164,6 +166,7 @@ public class GestionePrenotazioneTest {
         assertThrows(IllegalArgumentException.class, () -> new GestionePrenotazione((Repository<Prenotazione>) null, null));
     }
 
+    //T3.3.3
     @Test
     public void testCaricaTuttiIRami() {
         // 1. Repository restituisce null -> ramo false di "if (caricate != null)"
@@ -202,6 +205,7 @@ public class GestionePrenotazioneTest {
 
     // --- VALIDA E STANDARDIZZA ---
 
+    //T3.3.4
     @Test
     public void testValidaEStandardizzaValidoENonAlteraArchivio() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -232,6 +236,7 @@ public class GestionePrenotazioneTest {
         assertEquals(0, repo.getConteggioSalvataggi());
     }
 
+    //T3.3.5
     @Test
     public void testValidaEStandardizzaParametriNonValidi() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -260,6 +265,7 @@ public class GestionePrenotazioneTest {
 
     // --- AGGIUNGI ---
 
+    //T3.3.6
     @Test
     public void testAggiungiTuttiIRami() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -315,6 +321,7 @@ public class GestionePrenotazioneTest {
 
     // --- RIMUOVI, GET PER CODICE, GET TUTTI ---
 
+    //T3.3.7
     @Test
     public void testRimuoviTuttiIRami() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -341,6 +348,7 @@ public class GestionePrenotazioneTest {
         assertEquals(2, repo.getConteggioSalvataggi());
     }
 
+    //T3.3.8
     @Test
     public void testGetPerCodiceEGetTuttiOrdinamentoCronologico() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -374,6 +382,7 @@ public class GestionePrenotazioneTest {
 
     // --- DISPONIBILITA DOCENTE E AULA ---
 
+    //T3.3.9
     @Test
     public void testDocenteDisponibileTuttiIRami() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -406,6 +415,7 @@ public class GestionePrenotazioneTest {
         assertFalse(gp.docenteDisponibile("  MARIO.ROSSI@UNISA.IT  ", LUNEDI_BASE, LocalTime.of(10, 0), LocalTime.of(12, 0), false));
     }
 
+    //T3.3.10
     @Test
     public void testAulaDisponibileTuttiIRami() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -434,6 +444,7 @@ public class GestionePrenotazioneTest {
         assertFalse(gp.aulaDisponibile("  aul-00000001  ", LUNEDI_BASE, LocalTime.of(10, 0), LocalTime.of(12, 0), false));
     }
 
+    //T3.3.11
     @Test
     public void testIsAulaDisponibileTuttiIRamiECorrispondeData() {
         // Prepara prenotazioni (singola, ricorrente, e stub con aula/data nulli) nel repository
@@ -491,6 +502,7 @@ public class GestionePrenotazioneTest {
 
     // --- FILTRA DOCENTI E AULE DISPONIBILI ---
 
+    //T3.3.12
     @Test
     public void testFiltraDocentiDisponibili() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -514,6 +526,7 @@ public class GestionePrenotazioneTest {
         assertEquals(d2, disponibili.get(0));
     }
 
+    //T3.3.13
     @Test
     public void testFiltraAuleDisponibili() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -539,6 +552,7 @@ public class GestionePrenotazioneTest {
 
     // --- PRENOTAZIONI IN CORSO E RICERCA ---
 
+    //T3.3.14
     @Test
     public void testGetPrenotazioniInCorsoECercaInCorsoTuttiIRami() {
         // CLOCK_FISSO = Lunedì 2026-10-05 ore 10:00
@@ -592,6 +606,7 @@ public class GestionePrenotazioneTest {
 
     // --- CONTEGGI E RIMOZIONI IN CASCATA ---
 
+    //T3.3.15
     @Test
     public void testContaPerDocenteEPerAula() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -621,6 +636,7 @@ public class GestionePrenotazioneTest {
         assertEquals(1, gp.contaPerAula("AUL-00000002"));
     }
 
+    //T3.3.16
     @Test
     public void testRimuoviPerDocenteTuttiIRami() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -650,6 +666,7 @@ public class GestionePrenotazioneTest {
         assertEquals(salvataggiPrima + 1, repo.getConteggioSalvataggi());
     }
 
+    //T3.3.17
     @Test
     public void testRimuoviPerAulaTuttiIRami() {
         StubRepositoryPrenotazioni repo = new StubRepositoryPrenotazioni(Collections.emptyList());
@@ -681,6 +698,7 @@ public class GestionePrenotazioneTest {
 
     // --- PULISCI PRENOTAZIONI SCADUTE ---
 
+    //T3.3.18
     @Test
     public void testPulisciPrenotazioniScaduteNessunaScaduta() {
         // CLOCK_FISSO = 2026-10-05 10:00
@@ -702,6 +720,7 @@ public class GestionePrenotazioneTest {
         assertEquals(0, repo.getConteggioSalvataggi());
     }
 
+    //T3.3.19
     @Test
     public void testPulisciPrenotazioniScaduteConRimozioneESalvataggio() {
         // CLOCK_FISSO = 2026-10-05 10:00
