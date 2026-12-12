@@ -16,11 +16,13 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class RepositoryFactoryTest {
 
+    //T2.4.1
     @Test
     public void testCostruttoreDefault() {
         assertDoesNotThrow(RepositoryFactory::new);
     }
 
+    //T2.4.2
     @Test
     public void testCreaRepositoryDocenti() {
         Repository<Docente> repo1 = RepositoryFactory.creaRepositoryDocenti();
@@ -31,6 +33,7 @@ public class RepositoryFactoryTest {
         assertNotSame(repo1, repo2, "Ogni chiamata deve restituire una nuova istanza");
     }
 
+    //T2.4.3
     @Test
     public void testCreaRepositoryAule() {
         Repository<Aula> repo1 = RepositoryFactory.creaRepositoryAule();
@@ -41,6 +44,7 @@ public class RepositoryFactoryTest {
         assertNotSame(repo1, repo2, "Ogni chiamata deve restituire una nuova istanza");
     }
 
+    //T2.4.4
     @Test
     public void testCreaRepositoryPrenotazioniValido() {
         Function<String, Docente> risolviDocente = email -> null;
@@ -54,6 +58,7 @@ public class RepositoryFactoryTest {
         assertNotSame(repo1, repo2, "Ogni chiamata deve restituire una nuova istanza");
     }
 
+    //T2.4.5
     @Test
     public void testCreaRepositoryPrenotazioniParametriNulli() {
         Function<String, Docente> risolviDocente = email -> null;
