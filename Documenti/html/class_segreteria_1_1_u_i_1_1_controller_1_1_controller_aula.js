@@ -1,6 +1,7 @@
 var class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula =
 [
     [ "ControllerAula", "class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#a8ca5166f4aa01d07cb118bfd780692bf", null ],
+    [ "aggiungiAula", "class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#a16ec9185fd611ce5424cf84a35f92db9", null ],
     [ "annullaOperazione", "class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#ae6725f29cc502e2804c024ec2f40f74c", null ],
     [ "apriGestioneDocenti", "class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#a338ec72c0c3582d0d41484791923a62c", null ],
     [ "apriGestioneHome", "class_segreteria_1_1_u_i_1_1_controller_1_1_controller_aula.html#a17a46a40af8058a5d4b7f28db3797b5a", null ],
