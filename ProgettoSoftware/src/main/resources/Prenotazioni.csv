@@ -1,3 +1,2 @@
-CODICE;TIPOATTIVITA;DENOMINAZIONE;EMAILDOCENTE;CODICEAULA;DATA;ORAINIZIO;ORAFINE;RICORRENTE
-
-   	  
+codice;tipoAttivita;denominazione;emailDocente;codiceAula;data;oraInizio;oraFine;ricorrente
+PRE-E19558C2;Prova;Prova;z.rossi@unisa.it;AUL-00000002;2026-12-16;08:30;18:30;true

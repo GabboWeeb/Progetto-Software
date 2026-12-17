@@ -634,28 +634,66 @@ public class GestionePrenotazione implements Gestore<String, Prenotazione> {
     }
 
     /**
-     * @brief Elimina tutte le prenotazioni scadute rispetto a @c LocalDateTime.now(clock) e salva.
+     * @brief Aggiorna le prenotazioni ricorrenti passate ed elimina quelle non ricorrenti scadute.
+     *
+     * @details Confronta ogni prenotazione con @c LocalDateTime.now(clock): se la prenotazione
+     *          è ricorrente e la sua occorrenza è già terminata, ne avanza la data di settimana
+     *          in settimana fino a raggiungere la prima occorrenza non ancora conclusa; se non è
+     *          ricorrente ed è scaduta, la rimuove dall'archivio. Invoca @c salva() se almeno una
+     *          prenotazione è stata rimossa o aggiornata.
      *
      * @pre @c prenotazioni != null && @c repository != null && @c clock != null.
-     * @post Nessuna prenotazione in @c prenotazioni soddisfa @c p.isScaduta(adesso); se la
-     *       lista delle rimosse non è vuota, @c salva() è invocata.
+     * @post Nessuna prenotazione non ricorrente in @c prenotazioni soddisfa @c p.isScaduta(adesso).
+     * @post Ogni prenotazione ricorrente in @c prenotazioni ha data e ora di fine >= @c adesso.
+     * @post Se almeno una prenotazione è stata rimossa o aggiornata, @c salva() è invocata.
      *
-     * @return Lista (mai @c null) delle prenotazioni scadute rimosse dall'archivio.
+     * @return Lista (mai @c null) delle prenotazioni non ricorrenti scadute rimosse dall'archivio.
      */
     public List<Prenotazione> pulisciPrenotazioniScadute() {
         LocalDateTime adesso = LocalDateTime.now(clock);
         List<Prenotazione> scadute = new ArrayList<>();
+        List<Prenotazione> daReinserire = new ArrayList<>();
+        boolean modificato = false;
 
-        Iterator<Prenotazione> it = prenotazioni.values().iterator();
+        Iterator it = prenotazioni.entrySet().iterator();
         while (it.hasNext()) {
-            Prenotazione p = it.next();
-            if (p.isScaduta(adesso)) {
+            Map.Entry<String, Prenotazione> entry = (Map.Entry<String, Prenotazione>) it.next();
+            Prenotazione p = entry.getValue();
+
+            if (p.isRicorrente() && p.getData() != null) {
+                LocalDate prossimaData = p.getData();
+                // Avanza di settimana in settimana finché la data + oraFine non è nel futuro
+                while (LocalDateTime.of(prossimaData, p.getOraFine()).isBefore(adesso)) {
+                    prossimaData = prossimaData.plusWeeks(1);
+                }
+
+                if (!prossimaData.equals(p.getData())) {
+                    Prenotazione aggiornata = new Prenotazione(
+                            p.getTipoAttivita(),
+                            p.getDenominazione(),
+                            p.getDocente(),
+                            p.getAula(),
+                            prossimaData,
+                            p.getOraInizio(),
+                            p.getOraFine(),
+                            true
+                    );
+                    it.remove();
+                    daReinserire.add(aggiornata);
+                    modificato = true;
+                }
+            } else if (p.isScaduta(adesso)) {
                 scadute.add(p);
                 it.remove();
+                modificato = true;
             }
         }
 
-        if (!scadute.isEmpty()) {
+        for (Prenotazione aggiornata : daReinserire) {
+            prenotazioni.put(normalizzaCodice(aggiornata.getCodice()), aggiornata);
+        }
+
+        if (modificato) {
             salva();
         }
         return scadute;
